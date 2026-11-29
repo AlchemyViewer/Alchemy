@@ -592,7 +592,7 @@ cmake -S indra --preset vs2026-os -DAL_ENABLE_WARNINGS_AS_ERRORS=OFF
 
 ### Visual Studio doesn't recognize `Alchemy.slnx`
 
-`.slnx` is the newer Visual Studio solution format. Use Visual Studio 2022 17.10+ or Visual Studio 2026, or configure with the `vs2022-os` preset on an older compatible edition.
+`.slnx` is the newer Visual Studio solution format. Open it with Visual Studio 2026, the only version the tree builds with: the configure refuses an older Visual Studio generator, an older toolset (`-T v143`) and an older Developer Command Prompt, and `llpreprocessor.h` refuses any compiler older than MSVC 14.50 (`_MSC_VER` 1950).
 
 ### `cmake --build --preset ninja-os-release` fails with "no such preset"
 

@@ -470,11 +470,15 @@ endif()
 # Include our cmake module directory
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
+# Refuse an MSVC older than Visual Studio 2026's before vcpkg builds with it
+include(MSVCVersion)
+
 # Setup VCPKG toolchains and targets
 include(BootstrapVcpkg)
 
 # Generate base project after setting pre-generation variables
 project(${AL_PROJECT_NAME} LANGUAGES C CXX)
+al_check_msvc_version()
 
 # The vcpkg install ran inside project(); record what it was run against so
 # the next configure can skip it. See BootstrapVcpkg.cmake.

@@ -55,6 +55,13 @@
         #define LL_MSVC 1
     #endif
 
+    // The oldest toolset the viewer builds with is Visual Studio 2026's first,
+    // MSVC 14.50 (_MSC_VER 1950). clang-cl reports the toolset whose headers
+    // and libraries it compiles against.
+    #if _MSC_VER < 1950
+        #error "Alchemy requires Visual Studio 2026's MSVC toolset (14.50, _MSC_VER 1950) or newer"
+    #endif
+
     // Clang CL is MSVC-like but also supports its own macros
     #if defined(__clang__)
         #ifndef LL_CLANG
