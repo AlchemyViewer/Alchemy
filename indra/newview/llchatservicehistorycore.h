@@ -150,6 +150,11 @@ namespace LLChatServiceHistoryCore
     // interpretation at the durable service boundary.
     bool legacyWallMayPrecedeService(F64 wall_epoch, F64 service_epoch);
 
+    // The conversation list is owed again once its next time has come. Its one
+    // delayed retry returns as it becomes owed; a list that is already owed keeps
+    // the retry it has spent, so its next failure gives it up.
+    void markListDue(F64 now, F64 next_list, bool& list_needed, bool& list_retry_used);
+
     // Both wire validators are all-or-nothing and clear their output before parsing.
     bool validateConversationList(const LLSD& value, const LLUUID& agent_id,
                                   std::vector<ListEntry>& entries);

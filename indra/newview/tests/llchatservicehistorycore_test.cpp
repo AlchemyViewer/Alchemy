@@ -406,6 +406,48 @@ TEST_CASE("LLChatServiceHistoryCore: a legacy wall time may precede the service 
     CHECK(legacyWallMayPrecedeService(wall, daylight_utc + 30.0 * 60.0));
 }
 
+TEST_CASE("LLChatServiceHistoryCore: a conversation list regains its retry as it becomes due and not while it is owed", "[LLChatServiceHistoryCore]")
+{
+    const F64 next = 3600.0;
+
+    // A list that was read or given up is owed again at its time, with a retry.
+    bool needed = false;
+    bool retry_used = true;
+    markListDue(next, next, needed, retry_used);
+    UNSCOPED_INFO("list owed at its time");
+    CHECK(needed);
+    UNSCOPED_INFO("retry returns as the list becomes owed");
+    CHECK_FALSE(retry_used);
+
+    // A login's first list is owed and due from the start. Once a failure has
+    // spent its retry, the list stays owed and the retry stays spent.
+    needed = true;
+    retry_used = true;
+    markListDue(12.0, 0.0, needed, retry_used);
+    UNSCOPED_INFO("due list still owed");
+    CHECK(needed);
+    UNSCOPED_INFO("due list that is already owed keeps its spent retry");
+    CHECK(retry_used);
+
+    // Before its time a list is left as it is, whether or not it is owed for
+    // another reason.
+    needed = false;
+    retry_used = true;
+    markListDue(next - 0.5, next, needed, retry_used);
+    UNSCOPED_INFO("early list not owed");
+    CHECK_FALSE(needed);
+    UNSCOPED_INFO("early list keeps its spent retry");
+    CHECK(retry_used);
+
+    needed = true;
+    retry_used = false;
+    markListDue(next - 0.5, next, needed, retry_used);
+    UNSCOPED_INFO("list owed for another reason stays owed");
+    CHECK(needed);
+    UNSCOPED_INFO("list owed for another reason keeps its unspent retry");
+    CHECK_FALSE(retry_used);
+}
+
 TEST_CASE("LLChatServiceHistoryCore: complete names compare by the resident name in parentheses", "[LLChatServiceHistoryCore]")
 {
     // Complete transcript names carry the resident identity inside parentheses.
