@@ -53,6 +53,9 @@ target_link_libraries(aloracle PRIVATE llprimitive)
 # the viewer has no library of its own to link.
 target_sources(aloracle PRIVATE aloracle_motion.cpp ../newview/almotionpredictor.cpp)
 
+# newview's smooth land, whose arithmetic alterrainsurfacemaps.h holds inline.
+target_sources(aloracle PRIVATE aloracle_land.cpp)
+
 if(AL_BUILD_TESTS)
   # The tests call the library through aloracle.h alone.
   al_add_test_binary(

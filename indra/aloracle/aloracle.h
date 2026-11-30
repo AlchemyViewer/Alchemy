@@ -739,6 +739,32 @@ ALORACLE_API int32_t aloracle_motion_step(aloracle_motion* motion,
                                           aloracle_motion_placement* placed,
                                           int32_t* changed);
 
+//
+// The land: llsurface.cpp's height under a point, on the smooth surface
+// alterrainsurfacemaps.h reconstructs
+//
+
+/// The land's height at x, y metres into a region width metres a side, as
+/// LLSurface::resolveHeightRegion reads it with AlchemyRenderTerrainSmoothing
+/// on, its default: ALTerrainSurfaceMaps::smoothHeight through the grid
+/// points around it, each read as LLSurface::sampleZ reads it, from the
+/// region's own grid or from the neighbour's that ALTerrainSurfaceMaps::resolve
+/// picks. heights is the region's grid as LLSurface keeps it,
+/// grids_per_edge points a side, its last column and row the east and north
+/// buffers, and the point at column x and row y heights[y * grids_per_edge +
+/// x]. neighbors holds a grid alike for each direction lldefs.h numbers,
+/// EAST to SOUTHEAST, or null if the region has no neighbour there; each has
+/// grids_per_edge points a side too. height gets 0 for a point off the
+/// region. Fewer than 2 grids per edge, or a null heights, neighbors or
+/// height, is ALORACLE_BAD_ARGUMENT.
+ALORACLE_API int32_t aloracle_land_height(const float* heights,
+                                          int32_t grids_per_edge,
+                                          float width,
+                                          const float* const neighbors[8],
+                                          float x,
+                                          float y,
+                                          float* height);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1848,4 +1848,66 @@ namespace
         CHECK(aloracle_motion_step(&motion, nullptr, nullptr, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
         CHECK(aloracle_motion_step(nullptr, nullptr, &frame, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
     }
+
+    // A region's grid of 257 points a side, a metre apart over its 256 m,
+    // each height(column, row).
+    template <class Height>
+    std::vector<float> landOf(const Height& height)
+    {
+        std::vector<float> grid(257 * 257);
+        for (int row = 0; row < 257; ++row)
+        {
+            for (int column = 0; column < 257; ++column)
+            {
+                grid[row * 257 + column] = height(column, row);
+            }
+        }
+        return grid;
+    }
+
+    float landHeight(const std::vector<float>& heights, const float* const (&neighbors)[8], float x, float y)
+    {
+        float height = -1.f;
+        REQUIRE(aloracle_land_height(heights.data(), 257, 256.f, neighbors, x, y, &height) == ALORACLE_OK);
+        return height;
+    }
+
+    TEST_CASE("aloracle: flat land is its height all over its region, and nothing off it", "[aloracle]")
+    {
+        const std::vector<float> flat = landOf([](int, int) { return 20.f; });
+        const float* const none[8] = {};
+        CHECK(landHeight(flat, none, 10.25f, 100.5f) == 20.f);
+        UNSCOPED_INFO("the region's far edges are on it");
+        CHECK(landHeight(flat, none, 256.f, 256.f) == 20.f);
+        CHECK(landHeight(flat, none, -0.5f, 10.f) == 0.f);
+        CHECK(landHeight(flat, none, 10.f, 256.5f) == 0.f);
+    }
+
+    TEST_CASE("aloracle: sloping land is smoothed through its grid, and past its edge from a neighbour's", "[aloracle]")
+    {
+        // Rising a metre east per metre, which the neighbour to the east
+        // carries on from its first column, the region's last.
+        const std::vector<float> slope = landOf([](int column, int) { return (float)column; });
+        const std::vector<float> east = landOf([](int column, int) { return 256.f + (float)column; });
+        const float* const none[8] = {};
+        const float* const eastward[8] = { east.data() };
+
+        UNSCOPED_INFO("the cubic through a line is the line");
+        CHECK(std::fabs(landHeight(slope, none, 10.25f, 50.f) - 10.25f) <= 1e-4f);
+        UNSCOPED_INFO("with no neighbour the last point repeats, so the last cell's far slope is none");
+        CHECK(std::fabs(landHeight(slope, none, 255.5f, 50.f) - 255.625f) <= 1e-4f);
+        UNSCOPED_INFO("a neighbour carries the line on");
+        CHECK(std::fabs(landHeight(slope, eastward, 255.5f, 50.f) - 255.5f) <= 1e-4f);
+    }
+
+    TEST_CASE("aloracle: a land height of no grid or nowhere to put it is refused", "[aloracle]")
+    {
+        const std::vector<float> flat = landOf([](int, int) { return 20.f; });
+        const float* const none[8] = {};
+        float height = 0.f;
+        CHECK(aloracle_land_height(flat.data(), 1, 256.f, none, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_land_height(nullptr, 257, 256.f, none, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_land_height(flat.data(), 257, 256.f, nullptr, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_land_height(flat.data(), 257, 256.f, none, 1.f, 1.f, nullptr) == ALORACLE_BAD_ARGUMENT);
+    }
 }
