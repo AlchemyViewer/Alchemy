@@ -55,7 +55,7 @@
 //   meaning change, so a caller built against another can refuse the library
 //   rather than call it wrongly.
 
-#define ALORACLE_ABI_VERSION 3
+#define ALORACLE_ABI_VERSION 4
 
 #ifdef __cplusplus
 extern "C" {
@@ -637,6 +637,107 @@ enum
 /// for; an unknown type, which the viewer drops unread; and more than 2^31 - 1
 /// bytes.
 ALORACLE_API int32_t aloracle_layer_decode(int32_t type, const uint8_t* data, size_t size, aloracle_bytes* value);
+
+//
+// Motion prediction: almotionpredictor.cpp's conversion of an update's
+// velocity, and its step of an object between updates, as
+// LLViewerObject::idleUpdate takes it each frame
+//
+
+/// Converts the velocity an update reports, the average over the simulator's
+/// step, to the velocity at the step's end, as
+/// ALMotionPredictor::finalVelocity does once an update lands. Each is three
+/// floats, x, y and z. A null pointer is ALORACLE_BAD_ARGUMENT.
+ALORACLE_API int32_t aloracle_motion_final_velocity(const float reported[3],
+                                                    const float acceleration[3],
+                                                    float velocity[3]);
+
+/// What an object is, as ALMotionPredictor::Kind has it.
+enum
+{
+    ALORACLE_MOTION_OBJECT = 0,     ///< moved and spun
+    ALORACLE_MOTION_AVATAR = 1,     ///< moved and spun, and held above the land by half its height
+    ALORACLE_MOTION_ATTACHMENT = 2, ///< spun but not moved
+};
+
+/// An object's motion between its updates: the fields of LLViewerObject that
+/// prediction keeps (ALMotionPredictor::Motion). Vectors are x, y and z, and
+/// rotations x, y, z and w.
+typedef struct aloracle_motion
+{
+    float position[3];               ///< against its parent, or its region for a root
+    float rotation[4];               ///< against its parent, or its region for a root
+    float velocity[3];               ///< in its region's frame, as the step carries it on
+    float acceleration[3];
+    float angular_velocity[3];
+    float angular_velocity_rot[4];   ///< its spin so far
+    float rot_time;                  ///< the seconds it has spun
+    double last_interp_update_secs;  ///< the frame time of its last step
+    double last_message_update_secs; ///< when the last update whose motion read came
+    double region_cross_expire;      ///< when a crossing stops it, or 0 with none under way
+    int32_t is_static;               ///< 1 if static, and 0 if not
+} aloracle_motion;
+
+/// Where a child's parent stands, as LLViewerObject reads it for the child.
+typedef struct aloracle_motion_parent
+{
+    float position_region[3]; ///< getPositionRegion
+    float rotation[4];        ///< getRotation, which places the child in the region
+    float rotation_region[4]; ///< getRotationRegion, which turns the child's move back against the parent
+} aloracle_motion_parent;
+
+/// Everything else a frame's step reads.
+typedef struct aloracle_motion_frame
+{
+    double frame_time;
+    int32_t kind;             ///< an ALORACLE_MOTION_ kind
+    int32_t selected;         ///< 1 if selected, and 0 if not
+    float scale[3];
+    int32_t has_region;       ///< 0 if the viewer doesn't know the object's region, and 1 if it does
+    double region_origin[3];  ///< the region's corner, as a global position
+    float region_width;
+    float time_dilation;
+    int32_t circuit_lost;     ///< 1 if the region's circuit is dead or blocked, or isn't found
+    double since_last_packet; ///< the seconds since the circuit brought a packet of any kind
+    float land_height;        ///< the land's height, the same under every position
+} aloracle_motion_frame;
+
+/// Where an object stands in its region.
+typedef struct aloracle_motion_placement
+{
+    float position[3]; ///< as LLViewerObject::getPositionRegion places it
+    float rotation[4]; ///< as LLViewerObject::getRotationRegion turns it
+} aloracle_motion_placement;
+
+/// What a step changed, as flags (ALMotionPredictor::Step).
+enum
+{
+    ALORACLE_MOTION_TURNED = 1,  ///< its rotation and spin so far turned
+    ALORACLE_MOTION_MOVED = 2,   ///< its position and velocity moved
+    ALORACLE_MOTION_STOPPED = 4, ///< a region's edge took its acceleration away
+    ALORACLE_MOTION_RETIRED = 8, ///< it came to rest, and is static from now on
+    ALORACLE_MOTION_HELD = 16,   ///< its predicted motion wasn't finite, so it held where it was
+};
+
+/// Takes one frame's step of an object's motion as LLViewerObject::idleUpdate
+/// does, with ALMotionPredictor::step at its default tuning, and leaves the
+/// motion where the step leaves it. The step takes the object in its region:
+/// a child where its parent places it, as getPositionRegion does, and a root,
+/// for which parent is null, where it is. A child that moves is turned back
+/// against its parent as setPositionRegion turns it. placed, which may be
+/// null, gets where the object then stands in its region, and changed, which
+/// may be null, the ALORACLE_MOTION_ flags of what the step changed.
+///
+/// The object's region is all the library knows of the world, its land lying
+/// flat at land_height under LLWorld::getRegionMaxHeight's ceiling. So a step
+/// that would carry the object past the region's edge, which the viewer holds
+/// to the regions it knows, is ALORACLE_BAD_ARGUMENT, and leaves motion as it
+/// was. So is an unknown kind, and a null motion or frame.
+ALORACLE_API int32_t aloracle_motion_step(aloracle_motion* motion,
+                                          const aloracle_motion_parent* parent,
+                                          const aloracle_motion_frame* frame,
+                                          aloracle_motion_placement* placed,
+                                          int32_t* changed);
 
 #ifdef __cplusplus
 }

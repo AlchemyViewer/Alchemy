@@ -49,6 +49,10 @@ target_link_libraries(aloracle PRIVATE llmessage)
 target_sources(aloracle PRIVATE aloracle_llprimitive.cpp aloracle_tinygltf.cpp)
 target_link_libraries(aloracle PRIVATE llprimitive)
 
+# newview's motion predictor, which needs only llmath, compiled here, since
+# the viewer has no library of its own to link.
+target_sources(aloracle PRIVATE aloracle_motion.cpp ../newview/almotionpredictor.cpp)
+
 if(AL_BUILD_TESTS)
   # The tests call the library through aloracle.h alone.
   al_add_test_binary(

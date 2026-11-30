@@ -1736,4 +1736,116 @@ namespace
         CHECK(aloracle_layer_decode(ALORACLE_LAYER_LAND, nullptr, 5, &value) == ALORACLE_BAD_ARGUMENT);
         CHECK(value.data == nullptr);
     }
+
+    // An object at x, y, z, unturned and unspun, whose last update and last
+    // step were both at 10 s.
+    aloracle_motion stillAt(float x, float y, float z)
+    {
+        aloracle_motion motion{};
+        motion.position[0] = x;
+        motion.position[1] = y;
+        motion.position[2] = z;
+        motion.rotation[3] = 1.f;
+        motion.angular_velocity_rot[3] = 1.f;
+        motion.last_interp_update_secs = 10.0;
+        motion.last_message_update_secs = 10.0;
+        return motion;
+    }
+
+    // A frame at frame_time of a unit cube in a region of 256 m, at no
+    // dilation, whose circuit is healthy.
+    aloracle_motion_frame frameAt(double frame_time)
+    {
+        aloracle_motion_frame frame{};
+        frame.frame_time = frame_time;
+        frame.kind = ALORACLE_MOTION_OBJECT;
+        frame.scale[0] = frame.scale[1] = frame.scale[2] = 1.f;
+        frame.has_region = 1;
+        frame.region_origin[0] = 256000.0;
+        frame.region_origin[1] = 512000.0;
+        frame.region_width = 256.f;
+        frame.time_dilation = 1.f;
+        return frame;
+    }
+
+    void checkNear(const float* actual, std::initializer_list<float> expected, float distance)
+    {
+        int i = 0;
+        for (float value : expected)
+        {
+            CAPTURE(i);
+            CHECK(std::fabs(actual[i] - value) <= distance);
+            ++i;
+        }
+    }
+
+    TEST_CASE("aloracle: an update's velocity is taken to the end of the simulator's step", "[aloracle]")
+    {
+        const float reported[3] = { 1.f, 0.f, 0.f };
+        const float acceleration[3] = { 0.f, 0.f, -9.f };
+        float velocity[3] = {};
+        REQUIRE(aloracle_motion_final_velocity(reported, acceleration, velocity) == ALORACLE_OK);
+        // Half a step of 1/45 s back along the acceleration.
+        checkNear(velocity, { 1.f, 0.f, 0.1f }, 1e-6f);
+        CHECK(aloracle_motion_final_velocity(reported, nullptr, velocity) == ALORACLE_BAD_ARGUMENT);
+    }
+
+    TEST_CASE("aloracle: a frame's step carries a root on by its velocity and acceleration", "[aloracle]")
+    {
+        aloracle_motion motion = stillAt(128.f, 128.f, 100.f);
+        motion.velocity[0] = 1.f;
+        motion.acceleration[2] = -2.f;
+        const aloracle_motion_frame frame = frameAt(10.5);
+        aloracle_motion_placement placed{};
+        int32_t changed = 0;
+        REQUIRE(aloracle_motion_step(&motion, nullptr, &frame, &placed, &changed) == ALORACLE_OK);
+
+        checkNear(motion.position, { 128.5f, 128.f, 99.75f }, 1e-5f);
+        checkNear(motion.velocity, { 1.f, 0.f, -1.f }, 1e-6f);
+        checkNear(placed.position, { 128.5f, 128.f, 99.75f }, 1e-5f);
+        checkNear(placed.rotation, { 0.f, 0.f, 0.f, 1.f }, 0.f);
+        CHECK(changed == ALORACLE_MOTION_MOVED);
+        CHECK(motion.last_interp_update_secs == 10.5);
+        CHECK(motion.last_message_update_secs == 10.0);
+    }
+
+    TEST_CASE("aloracle: a child is placed through its parent, and its move turned back against it", "[aloracle]")
+    {
+        // A parent turned a quarter about z, so the child a metre along its
+        // x stands a metre along the region's y.
+        const float half = std::sqrt(0.5f);
+        aloracle_motion_parent parent{ { 100.f, 100.f, 50.f }, { 0.f, 0.f, half, half }, { 0.f, 0.f, half, half } };
+        aloracle_motion motion = stillAt(1.f, 0.f, 0.f);
+        motion.velocity[0] = 1.f;
+        motion.angular_velocity[2] = 1.f;
+        const aloracle_motion_frame frame = frameAt(10.5);
+        aloracle_motion_placement placed{};
+        int32_t changed = 0;
+        REQUIRE(aloracle_motion_step(&motion, &parent, &frame, &placed, &changed) == ALORACLE_OK);
+
+        UNSCOPED_INFO("half a metre along the region's x, which is the parent's -y");
+        checkNear(placed.position, { 100.5f, 101.f, 50.f }, 1e-5f);
+        checkNear(motion.position, { 1.f, -0.5f, 0.f }, 1e-5f);
+        UNSCOPED_INFO("half a radian of its own spin about the parent's z, then the parent's quarter turn");
+        const float angle = 0.5f * (0.5f + 2.f * std::atan(1.f));
+        checkNear(placed.rotation, { 0.f, 0.f, std::sin(angle), std::cos(angle) }, 1e-5f);
+        checkNear(motion.rotation, { 0.f, 0.f, std::sin(0.25f), std::cos(0.25f) }, 1e-6f);
+        CHECK(changed == (ALORACLE_MOTION_TURNED | ALORACLE_MOTION_MOVED));
+    }
+
+    TEST_CASE("aloracle: a step past the region's edge is refused, and changes nothing", "[aloracle]")
+    {
+        aloracle_motion motion = stillAt(255.9f, 128.f, 100.f);
+        motion.velocity[0] = 10.f;
+        aloracle_motion_frame frame = frameAt(10.5);
+        CHECK(aloracle_motion_step(&motion, nullptr, &frame, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
+        CHECK(motion.position[0] == 255.9f);
+        CHECK(motion.last_interp_update_secs == 10.0);
+
+        frame.kind = 3;
+        motion.velocity[0] = 0.f;
+        CHECK(aloracle_motion_step(&motion, nullptr, &frame, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_motion_step(&motion, nullptr, nullptr, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_motion_step(nullptr, nullptr, &frame, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
+    }
 }
