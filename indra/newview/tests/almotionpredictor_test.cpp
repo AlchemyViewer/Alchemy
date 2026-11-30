@@ -20,6 +20,7 @@
 #include "../almotionpredictor.h"
 
 #include <cmath>
+#include <limits>
 
 namespace
 {
@@ -327,5 +328,371 @@ namespace
         const LLVector3 walking(3.2f, 0.f, 0.f);
         UNSCOPED_INFO("unaccelerated velocity passes through untouched");
         CHECK(ALMotionPredictor::finalVelocity(walking, LLVector3::zero) == walking);
+    }
+
+    // ------------------------------------------------------------- the step
+
+    /// A world whose land lies flat at mLand under a ceiling at 4096 m, whose circuit is
+    /// mCircuit, and whose regions either reach everywhere, if mOpen, or end at the object's
+    /// region, where a move off it holds the object where it was.
+    struct test_world : public ALMotionPredictor::World
+    {
+        ALMotionPredictor::Circuit mCircuit{ false, 0.0 };
+        F32  mLand = 0.f;
+        bool mOpen = false;
+        mutable S32 mCircuitsAsked = 0;
+
+        ALMotionPredictor::Circuit circuit() const override
+        {
+            ++mCircuitsAsked;
+            return mCircuit;
+        }
+
+        F32 landHeight(const LLVector3d&) const override { return mLand; }
+
+        F32 maxHeight() const override { return 4096.f; }
+
+        LLVector3d clipToVisibleRegions(const LLVector3d& start, const LLVector3d& end) const override
+        {
+            return mOpen ? end : start;
+        }
+    };
+
+    struct step_data
+    {
+        ALMotionPredictor mPredictor;
+        ALMotionPredictor::Tuning mTuning;
+        ALMotionPredictor::Region mRegion;
+        ALMotionPredictor::Object mObject;
+        ALMotionPredictor::Motion mMotion;
+        test_world mWorld;
+
+        /// A unit cube 100 m up in the middle of a region, whose last update and last step were
+        /// both at 10 s.
+        step_data()
+        {
+            mRegion.mOriginGlobal.setVec(256000.0, 512000.0, 0.0);
+            mObject.mScale.setVec(1.f, 1.f, 1.f);
+            mMotion.mPositionRegion.setVec(128.f, 128.f, 100.f);
+            mMotion.mLastInterpUpdateSecs  = 10.0;
+            mMotion.mLastMessageUpdateSecs = 10.0;
+        }
+
+        /// One frame at @p frame_time, in @p region.
+        ALMotionPredictor::Step frame(F64 frame_time, const ALMotionPredictor::Region* region)
+        {
+            return mPredictor.step(mMotion, mObject, region, mWorld, frame_time, mTuning);
+        }
+
+        ALMotionPredictor::Step frame(F64 frame_time) { return frame(frame_time, &mRegion); }
+
+        /// @p seconds of frames at @p fps from the last step, giving what the last frame did.
+        ALMotionPredictor::Step run(F64 fps, F64 seconds, const ALMotionPredictor::Region* region)
+        {
+            const F64 start = mMotion.mLastInterpUpdateSecs;
+            const S32 frames = (S32)std::lround(seconds * fps);
+            ALMotionPredictor::Step last;
+            for (S32 i = 1; i <= frames; ++i)
+            {
+                last = frame(start + i / fps, region);
+            }
+            return last;
+        }
+
+        ALMotionPredictor::Step run(F64 fps, F64 seconds) { return run(fps, seconds, &mRegion); }
+    };
+
+    void checkNear(const LLVector3& actual, const LLVector3& expected, F32 distance)
+    {
+        for (S32 i = 0; i < 3; ++i)
+        {
+            CAPTURE(i);
+            CHECK_THAT(actual.mV[i], ll_test::WithinDistance(expected.mV[i], distance));
+        }
+    }
+
+    void checkNear(const LLQuaternion& actual, const LLQuaternion& expected, F32 distance)
+    {
+        for (S32 i = 0; i < 4; ++i)
+        {
+            CAPTURE(i);
+            CHECK_THAT(actual.mQ[i], ll_test::WithinDistance(expected.mQ[i], distance));
+        }
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a step carries an object on by its velocity and acceleration", "[ALMotionPredictor]")
+    {
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+        mMotion.mAcceleration.setVec(0.f, 0.f, -2.f);
+        const ALMotionPredictor::Step last = run(60.0, 1.0);
+
+        UNSCOPED_INFO("a metre along x, and a metre down, half of 2 m/s/s for a second squared");
+        checkNear(mMotion.mPositionRegion, LLVector3(129.f, 128.f, 99.f), 1e-3f);
+        checkNear(mMotion.mVelocity, LLVector3(1.f, 0.f, -2.f), 1e-4f);
+        CHECK(last.mMoved);
+        CHECK_FALSE(last.mTurned);
+        CHECK_FALSE(mMotion.mStatic);
+        UNSCOPED_INFO("its clock is the last frame's");
+        CHECK(mMotion.mLastInterpUpdateSecs == 10.0 + 60 / 60.0);
+        UNSCOPED_INFO("and the last update's time stays");
+        CHECK(mMotion.mLastMessageUpdateSecs == 10.0);
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a step turns a spinning object and adds the turn to its spin so far", "[ALMotionPredictor]")
+    {
+        mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+        const ALMotionPredictor::Step last = run(60.0, 1.0);
+
+        // A radian about z, half of it in each of the quaternion's parts.
+        const LLQuaternion turned(0.f, 0.f, std::sin(0.5f), std::cos(0.5f));
+        checkNear(mMotion.mRotation, turned, 1e-5f);
+        checkNear(mMotion.mAngularVelocityRot, turned, 1e-5f);
+        CHECK_THAT(mMotion.mRotTime, ll_test::WithinDistance(1.f, 1e-5f));
+        CHECK(last.mTurned);
+        UNSCOPED_INFO("an object that only spins doesn't move");
+        CHECK_FALSE(last.mMoved);
+        CHECK(mMotion.mPositionRegion == LLVector3(128.f, 128.f, 100.f));
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a static or selected object, or any with prediction off, is left as it was", "[ALMotionPredictor]")
+    {
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+        mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+
+        SECTION("static")
+        {
+            mMotion.mStatic = true;
+        }
+        SECTION("selected")
+        {
+            mObject.mSelected = true;
+        }
+        SECTION("prediction off")
+        {
+            mTuning.mVelocityInterpolate = false;
+        }
+
+        CHECK_FALSE(ALMotionPredictor::carriesOn(mMotion.mStatic, mObject.mSelected, mTuning));
+        const ALMotionPredictor::Step last = frame(10.5);
+        CHECK_FALSE(last.mMoved);
+        CHECK_FALSE(last.mTurned);
+        CHECK(mMotion.mPositionRegion == LLVector3(128.f, 128.f, 100.f));
+        CHECK(mMotion.mRotation == LLQuaternion::DEFAULT);
+        CHECK(mMotion.mRotTime == 0.f);
+        UNSCOPED_INFO("its clock stays, so the next frame that steps it steps the whole time since");
+        CHECK(mMotion.mLastInterpUpdateSecs == 10.0);
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: an attachment turns but rides its joint", "[ALMotionPredictor]")
+    {
+        mObject.mKind = ALMotionPredictor::Kind::Attachment;
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+        mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+        const ALMotionPredictor::Step last = run(60.0, 1.0);
+
+        CHECK(last.mTurned);
+        CHECK_FALSE(last.mMoved);
+        CHECK(mMotion.mPositionRegion == LLVector3(128.f, 128.f, 100.f));
+        CHECK(mMotion.mVelocity == LLVector3(1.f, 0.f, 0.f));
+        CHECK(mMotion.mLastInterpUpdateSecs == 10.0 + 60 / 60.0);
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a region's time dilation slows the step", "[ALMotionPredictor]")
+    {
+        mRegion.mTimeDilation = 0.5f;
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+        mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+        run(60.0, 1.0);
+
+        checkNear(mMotion.mPositionRegion, LLVector3(128.5f, 128.f, 100.f), 1e-3f);
+        checkNear(mMotion.mRotation, LLQuaternion(0.f, 0.f, std::sin(0.25f), std::cos(0.25f)), 1e-5f);
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: an object whose region isn't known turns undilated and holds", "[ALMotionPredictor]")
+    {
+        mRegion.mTimeDilation = 0.5f;
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+        mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+        const ALMotionPredictor::Step last = run(60.0, 1.0, nullptr);
+
+        checkNear(mMotion.mRotation, LLQuaternion(0.f, 0.f, std::sin(0.5f), std::cos(0.5f)), 1e-5f);
+        CHECK_FALSE(last.mMoved);
+        CHECK(mMotion.mPositionRegion == LLVector3(128.f, 128.f, 100.f));
+        CHECK(mMotion.mLastInterpUpdateSecs == 10.0 + 60 / 60.0);
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a stalled frame moves an object by the bound but turns it by the whole frame", "[ALMotionPredictor]")
+    {
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+        mMotion.mAcceleration.setVec(0.f, 0.f, -2.f);
+        mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+        frame(12.0);
+
+        UNSCOPED_INFO("half a second of the two");
+        checkNear(mMotion.mPositionRegion, LLVector3(128.5f, 128.f, 99.75f), 1e-5f);
+        checkNear(mMotion.mVelocity, LLVector3(1.f, 0.f, -1.f), 1e-6f);
+        UNSCOPED_INFO("two radians");
+        checkNear(mMotion.mRotation, LLQuaternion(0.f, 0.f, std::sin(1.f), std::cos(1.f)), 1e-6f);
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a step tapers only while its circuit is lost or quiet", "[ALMotionPredictor]")
+    {
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+
+        SECTION("an update half a second ago never asks after the circuit")
+        {
+            mMotion.mLastInterpUpdateSecs = 10.49;
+            mWorld.mCircuit = { true, 0.0 };
+            frame(10.5);
+            CHECK(mWorld.mCircuitsAsked == 0);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VX], ll_test::WithinDistance(128.01f, 1e-5f));
+        }
+        SECTION("a healthy circuit carries it on whole")
+        {
+            mMotion.mLastInterpUpdateSecs = 12.49;
+            mWorld.mCircuit = { false, 0.2 };
+            frame(12.5);
+            CHECK(mWorld.mCircuitsAsked == 1);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VX], ll_test::WithinDistance(128.01f, 1e-5f));
+        }
+        SECTION("a lost circuit takes a quarter of the step at 2.5 s, from 1 s to nothing at 3 s")
+        {
+            mMotion.mLastInterpUpdateSecs = 12.49;
+            mWorld.mCircuit = { true, 0.0 };
+            frame(12.5);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VX], ll_test::WithinDistance(128.0025f, 1e-5f));
+        }
+        SECTION("a circuit quiet for 1.5 s tapers as a lost one does")
+        {
+            mMotion.mLastInterpUpdateSecs = 12.49;
+            mWorld.mCircuit = { false, 1.5 };
+            frame(12.5);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VX], ll_test::WithinDistance(128.0025f, 1e-5f));
+        }
+        SECTION("past 3 s it holds, and its clock moves on")
+        {
+            mMotion.mLastInterpUpdateSecs = 13.49;
+            mWorld.mCircuit = { true, 0.0 };
+            const ALMotionPredictor::Step last = frame(13.5);
+            CHECK_FALSE(last.mMoved);
+            CHECK(mMotion.mPositionRegion.mV[VX] == 128.f);
+            CHECK(mMotion.mLastInterpUpdateSecs == 13.5);
+        }
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: the land and the ceiling hold a step", "[ALMotionPredictor]")
+    {
+        SECTION("an object goes no deeper than its radius under the land")
+        {
+            mMotion.mPositionRegion.setVec(128.f, 128.f, 0.1f);
+            mMotion.mVelocity.setVec(0.f, 0.f, -10.f);
+            frame(10.1);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VZ], ll_test::WithinDistance(-0.5f * std::sqrt(3.f), 1e-6f));
+        }
+        SECTION("an avatar stays half its height above it")
+        {
+            mObject.mKind = ALMotionPredictor::Kind::Avatar;
+            mObject.mScale.setVec(0.5f, 0.5f, 2.f);
+            mMotion.mPositionRegion.setVec(128.f, 128.f, 0.1f);
+            mMotion.mVelocity.setVec(0.f, 0.f, -10.f);
+            frame(10.1);
+            CHECK(mMotion.mPositionRegion.mV[VZ] == 1.f);
+        }
+        SECTION("an object goes no higher than the ceiling")
+        {
+            mMotion.mPositionRegion.setVec(128.f, 128.f, 4095.9f);
+            mMotion.mVelocity.setVec(0.f, 0.f, 10.f);
+            frame(10.1);
+            CHECK(mMotion.mPositionRegion.mV[VZ] == 4096.f);
+        }
+        SECTION("and an avatar may")
+        {
+            mObject.mKind = ALMotionPredictor::Kind::Avatar;
+            mMotion.mPositionRegion.setVec(128.f, 128.f, 4095.9f);
+            mMotion.mVelocity.setVec(0.f, 0.f, 10.f);
+            frame(10.1);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VZ], ll_test::WithinDistance(4096.9f, 1e-3f));
+        }
+        SECTION("with no limit to prediction's time, nothing holds it")
+        {
+            mTuning.mMaxTime = 0.f;
+            mMotion.mPositionRegion.setVec(128.f, 128.f, 0.1f);
+            mMotion.mVelocity.setVec(0.f, 0.f, -10.f);
+            const ALMotionPredictor::Step last = frame(10.1);
+            CHECK(last.mMoved);
+            CHECK_THAT(mMotion.mPositionRegion.mV[VZ], ll_test::WithinDistance(-0.9f, 1e-6f));
+        }
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a move off the region into none stops there and retires the object", "[ALMotionPredictor]")
+    {
+        mMotion.mPositionRegion.setVec(255.5f, 128.f, 100.f);
+        mMotion.mVelocity.setVec(10.f, 0.f, 0.f);
+        mMotion.mAcceleration.setVec(1.f, 0.f, 0.f);
+
+        SECTION("an object that doesn't spin")
+        {
+            const ALMotionPredictor::Step last = frame(10.1);
+            CHECK(last.mMoved);
+            CHECK(last.mStopped);
+            CHECK(last.mRetired);
+            CHECK(mMotion.mStatic);
+            CHECK(mMotion.mPositionRegion == LLVector3(255.5f, 128.f, 100.f));
+            CHECK(mMotion.mVelocity.isExactlyZero());
+            CHECK(mMotion.mAcceleration.isExactlyZero());
+        }
+        SECTION("an object that spins stops but isn't retired")
+        {
+            mMotion.mAngularVelocity.setVec(0.f, 0.f, 1.f);
+            const ALMotionPredictor::Step last = frame(10.1);
+            CHECK(last.mStopped);
+            CHECK_FALSE(last.mRetired);
+            CHECK_FALSE(mMotion.mStatic);
+        }
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a crossing into a neighbour goes on for a second and then stops", "[ALMotionPredictor]")
+    {
+        mWorld.mOpen = true;
+        mMotion.mPositionRegion.setVec(255.5f, 128.f, 100.f);
+        mMotion.mVelocity.setVec(1.f, 0.f, 0.f);
+
+        F64 crossed = 0.0;
+        F64 at = 10.0;
+        ALMotionPredictor::Step last;
+        while (!last.mStopped && at < 20.0)
+        {
+            at += 0.1;
+            last = frame(at);
+            if (crossed == 0.0 && mMotion.mRegionCrossExpire != 0.0)
+            {
+                crossed = at;
+                UNSCOPED_INFO("the crossing is found once the step is past the edge");
+                CHECK(mMotion.mPositionRegion.mV[VX] > 256.f);
+                CHECK(mMotion.mRegionCrossExpire == at + 1.0);
+            }
+        }
+
+        REQUIRE(crossed != 0.0);
+        REQUIRE(last.mStopped);
+        UNSCOPED_INFO("it stops at the first frame more than a second after it crossed");
+        CHECK(at > crossed + 1.0);
+        CHECK(at - 0.1 <= crossed + 1.0 + 1e-9);
+        CHECK(last.mRetired);
+        CHECK(mMotion.mRegionCrossExpire == 0.0);
+        CHECK(mMotion.mVelocity.isExactlyZero());
+    }
+
+    TEST_CASE_METHOD(step_data, "ALMotionPredictor: a step whose motion isn't finite holds the object", "[ALMotionPredictor]")
+    {
+        // Infinite, rather than NaN, which the viewer's fast floating point can take for zero. The
+        // regions reach everywhere, so the edge doesn't clip the move back to a finite one.
+        mWorld.mOpen = true;
+        mMotion.mVelocity.setVec(std::numeric_limits<F32>::infinity(), 0.f, 0.f);
+        const ALMotionPredictor::Step last = frame(10.1);
+        CHECK(last.mHeld);
+        CHECK_FALSE(last.mMoved);
+        CHECK(mMotion.mPositionRegion == LLVector3(128.f, 128.f, 100.f));
+        CHECK(mMotion.mLastInterpUpdateSecs == 10.1);
     }
 }

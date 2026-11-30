@@ -119,7 +119,6 @@
 
 //#define DEBUG_UPDATE_TYPE
 
-bool        LLViewerObject::sVelocityInterpolate = true;
 bool        LLViewerObject::sPingInterpolate = true;
 
 U32         LLViewerObject::sNumZombieObjects = 0;
@@ -136,7 +135,6 @@ bool        LLViewerObject::sUseSharedDrawables(false); // true
 // Defaults only: LLViewerObjectList::update overwrites these from settings. mMaxTime must stay
 // greater than mPhaseOutTime, or there is no room for the taper between them.
 ALMotionPredictor::Tuning LLViewerObject::sPredictionTuning;
-F64Seconds  LLViewerObject::sMaxRegionCrossingInterpolationTime(1.0);// For motion interpolation: don't interpolate over this time on region crossing
 
 std::map<std::string, U32> LLViewerObject::sObjectDataMap;
 boost::unordered_map<LLUUID, std::vector<LLViewerObject*>> LLViewerObject::sPendingUpdatesByOwner;
@@ -2547,258 +2545,121 @@ void LLViewerObject::loadFlags(U32 flags)
     return;
 }
 
+namespace
+{
+    /// The world around one object, as its step asks about it: the circuit to its region from the
+    /// message system, and the land and the regions from LLWorld.
+    class ViewerMotionWorld final : public ALMotionPredictor::World
+    {
+    public:
+        explicit ViewerMotionWorld(LLViewerRegion* regionp) : mRegionp(regionp) {}
+
+        ALMotionPredictor::Circuit circuit() const override
+        {
+            ALMotionPredictor::Circuit circuit;
+            if (LLCircuitData* cdp = gMessageSystem->mCircuitInfo.findCircuit(mRegionp->getHost()))
+            {
+                const F64Seconds time_since_last_packet = LLMessageSystem::getMessageTimeSeconds() - cdp->getLastPacketInTime();
+                circuit.mSinceLastPacket = time_since_last_packet.value();
+                circuit.mLost = !cdp->isAlive() || cdp->isBlocked();
+            }
+            return circuit;
+        }
+
+        F32 landHeight(const LLVector3d& pos_global) const override
+        {
+            return LLWorld::getInstance()->resolveLandHeightGlobal(pos_global, mRegionp);
+        }
+
+        F32 maxHeight() const override
+        {
+            return LLWorld::getInstance()->getRegionMaxHeight();
+        }
+
+        LLVector3d clipToVisibleRegions(const LLVector3d& start, const LLVector3d& end) const override
+        {
+            return LLWorld::getInstance()->clipToVisibleRegions(start, end);
+        }
+
+    private:
+        LLViewerRegion* mRegionp;
+    };
+}
+
 void LLViewerObject::idleUpdate(LLAgent &agent, const F64 &frame_time)
 {
     if (!mDead)
     {
-        if (!mStatic && sVelocityInterpolate && !isSelected())
+        if (ALMotionPredictor::carriesOn(mStatic, isSelected(), sPredictionTuning))
         {
-            // calculate dt from last update
-            F32 time_dilation = mRegionp ? mRegionp->getTimeDilation() : 1.0f;
-            F32 dt_raw = (F32)((F64Seconds)frame_time - mLastInterpUpdateSecs).value();
-            F32 dt = time_dilation * dt_raw;
-
-            applyAngularVelocity(dt);
-
-            if (isAttachment())
-            {   // An attachment rides its joint, so there is no linear motion to predict -- but it
-                // still needs the drawable pass below. Returning here skipped clearChanged(SHIFTED),
-                // and a still attachment present at a region shift has no other route back into
-                // updateDrawable, so the flag latched and forced undamped motion from then on.
-                mLastInterpUpdateSecs = (F64Seconds)frame_time;
-            }
-            else
-            {   // Move object based on it's velocity and rotation
-                interpolateLinearMotion(frame_time, dt);
-            }
+            predictMotion(frame_time);
         }
 
         updateDrawable(false);
     }
 }
 
-
-// Move an object due to idle-time viewer side updates by interpolating motion
-void LLViewerObject::interpolateLinearMotion(const F64SecondsImplicit& frame_time, const F32SecondsImplicit& dt_seconds)
+// Carry the object on between updates, by the motion the simulator last sent (ALMotionPredictor::step)
+void LLViewerObject::predictMotion(F64 frame_time)
 {
-    // linear motion
-    //
-    // The correction for update velocities being the average over the simulator's timestep rather
-    // than the velocity at its end is applied once, when the update lands -- see
-    // ALMotionPredictor::finalVelocity. It used to be folded into every frame here, on the stated
-    // assumption that time dilation keeps dt at or above the simulator timestep. Dilation only ever
-    // makes dt smaller, and any viewer running faster than the simulator's 45 Hz is already below
-    // it, so the correction term went negative and on the first frame of a fall -- where velocity
-    // is still near zero -- it was larger than the step it was correcting. Dropped objects moved
-    // upward before they moved down, at 60 fps and above and never at 45.
-    //
-    // *TODO: should also wrap linear accel/velocity in check
-    // to see if object is selected, instead of explicitly
-    // zeroing it out
+    ALMotionPredictor::Motion motion;
+    motion.mPositionRegion        = getPositionRegion();
+    motion.mRotation              = getRotation();
+    motion.mVelocity              = getVelocity();
+    motion.mAcceleration          = getAcceleration();
+    motion.mAngularVelocity       = getAngularVelocity();
+    motion.mAngularVelocityRot    = mAngularVelocityRot;
+    motion.mRotTime               = mRotTime;
+    motion.mLastInterpUpdateSecs  = mLastInterpUpdateSecs.value();
+    motion.mLastMessageUpdateSecs = mLastMessageUpdateSecs.value();
+    motion.mRegionCrossExpire     = mRegionCrossExpire.value();
+    motion.mStatic                = mStatic;
 
-    // An update carrying a region handle the viewer does not know yet leaves mRegionp null without
-    // killing the object, and the clamps below read the region for every predicted position. The
-    // caller already guards this for the time dilation; do the same before predicting anything.
-    if (!mRegionp)
+    ALMotionPredictor::Object object;
+    object.mKind = isAttachment() ? ALMotionPredictor::Kind::Attachment
+                 : isAvatar()     ? ALMotionPredictor::Kind::Avatar
+                                  : ALMotionPredictor::Kind::Object;
+    object.mSelected = isSelected();
+    object.mScale    = getScale();
+
+    ALMotionPredictor::Region region;
+    if (mRegionp)
     {
-        mLastInterpUpdateSecs = frame_time;
-        return;
+        region.mOriginGlobal = mRegionp->getOriginGlobal();
+        region.mWidth        = mRegionp->getWidth();
+        region.mTimeDilation = mRegionp->getTimeDilation();
     }
 
-    const ALMotionPredictor::Tuning& tuning = sPredictionTuning;
+    const ViewerMotionWorld world(mRegionp);
+    const ALMotionPredictor::Step step =
+        mMotionPredictor.step(motion, object, mRegionp ? &region : nullptr, world, frame_time, sPredictionTuning);
 
-    // A frame that spans a stall -- a paused viewer, a snapshot floater holding FreezeTime, a long
-    // hitch -- would otherwise carry every moving object forward by the whole of it in one step.
-    F32 dt = ALMotionPredictor::clampFrameStep(dt_seconds, tuning);
-    F64Seconds time_since_last_update = frame_time - mLastMessageUpdateSecs;
-    if (time_since_last_update <= (F64Seconds)0.0 || dt <= 0.f)
+    mRotTime = motion.mRotTime;
+    if (step.mTurned)
     {
-        // Nothing to integrate this frame, but the clock still has to move: leaving it behind
-        // stores up the whole idle span as one huge dt the moment motion resumes.
-        mLastInterpUpdateSecs = frame_time;
-        return;
+        mAngularVelocityRot = motion.mAngularVelocityRot;
+        setRotation(motion.mRotation);
+        setChanged(MOVED);
     }
 
-    LLVector3 accel = getAcceleration();
-    LLVector3 vel   = getVelocity();
-
-    if (tuning.mMaxTime <= 0.f)
-    {   // Old code path ... unbounded, simple interpolation
-        if (!(accel.isExactlyZero() && vel.isExactlyZero()))
-        {
-            // region local
-            setPositionRegion(ALMotionPredictor::positionDelta(vel, accel, dt) + getPositionRegion());
-            setVelocity(vel + accel*dt);
-
-            // for objects that are spinning but not translating, make sure to flag them as having moved
-            setChanged(MOVED);
-        }
+    if (step.mStopped)
+    {
+        setAcceleration(LLVector3::zero);
     }
-    else if (!accel.isExactlyZero() || !vel.isExactlyZero())        // object is moving
-    {   // Object is moving, and hasn't been too long since we got an update from the server
+    mRegionCrossExpire = motion.mRegionCrossExpire;
 
-        // Calculate predicted position and velocity
-        LLVector3 new_pos = ALMotionPredictor::positionDelta(vel, accel, dt);
-        LLVector3 new_v = accel * dt;
+    if (step.mHeld)
+    {
+        LL_WARNS_ONCE("Interpolate") << "Non-finite predicted motion for " << getID()
+                                     << " -- holding position" << LL_ENDL;
+    }
 
-        // How much of that step to keep. No window can open before the configured phase-out time,
-        // so until then the answer is always "all of it" -- which also keeps the circuit lookup
-        // off the common path.
-        const F32 age = (F32)time_since_last_update.value();
-        if (tuning.mPhaseOutTime > 0.f && age > tuning.mPhaseOutTime)
-        {
-            // The simulator will NOT send updates if the object continues normally on the path
-            // predicted by the velocity and the acceleration (often gravity) sent to the viewer,
-            // so silence on its own is not a fault. What distinguishes the two is this object's
-            // own history: one that had been updating steadily and has now stopped is in trouble,
-            // one that has never established a rate is not evidence of anything.
-            ALMotionPredictor::Window window = mMotionPredictor.phaseOutWindow(tuning);
+    if (step.mMoved)
+    {
+        setPositionRegion(motion.mPositionRegion);
+        setVelocity(motion.mVelocity);
 
-            // The circuit is a second, independent signal -- if it is dead or blocked then nothing
-            // is arriving for any object on it, whatever this one's history says.
-            bool circuit_lost = true;
-            F64Seconds time_since_last_packet(0.0);
-            if (LLCircuitData* cdp = gMessageSystem->mCircuitInfo.findCircuit(mRegionp->getHost()))
-            {
-                time_since_last_packet = LLMessageSystem::getMessageTimeSeconds() - cdp->getLastPacketInTime();
-                circuit_lost = !cdp->isAlive() || cdp->isBlocked();
-            }
-
-            if (!tuning.mCadenceAware)
-            {   // The default: the taper engages only when the whole circuit looks broken. Any
-                // packet at all -- terrain, a ping, someone's chat -- refreshes that clock, so on
-                // a healthy connection prediction runs unbounded, which is what the simulator
-                // expects of an object it has stopped correcting. (ALInterpolationCadenceAware
-                // trades that for the object's own history, above.)
-                if (!circuit_lost && time_since_last_packet <= (F64Seconds)tuning.mPhaseOutTime)
-                {
-                    window = ALMotionPredictor::Window();
-                }
-            }
-            else if (circuit_lost && !window.isTapering())
-            {   // No rate established for this object, but its simulator has stopped talking
-                // altogether. Fall back to the configured window rather than coasting forever.
-                window.mStart = tuning.mPhaseOutTime;
-                window.mEnd   = llmax(tuning.mMaxTime, tuning.mPhaseOutTime);
-            }
-
-            // Note - not killing angular motion here, out of paranoia about stopping rotation for
-            // llTargetOmega objects and not having it restart.
-            const F32 phase_out = ALMotionPredictor::phaseOutFactor(age, window);
-            if (phase_out <= 0.f)
-            {
-                // Prediction has been given up on entirely, so hold where we are. Falling through
-                // would spend the terrain and region-edge clamps below on a zero-length step, and
-                // could still shift the object -- which is not what "stop predicting" should mean.
-                mLastInterpUpdateSecs = frame_time;
-                return;
-            }
-
-            if (phase_out < 1.f)
-            {
-                new_pos = new_pos * phase_out;
-                new_v = new_v * phase_out;
-            }
-        }
-
-        new_pos = new_pos + getPositionRegion();
-        new_v = new_v + vel;
-
-
-        // Clamp interpolated position to minimum underground and maximum region height
-        LLVector3d new_pos_global = mRegionp->getPosGlobalFromRegion(new_pos);
-        F32 min_height;
-        if (isAvatar())
-        {   // Make a better guess about AVs not going underground
-            min_height = LLWorld::getInstance()->resolveLandHeightGlobal(new_pos_global, mRegionp);
-            min_height += (0.5f * getScale().mV[VZ]);
-        }
-        else
-        {   // This will put the object underground, but we can't tell if it will stop
-            // at ground level or not
-            min_height = LLWorld::getInstance()->getMinAllowedZ(this, new_pos_global);
-            // Cap maximum height
-            new_pos.mV[VZ] = llmin(LLWorld::getInstance()->getRegionMaxHeight(), new_pos.mV[VZ]);
-        }
-
-        new_pos.mV[VZ] = llmax(min_height, new_pos.mV[VZ]);
-
-        // Check to see if it's going off the region
-        LLVector3 temp(new_pos.mV[VX], new_pos.mV[VY], 0.f);
-        if (temp.clamp(0.f, mRegionp->getWidth()))
-        {   // Going off this region, so see if we might end up on another region
-            LLVector3d old_pos_global = mRegionp->getPosGlobalFromRegion(getPositionRegion());
-            new_pos_global = mRegionp->getPosGlobalFromRegion(new_pos);     // Re-fetch in case it got clipped above
-
-            // Clip the positions to known regions
-            LLVector3d clip_pos_global = LLWorld::getInstance()->clipToVisibleRegions(old_pos_global, new_pos_global);
-            if (clip_pos_global != new_pos_global)
-            {
-                // Was clipped, so this means we hit a edge where there is no region to enter
-                LLVector3 clip_pos = mRegionp->getPosRegionFromGlobal(clip_pos_global);
-                LL_DEBUGS("Interpolate") << "Hit empty region edge, clipped predicted position to "
-                                         << clip_pos
-                                         << " from " << new_pos << LL_ENDL;
-                new_pos = clip_pos;
-
-                // Stop motion and get server update for bouncing on the edge
-                new_v.clear();
-                setAcceleration(LLVector3::zero);
-            }
-            else
-            {
-                // Check for how long we are crossing.
-                // Note: theoretically we can find time from velocity, acceleration and
-                // distance from border to new position, but it is not going to work
-                // if 'phase_out' activates
-                if (mRegionCrossExpire == 0)
-                {
-                    // Workaround: we can't accurately figure out time when we cross border
-                    // so just write down time 'after the fact', it is far from optimal in
-                    // case of lags, but for lags the prediction phase-out kicks in first
-                    LL_DEBUGS("Interpolate") << "Predicted region crossing, new position " << new_pos << LL_ENDL;
-                    mRegionCrossExpire = frame_time + sMaxRegionCrossingInterpolationTime;
-                }
-                else if (frame_time > mRegionCrossExpire)
-                {
-                    // Predicting crossing over 1s, stop motion
-                    // Stop motion
-                    LL_DEBUGS("Interpolate") << "Predicting region crossing for too long, stopping at " << new_pos << LL_ENDL;
-                    new_v.clear();
-                    setAcceleration(LLVector3::zero);
-                    mRegionCrossExpire = 0;
-                }
-            }
-        }
-        else
-        {
-            mRegionCrossExpire = 0;
-        }
-
-        // Set new position and velocity. The message path already refuses a non-finite position;
-        // the predicted one can pick one up from the region clipping above, and a NaN here reaches
-        // the drawable and the octree, where it is far harder to trace back.
-        if (!new_pos.isFinite() || !new_v.isFinite())
-        {
-            LL_WARNS_ONCE("Interpolate") << "Non-finite predicted motion for " << getID()
-                                         << ", pos " << new_pos << " vel " << new_v
-                                         << " -- holding position" << LL_ENDL;
-            mLastInterpUpdateSecs = frame_time;
-            return;
-        }
-
-        setPositionRegion(new_pos);
-        setVelocity(new_v);
-
-        // Prediction can bring an object to rest on its own -- the region-edge clamps above clear
-        // velocity and acceleration outright. mStatic is otherwise only recomputed when a message
-        // arrives, and if the simulator believes this object already crossed, none ever does: it
-        // stays on the active list and in the more expensive active partition for the rest of the
-        // session, walked every frame to do nothing. Retire it here instead.
-        if (!mStatic
-            && new_v.isExactlyZero()
-            && getAcceleration().isExactlyZero()
-            && getAngularVelocity().isExactlyZero())
+        if (step.mRetired)
         {
             mStatic = true;
             gObjectList.updateActive(this);
@@ -2809,7 +2670,7 @@ void LLViewerObject::interpolateLinearMotion(const F64SecondsImplicit& frame_tim
     }
 
     // Update the last time we did anything
-    mLastInterpUpdateSecs = frame_time;
+    mLastInterpUpdateSecs = (F64Seconds)motion.mLastInterpUpdateSecs;
 }
 
 
@@ -7438,43 +7299,6 @@ U8 LLViewerObject::getPhysicsShapeType() const
     }
 
     return mPhysicsShapeType;
-}
-
-void LLViewerObject::applyAngularVelocity(F32 dt)
-{
-    //do target omega here
-    mRotTime += dt;
-    LLVector3 ang_vel = getAngularVelocity();
-    F32 omega = ang_vel.magVecSquared();
-    F32 angle = 0.0f;
-    LLQuaternion dQ;
-    if (omega > 0.00001f)
-    {
-        omega = sqrt(omega);
-        angle = omega * dt;
-
-        ang_vel *= 1.f/omega;
-
-        // calculate the delta increment based on the object's angular velocity
-        dQ.setQuat(angle, ang_vel);
-
-        // Quaternion multiplication does not renormalise, and both of these accumulate one product
-        // per frame for as long as the object spins. An llTargetOmega object that never receives a
-        // rotation update -- the common case, since the simulator has nothing to correct -- drifts
-        // off the unit sphere, and a rotation built from a quaternion of magnitude m scales the
-        // object by m*m. Measured at 8 h and 300 fps that is a fifth of the object's size.
-
-        // accumulate the angular velocity rotations to re-apply in the case of an object update
-        mAngularVelocityRot *= dQ;
-        mAngularVelocityRot.normalize();
-
-        // Just apply the delta increment to the current rotation
-        LLQuaternion new_rot = getRotation() * dQ;
-        new_rot.normalize();
-        setRotation(new_rot);
-
-        setChanged(MOVED);
-    }
 }
 
 void LLViewerObject::resetRotTime()

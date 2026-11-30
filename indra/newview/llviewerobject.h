@@ -257,7 +257,6 @@ private:
     void                rebuildMaterial();
 public:
     void                resetRot();
-    void                applyAngularVelocity(F32 dt);
 
     void setLineWidthForWindowSize(S32 window_width);
 
@@ -776,8 +775,8 @@ private:
     // and the update wasn't due to this agent's last action.
     U32 checkMediaURL(const std::string &media_url);
 
-    // Motion prediction between updates
-    void interpolateLinearMotion(const F64SecondsImplicit & frame_time, const F32SecondsImplicit & dt);
+    // Motion prediction between updates: one frame's step, by ALMotionPredictor::step
+    void predictMotion(F64 frame_time);
 
     static void initObjectDataMap();
 
@@ -1059,13 +1058,13 @@ protected:
 
     static void setPhaseOutUpdateInterpolationTime(F32 value)   { sPredictionTuning.mPhaseOutTime = value;  }
     static void setMaxUpdateInterpolationTime(F32 value)        { sPredictionTuning.mMaxTime = value;      }
-    static void setMaxRegionCrossingInterpolationTime(F32 value)        { sMaxRegionCrossingInterpolationTime = (F64Seconds) value; }
+    static void setMaxRegionCrossingInterpolationTime(F32 value)        { sPredictionTuning.mRegionCrossingTime = value; }
 
     static void setPredictionCadenceAware(bool value)   { sPredictionTuning.mCadenceAware = value;  }
     static void setPredictionCadenceFactor(F32 value)   { sPredictionTuning.mCadenceFactor = value; }
     static void setPredictionMaxFrameStep(F32 value)    { sPredictionTuning.mMaxFrameStep = value;  }
 
-    static void setVelocityInterpolate(bool value)      { sVelocityInterpolate = value; }
+    static void setVelocityInterpolate(bool value)      { sPredictionTuning.mVelocityInterpolate = value; }
     static void setPingInterpolate(bool value)          { sPingInterpolate = value; }
 
 private:
@@ -1074,9 +1073,7 @@ private:
     // How prediction behaves, shared by every object. The per-object half of the decision -- how
     // often this particular object actually sends updates -- lives in mMotionPredictor.
     static ALMotionPredictor::Tuning sPredictionTuning;
-    static F64Seconds sMaxRegionCrossingInterpolationTime;          // For motion interpolation
 
-    static bool sVelocityInterpolate;
     static bool sPingInterpolate;
 
     bool mCachedOwnerInMuteList;
