@@ -1865,10 +1865,21 @@ namespace
         return grid;
     }
 
+    aloracle_land landFrom(const std::vector<float>& heights, const float* const (&neighbors)[8])
+    {
+        aloracle_land land{ heights.data(), 257, {} };
+        for (int dir = 0; dir < 8; ++dir)
+        {
+            land.neighbors[dir] = neighbors[dir];
+        }
+        return land;
+    }
+
     float landHeight(const std::vector<float>& heights, const float* const (&neighbors)[8], float x, float y)
     {
+        const aloracle_land land = landFrom(heights, neighbors);
         float height = -1.f;
-        REQUIRE(aloracle_land_height(heights.data(), 257, 256.f, neighbors, x, y, &height) == ALORACLE_OK);
+        REQUIRE(aloracle_land_height(&land, 256.f, x, y, &height) == ALORACLE_OK);
         return height;
     }
 
@@ -1904,10 +1915,37 @@ namespace
     {
         const std::vector<float> flat = landOf([](int, int) { return 20.f; });
         const float* const none[8] = {};
+        aloracle_land land = landFrom(flat, none);
         float height = 0.f;
-        CHECK(aloracle_land_height(flat.data(), 1, 256.f, none, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
-        CHECK(aloracle_land_height(nullptr, 257, 256.f, none, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
-        CHECK(aloracle_land_height(flat.data(), 257, 256.f, nullptr, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
-        CHECK(aloracle_land_height(flat.data(), 257, 256.f, none, 1.f, 1.f, nullptr) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_land_height(&land, 256.f, 1.f, 1.f, nullptr) == ALORACLE_BAD_ARGUMENT);
+        CHECK(aloracle_land_height(nullptr, 256.f, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
+        land.grids_per_edge = 1;
+        CHECK(aloracle_land_height(&land, 256.f, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
+        land = landFrom(flat, none);
+        land.heights = nullptr;
+        CHECK(aloracle_land_height(&land, 256.f, 1.f, 1.f, &height) == ALORACLE_BAD_ARGUMENT);
+
+        UNSCOPED_INFO("nor does a step take it");
+        aloracle_motion motion = stillAt(128.f, 128.f, 100.f);
+        motion.velocity[2] = -1.f;
+        aloracle_motion_frame frame = frameAt(10.5);
+        frame.land = &land;
+        CHECK(aloracle_motion_step(&motion, nullptr, &frame, nullptr, nullptr) == ALORACLE_BAD_ARGUMENT);
+    }
+
+    TEST_CASE("aloracle: a step holds an object no deeper than its radius under the land it's given", "[aloracle]")
+    {
+        // Rising a metre east per metre, so 100.5 m up at x 100.5.
+        const std::vector<float> slope = landOf([](int column, int) { return (float)column; });
+        const float* const none[8] = {};
+        const aloracle_land land = landFrom(slope, none);
+        aloracle_motion motion = stillAt(100.5f, 128.f, 150.f);
+        motion.velocity[2] = -200.f;
+        aloracle_motion_frame frame = frameAt(10.5);
+        frame.land_height = 1000.f;
+        frame.land = &land;
+        REQUIRE(aloracle_motion_step(&motion, nullptr, &frame, nullptr, nullptr) == ALORACLE_OK);
+        // The unit cube's radius is half its diagonal.
+        CHECK(std::fabs(motion.position[2] - (100.5f - 0.5f * std::sqrt(3.f))) <= 1e-4f);
     }
 }

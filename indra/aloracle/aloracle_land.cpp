@@ -30,48 +30,54 @@
 
 #include "../newview/alterrainsurfacemaps.h"
 
-int32_t aloracle_land_height(const float* heights,
-                             int32_t grids_per_edge,
-                             float width,
-                             const float* const neighbors[8],
-                             float x,
-                             float y,
-                             float* height)
+namespace aloracle
 {
-    if (!heights || !neighbors || !height || grids_per_edge < 2)
+    bool readable(const aloracle_land& land)
+    {
+        return land.heights && land.grids_per_edge >= 2;
+    }
+
+    float landHeight(const aloracle_land& land, float width, float x, float y)
+    {
+        const S32 grids_per_edge = land.grids_per_edge;
+        bool has_neighbor[8];
+        for (U32 dir = 0; dir < 8; ++dir)
+        {
+            has_neighbor[dir] = land.neighbors[dir] != nullptr;
+        }
+
+        // LLSurface::create's spacing.
+        const F32 meters_per_grid = width / ((F32)(grids_per_edge - 1));
+        const F32 meters_per_edge = meters_per_grid * (grids_per_edge - 1);
+
+        // LLSurface::resolveHeightRegion with smoothing on, through
+        // LLSurface::smoothHeight, whose samples LLSurface::sampleZ reads.
+        if (!(x >= 0.f && x <= meters_per_edge && y >= 0.f && y <= meters_per_edge))
+        {
+            return 0.f;
+        }
+        const F32 oometerspergrid = 1.f / meters_per_grid;
+        const auto sample = [&](S32 gx, S32 gy)
+        {
+            const U32 dir = ALTerrainSurfaceMaps::resolve(gx, gy, grids_per_edge, has_neighbor);
+            const float* owner = dir == MIDDLE ? land.heights : land.neighbors[dir];
+            const S32 last = grids_per_edge - 1;
+            return owner[llclamp(gx, 0, last) + llclamp(gy, 0, last) * grids_per_edge];
+        };
+        return ALTerrainSurfaceMaps::smoothHeight(x * oometerspergrid, y * oometerspergrid, sample, nullptr, nullptr);
+    }
+}
+
+int32_t aloracle_land_height(const aloracle_land* land, float width, float x, float y, float* height)
+{
+    if (!land || !height || !aloracle::readable(*land))
     {
         return ALORACLE_BAD_ARGUMENT;
     }
     return aloracle::guarded(
         [&]() -> int32_t
         {
-            bool has_neighbor[8];
-            for (U32 dir = 0; dir < 8; ++dir)
-            {
-                has_neighbor[dir] = neighbors[dir] != nullptr;
-            }
-
-            // LLSurface::create's spacing.
-            const F32 meters_per_grid = width / ((F32)(grids_per_edge - 1));
-            const F32 meters_per_edge = meters_per_grid * (grids_per_edge - 1);
-
-            // LLSurface::resolveHeightRegion with smoothing on, through
-            // LLSurface::smoothHeight, whose samples LLSurface::sampleZ reads.
-            F32 resolved = 0.f;
-            if (x >= 0.f && x <= meters_per_edge && y >= 0.f && y <= meters_per_edge)
-            {
-                const F32 oometerspergrid = 1.f / meters_per_grid;
-                const auto sample = [&](S32 gx, S32 gy)
-                {
-                    const U32 dir = ALTerrainSurfaceMaps::resolve(gx, gy, grids_per_edge, has_neighbor);
-                    const float* owner = dir == MIDDLE ? heights : neighbors[dir];
-                    const S32 last = grids_per_edge - 1;
-                    return owner[llclamp(gx, 0, last) + llclamp(gy, 0, last) * grids_per_edge];
-                };
-                resolved = ALTerrainSurfaceMaps::smoothHeight(x * oometerspergrid, y * oometerspergrid, sample,
-                                                              nullptr, nullptr);
-            }
-            *height = resolved;
+            *height = aloracle::landHeight(*land, width, x, y);
             return ALORACLE_OK;
         });
 }

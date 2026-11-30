@@ -61,7 +61,7 @@ namespace
         }
     }
 
-    /// The object's region and nothing else, its land flat under the
+    /// The object's region and nothing else, its land the frame's under the
     /// ceiling. A move past the region's edge, which LLWorld would hold to
     /// the regions it knows, is noted rather than answered.
     class RegionAlone final : public ALMotionPredictor::World
@@ -77,7 +77,26 @@ namespace
             return circuit;
         }
 
-        F32 landHeight(const LLVector3d&) const override { return mFrame.land_height; }
+        // LLWorld::resolveLandHeightGlobal, with the object's region the only
+        // one: LLViewerRegion::pointInRegionGlobal, then
+        // LLSurface::resolveHeightGlobal.
+        F32 landHeight(const LLVector3d& pos_global) const override
+        {
+            if (!mFrame.land)
+            {
+                return mFrame.land_height;
+            }
+            const LLVector3d origin(mFrame.region_origin[0], mFrame.region_origin[1], mFrame.region_origin[2]);
+            LLVector3 pos_region;
+            pos_region.setVec(pos_global - origin);
+            const F32 width = mFrame.region_width;
+            if (pos_region.mV[VX] < 0 || pos_region.mV[VX] >= width || pos_region.mV[VY] < 0
+                || pos_region.mV[VY] >= width)
+            {
+                return 0.f;
+            }
+            return aloracle::landHeight(*mFrame.land, width, pos_region.mV[VX], pos_region.mV[VY]);
+        }
 
         // LLWorld::getRegionMaxHeight
         F32 maxHeight() const override { return MAX_OBJECT_Z; }
@@ -144,7 +163,7 @@ int32_t aloracle_motion_step(aloracle_motion* motion,
                              int32_t* changed)
 {
     ALMotionPredictor::Object object;
-    if (!motion || !frame || !kindOf(frame->kind, object.mKind))
+    if (!motion || !frame || !kindOf(frame->kind, object.mKind) || (frame->land && !aloracle::readable(*frame->land)))
     {
         return ALORACLE_BAD_ARGUMENT;
     }

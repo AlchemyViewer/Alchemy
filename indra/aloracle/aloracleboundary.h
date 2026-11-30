@@ -88,4 +88,11 @@ namespace aloracle
 
     /// Hands a value to the caller in *out, in LLSD binary.
     int32_t giveValue(const LLSD& value, aloracle_bytes* out);
+
+    /// Whether a land can be read: it has heights, at least 2 a side.
+    bool readable(const aloracle_land& land);
+
+    /// The land's height at x, y metres into its region, width metres a
+    /// side, as aloracle_land_height gives it, of a land that's readable.
+    float landHeight(const aloracle_land& land, float width, float x, float y);
 }
