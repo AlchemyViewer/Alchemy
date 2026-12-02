@@ -2035,11 +2035,10 @@ void manager(U32 epoch)
         }
         if (base_network)
         {
-            if (F64(LLTimer::getTotalSeconds()) >= sRuntime.next_list)
-            {
-                sRuntime.list_needed = true;
-                sRuntime.list_retry_used = false;
-            }
+            // A list that is still owed after a failure keeps the retry it spent,
+            // so a second failure gives it up until its interval has passed.
+            markListDue(F64(LLTimer::getTotalSeconds()), sRuntime.next_list,
+                        sRuntime.list_needed, sRuntime.list_retry_used);
             if (sRuntime.list_needed)
             {
                 requestList(context, epoch);

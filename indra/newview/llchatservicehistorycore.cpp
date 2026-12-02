@@ -1090,6 +1090,15 @@ bool legacyWallMayPrecedeService(F64 wall_epoch, F64 service_epoch)
     return wall_epoch + 7.0 * 3600.0 < service_epoch;
 }
 
+void markListDue(F64 now, F64 next_list, bool& list_needed, bool& list_retry_used)
+{
+    if (now >= next_list && !list_needed)
+    {
+        list_needed = true;
+        list_retry_used = false;
+    }
+}
+
 bool parseCreatedAt(const std::string& text, std::string& normalized)
 {
     // Match the entire ISO timestamp, with bounded clock/offset fields and an
