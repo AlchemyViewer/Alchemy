@@ -34,7 +34,7 @@
  *   allocator's functions and user pointer, which a decoder or encoder and
  *   what it hands out keep. Each object it makes is freed with its own
  *   _free function, which ignores NULL: decoders, encoders, codestreams,
- *   planes and cancellation tokens. Memory it hands out comes from the
+ *   planes, cancellation tokens and pools. Memory it hands out comes from the
  *   allocator of the decoder or encoder that made it, outlives that decoder
  *   or encoder, and is freed with its own function: an image's pixels with
  *   pnj2k_image_free, planes with pnj2k_planes_free, an encode's bytes with
@@ -48,7 +48,8 @@
  *   makes one for each thread. Any number of threads may decode from, ask
  *   the reach of, or query one codestream at once; extending it needs it
  *   alone. Planes are read by any number of threads at once and freed
- *   once. A cancellation token is raised or reset from any thread. Every
+ *   once. A cancellation token is raised or reset from any thread. Any
+ *   number of decoders decode on one pool at once, sharing its threads. Every
  *   object may be freed on any thread; an allocator's allocate runs on the
  *   thread of the call that allocates, and its deallocate on whichever
  *   thread frees. Neither may call a pnj2k function on the decoder, encoder
@@ -85,7 +86,7 @@
  * a status, or a field in a struct's `reserved` bytes or at its end, which
  * `struct_size` tells apart, does not.
  */
-#define PNJ2K_ABI_VERSION 5
+#define PNJ2K_ABI_VERSION 6
 
 /**
  * `pnj2k_decode_params.flags`: writes the last row first, as images
@@ -102,10 +103,9 @@
  * It applies to components of up to 8 bits.
  *
  * A decode runs it in 16-bit fixed point for them by default, which is
- * faster and within about a code value of floating point; the tightest
- * limits of ITU-T T.803 ask for floating point. An image's alpha, the
- * second component of two or the fourth of four, runs in floating point
- * either way, so that its 0 and 255 stay 0 and 255.
+ * faster and within about a code value of floating point. An image's
+ * alpha, the second component of two or the fourth of four, runs in
+ * floating point either way, so that its 0 and 255 stay 0 and 255.
  */
 #define PNJ2K_FLOATING_POINT 2
 
@@ -205,6 +205,9 @@
 /**
  * `pnj2k_encode_params.flags`: no quality cap; every layer filled to its
  * size.
+ *
+ * That is the default of either preset since ABI 6, so the flag changes
+ * only an encode whose `quality_cap` is set, which it has ignored.
  */
 #define PNJ2K_ENCODE_NO_QUALITY_CAP (1 << 20)
 
@@ -679,8 +682,13 @@ typedef enum pnj2k_warning_kind {
    * does not have, which a decode into pixels refuses with
    * `PNJ2K_INVALID_DATA`; or a channel definition box that names a channel
    * the image does not have, leaves one out, gives a colour no channel, or
-   * gives two channels one type and association. The codestream's size is
-   * used, and a definition of a channel the image lacks is ignored.
+   * gives two channels one type and association or a colour two opacity
+   * channels (I.5.3.6), or makes a channel of
+   * signed values opacity (T.800 Table I.16); or a colour
+   * specification box of sRGB, greyscale or sYCC over a colour channel of
+   * signed values, which none of them takes (T.800 Table I.10). The
+   * codestream's size is used, and a definition of a channel the image
+   * lacks is ignored.
    */
   PNJ2K_WARNING_INVALID_BOX = 20,
   /**
@@ -723,7 +731,12 @@ typedef enum pnj2k_content {
  */
 typedef enum pnj2k_weighting {
   /**
-   * The library's default.
+   * The preset's: none for Part 1's, and for Second Life's upload
+   * profile `PNJ2K_WEIGHTING_DISTANCE` for texels seen close up.
+   *
+   * The profile applies whichever weighting is set at half strength,
+   * each weight's square root, and counts alpha's error one and a half
+   * times colour's; Part 1's applies it whole and counts them alike.
    */
   PNJ2K_WEIGHTING_DEFAULT = 0,
   /**
@@ -958,6 +971,18 @@ typedef struct pnj2k_encoder pnj2k_encoder;
  * samples back to the decoder's allocator. It outlives its decoder.
  */
 typedef struct pnj2k_planes pnj2k_planes;
+
+/**
+ * A pool of threads that any number of decoders decode on at once, and
+ * encoders encode on.
+ *
+ * Decodes and encodes given one pool share its threads between them, where
+ * decoders and encoders with threads of their own would each run as many
+ * as their calls ask for. An opaque handle: any number of threads may
+ * decode and encode on it at once, and it is freed once, on any thread,
+ * with `pnj2k_pool_free`.
+ */
+typedef struct pnj2k_pool pnj2k_pool;
 
 /**
  * What a call did: `PNJ2K_OK`, or why it failed.
@@ -1337,12 +1362,21 @@ typedef struct pnj2k_decode_params {
    * available parallelism. Threads start for each decode unless the
    * `parallel` feature is enabled, which retains a pool sized for the
    * last decode.
+   *
+   * With `pool` set it is the most of the pool's threads the decode
+   * spreads over, and 0 is every one of them.
    */
   uint32_t threads;
   /**
    * Zero.
    */
   uint32_t reserved;
+  /**
+   * A pool from `pnj2k_pool_new` whose threads the decode spreads over,
+   * shared with every other decode given it; NULL for the decoder's own
+   * threads. It must stay valid until the decode returns.
+   */
+  const struct pnj2k_pool *pool;
 } pnj2k_decode_params;
 
 /**
@@ -1716,7 +1750,7 @@ typedef struct pnj2k_component_params {
    */
   uint32_t quantisation_style;
   /**
-   * The fewest guard bits, 1 to 7.
+   * The fewest guard bits, 0 to 7.
    */
   uint32_t guard_bits;
   /**
@@ -1847,7 +1881,7 @@ typedef struct pnj2k_codestream_params {
    */
   uint32_t quantisation_style;
   /**
-   * The fewest guard bits, 1 to 7.
+   * The fewest guard bits, 0 to 7.
    */
   uint32_t guard_bits;
   /**
@@ -1905,7 +1939,7 @@ typedef struct pnj2k_codestream_params {
    *
    * Each `pnj2k_comment`'s `data` and `len` are its bytes, and its
    * `registration` is 0 for binary data or 1 for UTF-8 text, written in
-   * ISO/IEC 8859-15.
+   * ISO/IEC 8859-15. One of no bytes writes no segment.
    */
   const struct pnj2k_comment *comments;
   /**
@@ -1966,6 +2000,11 @@ typedef struct pnj2k_channel_definition {
   uint32_t channel;
   /**
    * 0 colour, 1 opacity, 2 premultiplied opacity, 65535 unspecified.
+   *
+   * An opacity channel of either kind comes of an unsigned component or
+   * palette column: a signed one is `PNJ2K_INVALID_REQUEST` (T.800 Table
+   * I.16), and so is a second for one colour, its own or the whole
+   * image's (I.5.3.6).
    */
   uint32_t kind;
   /**
@@ -2036,7 +2075,9 @@ typedef struct pnj2k_jp2_params {
   /**
    * An enumerated colour space: 16 sRGB, 17 greyscale or 18 sYCC.
    *
-   * 0 for the default, or for `icc`.
+   * 0 for the default, or for `icc`. The default and each of these take
+   * colour channels of unsigned values alone (T.800 Table I.10): a signed
+   * one is `PNJ2K_INVALID_REQUEST` unless `icc` is given.
    */
   uint32_t enumerated;
   /**
@@ -2123,7 +2164,8 @@ typedef struct pnj2k_encode_params {
    * It is written in ISO/IEC 8859-15 (Latin-9), as its registration says:
    * text with a character Latin-9 does not have, or of more than 65,531
    * characters, is `PNJ2K_INVALID_REQUEST`, and bytes that are not UTF-8
-   * are `PNJ2K_INVALID_ARGUMENT`.
+   * are `PNJ2K_INVALID_ARGUMENT`. Empty text writes no segment, since none
+   * holds it (T.800 Table A.43).
    */
   const char *comment;
   /**
@@ -2165,11 +2207,14 @@ typedef struct pnj2k_encode_params {
   /**
    * The mean squared error per sample past which no more passes are added.
    *
-   * It is in 8-bit code values, above 0; 0 for the default, so that a
-   * zeroed struct takes it. A cap of 0 would add every pass, which
-   * `PNJ2K_ENCODE_NO_QUALITY_CAP` asks for. Any other value is
-   * `PNJ2K_INVALID_ARGUMENT`. Ignored under `PNJ2K_ENCODE_NO_QUALITY_CAP`
-   * and when lossless.
+   * The cap is colour's: an image's alpha, the second component of two or
+   * the fourth of four, takes passes up to each layer's size as with no
+   * cap.
+   *
+   * It is in 8-bit code values, above 0; 0 for no cap, the default of
+   * either preset, so that a zeroed struct fills every layer to its size.
+   * Any other value is `PNJ2K_INVALID_ARGUMENT`. Ignored under
+   * `PNJ2K_ENCODE_NO_QUALITY_CAP` and when lossless.
    */
   float quality_cap;
   /**
@@ -2177,9 +2222,32 @@ typedef struct pnj2k_encode_params {
    */
   uint32_t preset;
   /**
-   * Must be zero; reserved for a later field.
+   * Number of encode threads, including the caller.
+   *
+   * Other threads read the image in, transform it and code its
+   * code-blocks beside the caller's. The bytes are those of an encode on
+   * the caller alone.
+   *
+   * What each thread past the first reserves counts against what the
+   * image allows its tile layouts, 16 bytes a sample and 64 MiB: the
+   * magnitudes of its largest code-block for one that codes, and the
+   * wavelet's working memory, a component's samples again, for one that
+   * transforms. An encode whose layouts come near that is
+   * `PNJ2K_INVALID_REQUEST` on many threads where it is taken on few.
+   *
+   * 0 or 1 uses only the caller. The count is capped at the machine's
+   * available parallelism, and an encode runs on no more threads than
+   * its image has work for: a small one on the caller's alone. Threads
+   * start for each encode unless the `parallel` feature is enabled,
+   * which retains a pool sized for the last encode.
+   *
+   * With `pool` set it is the most of the pool's threads the encode
+   * spreads over, and 0 is every one of them.
+   *
+   * The field was reserved, and zero, before it was this: a program
+   * built then encodes on its caller's thread, as it did.
    */
-  uint32_t reserved;
+  uint32_t threads;
   /**
    * The codestream's parameters, past the preset's; NULL for the
    * preset's.
@@ -2191,6 +2259,12 @@ typedef struct pnj2k_encode_params {
    * NULL for a raw codestream.
    */
   const struct pnj2k_jp2_params *jp2;
+  /**
+   * A pool from `pnj2k_pool_new` whose threads the encode spreads over,
+   * shared with every decode and encode given it; NULL for the encoder's
+   * own threads. It must stay valid until the encode returns.
+   */
+  const struct pnj2k_pool *pool;
 } pnj2k_encode_params;
 
 /**
@@ -2369,7 +2443,9 @@ typedef struct pnj2k_components {
  * or of more pixels than 64 times the image's and 2048 by 2048 together.
  * Or encode parameters that ask more of the encoder than the image allows:
  * packets, or its tiles' resolutions and subbands, past four for each of
- * its samples and 2^20 more; tile layouts of code-blocks, precincts and
+ * its samples and 2^20 more; steps of ordering the tiles' packets, one for
+ * each progression change and each resolution of each tile, past 16 a
+ * sample and 2^24 more; tile layouts of code-blocks, precincts and
  * tag trees past 16 bytes a sample and 64 MiB more; sizings of a
  * code-block or a packet by its layers' allocation past 16 a sample and
  * 2^24 more, which may be found only once the image is coded; or a region
@@ -2868,7 +2944,9 @@ pnj2k_status pnj2k_decode(struct pnj2k_decoder *dec,
  * another decode as it is, whatever that decode's row. Pixels in the
  * caller's own buffer are left alone, and only `release` and
  * `release_user` cleared. It needs no decoder, runs on any thread, and
- * ignores NULL and an image whose `struct_size` it does not take.
+ * ignores NULL and an image whose `struct_size` it does not take. Fields
+ * a later header's struct holds past this library's are neither read nor
+ * written.
  *
  * # Safety
  *
@@ -2986,6 +3064,9 @@ const char *pnj2k_encoder_last_error(const struct pnj2k_encoder *enc);
  * the buffer, which `pnj2k_buffer_free` releases. Sets `data`, `len`,
  * `capacity`, `release` and `release_user`. `enc` stores any error message.
  *
+ * The encode runs on the caller's thread, and on others beside it where
+ * `params->threads` or `params->pool` asks: to the same bytes.
+ *
  * `out` is checked first. If both `data` and `release` are set, it still
  * holds library-owned bytes and the call returns `PNJ2K_INVALID_ARGUMENT`.
  * Free the buffer with `pnj2k_buffer_free` before encoding again.
@@ -2997,8 +3078,9 @@ const char *pnj2k_encoder_last_error(const struct pnj2k_encoder *enc);
  * thread is using; `image` is NULL or points to a `pnj2k_source` whose
  * `struct_size` is set and whose `pixels` are `size` readable bytes;
  * `params` is NULL or points to a `pnj2k_encode_params` whose
- * `struct_size` is set and whose `comment` is NULL or NUL-terminated; `out`
- * is NULL or points to a `pnj2k_buffer` whose `struct_size` is set.
+ * `struct_size` is set, whose `comment` is NULL or NUL-terminated and whose
+ * `pool` is NULL or a pool from `pnj2k_pool_new`; `out` is NULL or points
+ * to a `pnj2k_buffer` whose `struct_size` is set.
  */
 pnj2k_status pnj2k_encode(struct pnj2k_encoder *enc,
                           const struct pnj2k_source *image,
@@ -3071,6 +3153,8 @@ pnj2k_status pnj2k_resize(struct pnj2k_encoder *enc,
  * `buffer->release`, and `data`, `len`, `capacity`, `release` and
  * `release_user` are cleared. It needs no encoder, runs on any thread,
  * and ignores NULL and a buffer whose `struct_size` it does not take.
+ * Fields a later header's struct holds past this library's are neither
+ * read nor written.
  *
  * # Safety
  *
@@ -3078,6 +3162,45 @@ pnj2k_status pnj2k_resize(struct pnj2k_encoder *enc,
  * bytes not used again.
  */
 void pnj2k_buffer_free(struct pnj2k_buffer *buffer);
+
+/**
+ * Makes a pool of `threads` threads for decodes and encodes to share: as
+ * many as the machine runs at once for 0, and never more than that.
+ *
+ * A decode whose `pnj2k_decode_params.pool` names the pool, or an encode
+ * whose `pnj2k_encode_params.pool` does, spreads over the pool's threads
+ * rather than its decoder's or encoder's own, so that decoders and
+ * encoders on many threads run no more threads between them than the pool
+ * has. With the crate's `parallel` feature the pool keeps its threads, and
+ * calls that find them busy wait their turn. Without it the pool starts
+ * threads for each call, as a decoder does, and a call that finds them all
+ * taken runs on its caller's thread.
+ *
+ * Never NULL; running out of memory aborts. Free it with
+ * `pnj2k_pool_free`.
+ */
+struct pnj2k_pool *pnj2k_pool_new(uint32_t threads);
+
+/**
+ * The most threads a decode or an encode on `pool` spreads over; 0 for
+ * NULL.
+ *
+ * # Safety
+ *
+ * `pool` is NULL or a pool from `pnj2k_pool_new`.
+ */
+uint32_t pnj2k_pool_threads(const struct pnj2k_pool *pool);
+
+/**
+ * Frees a pool, on any thread, once no decode or encode given it runs.
+ * NULL is ignored.
+ *
+ * # Safety
+ *
+ * `pool` is NULL or a pool from `pnj2k_pool_new` that no decode or encode
+ * is using, not used again.
+ */
+void pnj2k_pool_free(struct pnj2k_pool *pool);
 
 #ifdef __cplusplus
 }  // extern "C"
