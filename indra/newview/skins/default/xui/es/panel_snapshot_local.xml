@@ -28,5 +28,6 @@
 	<flyout_button label="Guardar" name="save_btn" tool_tip="Guardar la imagen en un archivo">
 		<flyout_button.item label="Guardar" name="save_item"/>
 		<flyout_button.item label="Guardar como..." name="saveas_item"/>
+		<flyout_button.item label="Copiar al portapapeles" name="clipboard_item"/>
 	</flyout_button>
 </panel>

@@ -28,5 +28,6 @@
 	<flyout_button label="Kaydet" name="save_btn" tool_tip="Görüntüyü bir dosyaya kaydet">
 		<flyout_button.item label="Kaydet" name="save_item"/>
 		<flyout_button.item label="Farklı Kaydet..." name="saveas_item"/>
+		<flyout_button.item label="Panoya Kopyala" name="clipboard_item"/>
 	</flyout_button>
 </panel>

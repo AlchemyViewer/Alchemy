@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Сохранено на компьютере!
 	</string>
+	<string name="clipboard_succeeded_str">
+		Скопировано в буфер обмена!
+	</string>
 	<string name="profile_failed_str">
 		Не удалось передать изображение в ваш профиль.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Не удалось сохранить на компьютере.
+	</string>
+	<string name="clipboard_failed_str">
+		Не удалось скопировать в буфер обмена.
 	</string>
 	<button label="ОБНОВИТЬ" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

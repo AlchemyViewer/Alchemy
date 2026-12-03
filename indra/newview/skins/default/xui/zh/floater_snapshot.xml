@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		成功存入電腦！
 	</string>
+	<string name="clipboard_succeeded_str">
+		成功複製到剪貼簿！
+	</string>
 	<string name="profile_failed_str">
 		上傳圖像到你的檔案訊息發佈時出錯。
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		無法儲入電腦。
+	</string>
+	<string name="clipboard_failed_str">
+		無法複製到剪貼簿。
 	</string>
 	<button label="刷新" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

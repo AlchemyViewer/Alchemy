@@ -28,5 +28,6 @@
 	<flyout_button label="Speichern" name="save_btn" tool_tip="Bild als Datei speichern">
 		<flyout_button.item label="Speichern" name="save_item"/>
 		<flyout_button.item label="Speichern unter..." name="saveas_item"/>
+		<flyout_button.item label="In Zwischenablage kopieren" name="clipboard_item"/>
 	</flyout_button>
 </panel>

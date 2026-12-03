@@ -28,5 +28,6 @@
 	<flyout_button label="儲存" name="save_btn" tool_tip="儲存圖像到檔案">
 		<flyout_button.item label="儲存" name="save_item"/>
 		<flyout_button.item label="另存..." name="saveas_item"/>
+		<flyout_button.item label="複製到剪貼簿" name="clipboard_item"/>
 	</flyout_button>
 </panel>

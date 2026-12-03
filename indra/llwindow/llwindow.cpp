@@ -245,6 +245,12 @@ void LLWindow::processMiscNativeEvents()
     // do nothing unless subclassed
 }
 
+// virtual
+bool LLWindow::copyImageToClipboard(const LLClipboardImage& image)
+{
+    return false; // fail
+}
+
 //virtual
 bool LLWindow::isPrimaryTextAvailable()
 {

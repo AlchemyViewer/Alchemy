@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Enregistrement sur l&apos;ordinateur effectué !
 	</string>
+	<string name="clipboard_succeeded_str">
+		Copie dans le presse-papiers effectuée !
+	</string>
 	<string name="profile_failed_str">
 		Échec de chargement de l&apos;image sur le flux de votre profil.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Échec d&apos;enregistrement sur l&apos;ordinateur.
+	</string>
+	<string name="clipboard_failed_str">
+		Échec de la copie dans le presse-papiers.
 	</string>
 	<button label="ACTUALISER" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

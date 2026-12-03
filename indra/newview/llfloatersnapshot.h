@@ -176,6 +176,7 @@ public:
 
     typedef boost::signals2::signal<void(void)> snapshot_saved_signal_t;
     void saveLocal(const snapshot_saved_signal_t::slot_type& success_cb, const snapshot_saved_signal_t::slot_type& failure_cb);
+    bool copyToClipboard();
     static void setAgentEmail(const std::string& email);
 
     bool isWaitingState();

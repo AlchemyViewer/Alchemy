@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Bilgisayara Kaydedildi!
 	</string>
+	<string name="clipboard_succeeded_str">
+		Panoya Kopyalandı!
+	</string>
 	<string name="profile_failed_str">
 		Görüntü Profil Akışınıza yüklenemedi.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Bilgisayara kaydedilemedi.
+	</string>
+	<string name="clipboard_failed_str">
+		Panoya kopyalanamadı.
 	</string>
 	<button label="YENİLE" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

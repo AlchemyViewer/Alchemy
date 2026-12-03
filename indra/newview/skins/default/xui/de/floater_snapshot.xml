@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Auf Computer gespeichert!
 	</string>
+	<string name="clipboard_succeeded_str">
+		In die Zwischenablage kopiert!
+	</string>
 	<string name="profile_failed_str">
 		Fehler beim Hochladen des Bilds in Ihr Profil.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Fehler beim Speichern auf dem Computer.
+	</string>
+	<string name="clipboard_failed_str">
+		Fehler beim Kopieren in die Zwischenablage.
 	</string>
 	<button label="AKTUALISIEREN" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

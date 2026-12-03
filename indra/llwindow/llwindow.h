@@ -34,6 +34,8 @@
 #include "llinstancetracker.h"
 #include "llsd.h"
 
+#include <vector>
+
 class LLSplashScreen;
 class LLPreeditor;
 class LLWindowCallbacks;
@@ -43,6 +45,23 @@ struct LLFontFallbackMatch
 {
     std::string mPath;
     S32 mFaceIndex = 0;
+};
+
+
+// An image for the clipboard
+struct LLClipboardImage
+{
+    struct Encoded
+    {
+        std::string mMimeType; // "image/png", "image/jpeg", ...
+        std::vector<U8> mData;
+    };
+    std::vector<Encoded> mEncoded; // most preferred first
+
+    S32 mWidth = 0;
+    S32 mHeight = 0;
+    S32 mComponents = 0; // 3 or 4
+    const U8* mPixels = nullptr;
 };
 
 // Refer to llwindow_test in test/common/llwindow for usage example
@@ -175,6 +194,9 @@ public:
     virtual bool isClipboardTextAvailable() = 0;
     virtual bool pasteTextFromClipboard(std::string &dst) = 0;
     virtual bool copyTextToClipboard(const std::string &src) = 0;
+    // Puts an image on the clipboard in place of whatever it held. False
+    // where the window cannot, or the clipboard refused it.
+    virtual bool copyImageToClipboard(const LLClipboardImage& image);
 
     virtual bool isPrimaryTextAvailable();
     virtual bool pasteTextFromPrimary(std::string &dst);

@@ -1764,6 +1764,13 @@ void LLFloaterSnapshot::saveLocal(const snapshot_saved_signal_t::slot_type& succ
     }
 }
 
+bool LLFloaterSnapshot::copyToClipboard()
+{
+    LLSnapshotLivePreview* previewp = getPreviewView();
+    llassert(previewp != NULL);
+    return previewp && previewp->copyToClipboard();
+}
+
 void LLFloaterSnapshotBase::postSave()
 {
     impl->updateControls(this);

@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Zapisano na dysku!
 	</string>
+	<string name="clipboard_succeeded_str">
+		Skopiowano do schowka!
+	</string>
 	<string name="profile_failed_str">
 		Publikacja nie powiodła się.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Zapis na dysku nieudany.
+	</string>
+	<string name="clipboard_failed_str">
+		Kopiowanie do schowka nieudane.
 	</string>
 	<button label="ODŚWIEŻ" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
