@@ -18,7 +18,7 @@ path = "src/lib.rs"
 crate-type = ["staticlib"]
 
 [dependencies]
-pnj2k-capi = { git = "https://github.com/AlchemyViewer/pnj2k", rev = "c5a8de33a82bb63bb5fb76de611102016c4d6ad4" }
+pnj2k-capi = { git = "https://github.com/AlchemyViewer/pnj2k", rev = "db22345027b7ab2ed4b02e88e62dbcddafe90a81" }
 
 # A workspace of its own, with its own Cargo.lock: in one workspace with
 # velopack_libc, every cargo run would fetch pnj2k's repository, a build
