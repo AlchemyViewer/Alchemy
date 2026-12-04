@@ -8470,7 +8470,10 @@ void LLPipeline::generateLuminance(LLRenderTarget* src, LLRenderTarget* dst)
 
     // Where a blended surface shades (ALBlendStencil::BLENDED_BIT), which the albedo cannot speak for: the G-buffer
     // stops at the opaque surface behind it, so the meter reads those pixels as reflective metering would
-    // (luminanceF.glsl). Wanted only where the meter divides by albedo, and only the main view marks it.
+    // (luminanceF.glsl). With AlchemyExposureSoftBlends, where a draw that marks its whole quad shades (SOFT_BIT), which
+    // the meter reads as the surface behind or the key, whichever reads the less light. The mask holds 1 at a blended
+    // pixel, 0.75 at a soft one, and 0 elsewhere. Wanted only where the meter divides by albedo, and only the main view
+    // marks it.
     ALTransientTargets blend_scope(mTransientTargets);
     LLRenderTarget*    blend = nullptr;
     if (meter_strength > 0.f && gCopyProgram.isComplete())
@@ -8479,6 +8482,20 @@ void LLPipeline::generateLuminance(LLRenderTarget* src, LLRenderTarget* dst)
             ALRenderTargetDesc{ .width = gbuffer.getWidth(), .height = gbuffer.getHeight(), .color = { GL_R8 } }, gbuffer,
             "exposure.meter.blend");
     }
+    // The soft value, as a texel to copy (a target of one, cleared to it), taken before anything is bound.
+    static LLCachedControl<bool> soft_blends(gSavedSettings, "AlchemyExposureSoftBlends", true);
+    LLRenderTarget* soft_value = blend && soft_blends()
+        ? blend_scope.acquire(ALRenderTargetDesc{ .width = 1, .height = 1, .color = { GL_R8 } }, "exposure.meter.soft")
+        : nullptr;
+    if (soft_value)
+    {
+        soft_value->bindTarget();
+        const LLColor4 clear_color = gGL.getClearColor();
+        gGL.setClearColor(LLColor4(0.75f, 0.75f, 0.75f, 1.f));
+        soft_value->clear(GL_COLOR_BUFFER_BIT);
+        gGL.setClearColor(clear_color);
+        soft_value->flush();
+    }
     if (blend)
     {
         blend->bindTarget();
@@ -8486,6 +8503,19 @@ void LLPipeline::generateLuminance(LLRenderTarget* src, LLRenderTarget* dst)
         gGL.setClearColor(LLColor4::transparent);
         blend->clear(GL_COLOR_BUFFER_BIT);
         gGL.setClearColor(clear_color);
+        if (soft_value)
+        {
+            // The soft value where the soft bit is set, under the blended white: a pixel both mark reads as blended.
+            LLGLDepthTest          no_depth(GL_FALSE, GL_FALSE);
+            LLGLDisable            no_blend(GL_BLEND);
+            ALBlendStencil::OnSoft on_soft;
+            gCopyProgram.bind();
+            gCopyProgram.bindTexture(LLShaderMgr::DIFFUSE_MAP, soft_value, ALSamplers::PointClamp);
+            mScreenTriangleVB->setBuffer();
+            mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            gCopyProgram.unbindTexture(LLShaderMgr::DIFFUSE_MAP);
+            gCopyProgram.unbind();
+        }
         {
             LLGLDepthTest no_depth(GL_FALSE, GL_FALSE);
             LLGLDisable   no_blend(GL_BLEND);

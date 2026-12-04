@@ -50,7 +50,10 @@
 // seabed's, a fair stand-in in clear water (over nothing it is sky, below). Blended surfaces are
 // not in the G-buffer either, so the pass that draws them marks its pixels in the stencil, and
 // meterBlendMap carries that mask here: those pixels are taken to reflect NOMINAL_ALBEDO, the
-// key, which meters them exactly as reflective metering does, whatever lies behind them.
+// key, which meters them exactly as reflective metering does, whatever lies behind them. A particle's or a custom
+// blend's draw marks its whole quad, faint as most of it is, so with AlchemyExposureSoftBlends those draws mark soft
+// instead, and a soft pixel is taken to reflect the larger of its own albedo and the key: the transparent bulk of a
+// sprite reads as the surface it hardly covers, and nothing it marks reads as more light than reflective metering would.
 
 out vec4 frag_color;
 
@@ -59,7 +62,8 @@ uniform sampler2D depthMap;      // the scene's depth, the far plane wherever th
 uniform sampler2D meterWaterMap; // the G-buffer's normals under the water's own pixels, 0 elsewhere
 uniform vec4 meter_params;       // xy: a patch's size in scene texels, zw: taps across it per axis
 uniform sampler2D meterAlbedoMap; // the G-buffer's albedo, decoded to linear
-uniform sampler2D meterBlendMap;  // r: 1 where a blended surface shades, else 0
+uniform sampler2D meterBlendMap;  // r: 1 where a blended surface shades, 0.75 where a draw that marks its whole quad
+                                  // does (a particle's or a custom blend's, alblendstencil.h), else 0
 // x: 0 meters the light a surface reflects, 1 the light that falls on it.
 // y: a surface that reflects less than this is read as if it reflected this much, since dividing by next to nothing
 //    would make a black surface the brightest light in the frame.
@@ -121,8 +125,14 @@ void main()
                 ground += L;
                 if (by_albedo)
                 {
-                    bool blended = texelFetch(meterBlendMap, ivec2(px), 0).r > 0.5;
-                    ground_albedo += blended ? NOMINAL_ALBEDO : lum(texelFetch(meterAlbedoMap, ivec2(px), 0).rgb);
+                    // Blended: the key. Soft, a draw that marks its whole quad: the surface behind or the key,
+                    // whichever reads the less light, so that the transparent bulk of a sprite reads as the surface it
+                    // hardly covers, and nothing marked soft reads as a brighter light than reflective metering would.
+                    float mask = texelFetch(meterBlendMap, ivec2(px), 0).r;
+                    float behind = lum(texelFetch(meterAlbedoMap, ivec2(px), 0).rgb);
+                    ground_albedo += mask > 0.875 ? NOMINAL_ALBEDO
+                                   : mask > 0.625 ? max(behind, NOMINAL_ALBEDO)
+                                                  : behind;
                 }
             }
         }

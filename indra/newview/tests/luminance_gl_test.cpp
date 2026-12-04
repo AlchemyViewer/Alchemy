@@ -130,7 +130,7 @@ namespace
         {
             mPost.unloadPrograms();
             // The targets sharing the G-buffer's depth go before it.
-            for (LLRenderTarget* target : { &mBlend, &mWater, &mScreen, &mGrid, &mWhite, &mGBuffer })
+            for (LLRenderTarget* target : { &mBlend, &mWater, &mScreen, &mGrid, &mWhite, &mSoft, &mGBuffer })
             {
                 target->release();
             }
@@ -162,6 +162,9 @@ namespace
                     LLRenderTarget::EnsureResult::Built);
             REQUIRE(mWhite.ensure({ .width = 1, .height = 1, .color = { GL_RGBA8 } }) == LLRenderTarget::EnsureResult::Built);
             ll_test::PostChainGL::write(mWhite, { 1.f, 1.f, 1.f, 1.f });
+            // The soft value the pipeline copies where the soft bit is set.
+            REQUIRE(mSoft.ensure({ .width = 1, .height = 1, .color = { GL_RGBA8 } }) == LLRenderTarget::EnsureResult::Built);
+            ll_test::PostChainGL::write(mSoft, { 0.75f, 0.75f, 0.75f, 1.f });
 
             mGBuffer.bindTarget();
             {
@@ -219,7 +222,7 @@ namespace
 
         /// What LLDrawPoolAlpha::forwardRender leaves in the stencil where a blended surface's fragments pass: the blended
         /// bit over the rectangle, with no depth test and no colour written, so that nothing else changes.
-        void markBlended(GLint x, GLint y, GLsizei width, GLsizei height)
+        void markBlended(GLint x, GLint y, GLsizei width, GLsizei height, GLuint bits = ALBlendStencil::BLENDED_BIT)
         {
             mScreen.bindTarget();
             {
@@ -228,6 +231,7 @@ namespace
                 LLGLSScissor  region(x, y, width, height);
                 gGL.setColorMask(false, false);
                 ALBlendStencil::Mark blended;
+                blended.setMarks(bits);
                 mCopy.bind();
                 mCopy.bindTexture(LLShaderMgr::DIFFUSE_MAP, &mWhite, ALSamplers::PointClamp);
                 mPost.drawTriangle();
@@ -238,13 +242,24 @@ namespace
             mScreen.flush();
         }
 
-        /// LLPipeline::generateLuminance's mask of the blended surfaces: cleared, then white copied into it where the
-        /// stencil holds the blended bit. (The pipeline's white is the viewer's white texture, here a target of one texel.)
+        /// LLPipeline::generateLuminance's mask of the blended surfaces, with AlchemyExposureSoftBlends: cleared, the soft
+        /// value copied into it where the stencil holds the soft bit, then white where it holds the blended bit. (The
+        /// pipeline's white is the viewer's white texture, here a target of one texel.)
         void drawBlendMap()
         {
             mBlend.bindTarget();
             gGL.setClearColor(LLColor4::transparent);
             mBlend.clear(GL_COLOR_BUFFER_BIT);
+            {
+                LLGLDepthTest          no_depth(GL_FALSE, GL_FALSE);
+                LLGLDisable            no_blend(GL_BLEND);
+                ALBlendStencil::OnSoft on_soft;
+                mCopy.bind();
+                mCopy.bindTexture(LLShaderMgr::DIFFUSE_MAP, &mSoft, ALSamplers::PointClamp);
+                mPost.drawTriangle();
+                mCopy.unbindTexture(LLShaderMgr::DIFFUSE_MAP);
+                mCopy.unbind();
+            }
             {
                 LLGLDepthTest             no_depth(GL_FALSE, GL_FALSE);
                 LLGLDisable               no_blend(GL_BLEND);
@@ -345,6 +360,7 @@ namespace
         LLRenderTarget         mWater;
         LLRenderTarget         mBlend;
         LLRenderTarget         mWhite;
+        LLRenderTarget         mSoft;
         LLRenderTarget         mGrid;
     };
 
@@ -556,4 +572,42 @@ TEST_CASE_METHOD(LuminanceMeter, "luminance_gl: the blended mask is where blende
     // The mark touches only its own bit: the water's map, drawn again, is what it was.
     drawWaterMap();
     CHECK(ll_test::PostChainGL::read(mWater) == water_before);
+}
+
+/// A soft mark (a draw that marks its whole quad) reads as the surface behind or the key, whichever reads the less light,
+/// and an ordinary blended surface over it still reads as the key.
+TEST_CASE_METHOD(LuminanceMeter, "luminance_gl: soft marks read as the surface behind or the key, whichever is less light", "[luminance_gl]")
+{
+    setUp(GL_RGB10_A2);
+    // A white wall over the upper half and a near black floor under the lower, soft over the whole world, and an
+    // ordinary blended surface over the world's upper patch (1, 1) as well.
+    constexpr F32 WALL  = 0.8f;
+    constexpr F32 FLOOR = 0.05f;
+    setAlbedo(WALL, FLOOR);
+    markBlended(0, 0, W / 2, H, ALBlendStencil::SOFT_BIT);
+    markBlended(W / 4, H / 2, W / 4, H / 2);
+    drawWaterMap();
+    drawBlendMap();
+    const std::vector<Patch> grid = meter(true, 1.f);
+
+    // Over the wall: the wall's own albedo, so white reads as white under a sprite's transparent bulk.
+    const Patch& wall      = grid[size_t(1) * GRID_W];
+    const Patch  want_wall = incident(WORLD_LUM, storedAlbedo(WALL), 1.f);
+    CAPTURE(wall.mGround, wall.mEarned, want_wall.mGround);
+    CHECK(closeToDecoded(wall.mGround, want_wall.mGround));
+    CHECK(closeToDecoded(wall.mEarned, want_wall.mEarned));
+
+    // Over the floor: the key, as reflective metering reads it, and never the brighter light the floor would give.
+    for (U32 gx = 0; gx < GRID_W / 2; ++gx)
+    {
+        CAPTURE(gx);
+        const Patch& floor = grid[gx];
+        CHECK(closeTo(floor.mGround, WATER_LUM / NOMINAL_ALBEDO));
+        CHECK(closeTo(floor.mEarned, 1.f));
+    }
+
+    // Blended over soft: the key.
+    const Patch& both = grid[size_t(1) * GRID_W + 1];
+    CHECK(closeTo(both.mGround, WORLD_LUM / NOMINAL_ALBEDO));
+    CHECK(closeTo(both.mEarned, 1.f));
 }

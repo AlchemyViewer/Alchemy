@@ -22,8 +22,10 @@ What is checked, because each is easy to get subtly wrong and hard to see on scr
   (e) Nothing lit: a black frame opens up to the minimum EV rather than dividing by nothing.
   (g) Incident metering: with the grid divided by the patch's albedo (luminanceF.glsl), a white
       wall and a grey card in the same light meter alike, a near black surface has no say, a blended
-      pixel (which the albedo cannot speak for) meters as reflective metering does, and the key moves
-      with the strength so that a scene of middle grey surfaces meters the same at any.
+      pixel (which the albedo cannot speak for) meters as reflective metering does, a soft pixel (a
+      particle's or a custom blend's, whose draw marks its whole quad) reads as the surface behind or
+      the key, whichever reads the less light, and the key moves with the strength so that a scene of
+      middle grey surfaces meters the same at any.
 
 The other checks run at incident strength 0 (reflective metering), where the grid is the light reflected
 and middle grey is its key; the pipeline's default is 1 (incident metering), where the grid is the light
@@ -163,6 +165,11 @@ NOMINAL_ALBEDO = KEY
 def mean_albedo(albedo, blended):
     """A patch's mean albedo when this share of its taps are blended pixels, which read as nominal."""
     return (1.0 - blended) * albedo + blended * NOMINAL_ALBEDO
+
+
+def soft_albedo(behind):
+    """What a soft pixel is taken to reflect: the surface behind or the key, whichever reads the less light."""
+    return max(behind, NOMINAL_ALBEDO)
 
 
 def smoothstep(lo, hi, x):
@@ -348,6 +355,20 @@ def check_albedo(ck):
         _, ev_blended, _ = meter(grid, by_light)
         ck.expect("a blended pixel over a surface of albedo %.2f meters as reflective metering does" % behind,
                   abs(ev_blended - ev_reflective) < 1e-9, "EV %.6f against %.6f" % (ev_blended, ev_reflective))
+
+    # A soft pixel, the transparent bulk of a sprite over a surface in the same light: over a white wall it reads as the
+    # wall, at the light's own EV; over a near black floor as the key, as reflective metering reads it, never brighter.
+    value, earned = patch_by_albedo(0.8 * light, soft_albedo(0.8), 1.0)
+    _, ev_soft_wall, _ = meter({(x, y): (value, 0.0, 0.0, earned) for y in range(METER_HEIGHT) for x in range(METER_WIDTH)},
+                               by_light)
+    ck.expect("a soft pixel over a white wall reads as the wall", abs(ev_soft_wall - math.log2(light)) < 1e-9,
+              "EV %.6f" % ev_soft_wall)
+    value, earned = patch_by_albedo(0.05 * light, soft_albedo(0.05), 1.0)
+    _, ev_soft_floor, _ = meter({(x, y): (value, 0.0, 0.0, earned) for y in range(METER_HEIGHT) for x in range(METER_WIDTH)},
+                                by_light)
+    _, ev_reflective_floor, _ = meter(uniform_grid(0.05 * light))
+    ck.expect("a soft pixel over a near black floor meters as reflective metering does",
+              abs(ev_soft_floor - ev_reflective_floor) < 1e-9, "EV %.6f against %.6f" % (ev_soft_floor, ev_reflective_floor))
 
     evs = [meter(surface_grid(0.18, light, s), dict(DEFAULTS, incident_strength=s))[1] for s in (0.0, 0.5, 1.0)]
     ck.expect("middle grey surfaces meter the same at strength 0, a half and 1", max(evs) - min(evs) < 1e-9,

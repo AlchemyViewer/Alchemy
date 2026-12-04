@@ -2762,6 +2762,17 @@
             <key>Value</key>
             <real>0.25</real>
         </map>
+        <key>AlchemyExposureSoftBlends</key>
+        <map>
+            <key>Comment</key>
+            <string>Incident metering: read the pixels of particles and custom-blended surfaces, whose draws mark their whole quad as blended, as the surface behind them or middle grey, whichever reads the less light, so that the transparent bulk of a soft sprite does not read as a brighter light than is there. Off reads them as middle grey, as every blended surface is.</string>
+            <key>Persist</key>
+            <integer>1</integer>
+            <key>Type</key>
+            <string>Boolean</string>
+            <key>Value</key>
+            <integer>1</integer>
+        </map>
         <key>AlchemyExposureIncidentStrength</key>
         <map>
             <key>Comment</key>

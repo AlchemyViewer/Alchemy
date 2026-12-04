@@ -298,7 +298,13 @@ void LLDrawPoolAlpha::forwardRender(bool rigged)
         // The albedo the exposure meter divides by stops at the opaque surface behind a blended one, so this pass marks
         // where it shades (alblendstencil.h). Not the depth-only pass for depth of field, which shades nothing.
         ALBlendStencil::Mark blended;
-        renderAlpha(getVertexDataMask() | LLVertexBuffer::MAP_TEXTURE_INDEX | LLVertexBuffer::MAP_TANGENT | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_TEXCOORD2, false, rigged);
+        // Draws that mark their whole quad mark it as soft, where the meter reads the marks (generateLuminance).
+        static LLCachedControl<bool> soft_blends(gSavedSettings, "AlchemyExposureSoftBlends", true);
+        static LLCachedControl<F32>  incident_strength(gSavedSettings, "AlchemyExposureIncidentStrength", 1.f);
+        const bool soft_marks = soft_blends() && incident_strength() > 0.f &&
+                                gPipeline.renderPack() == ALRenderResourcePlan::Pack::Main;
+        renderAlpha(getVertexDataMask() | LLVertexBuffer::MAP_TEXTURE_INDEX | LLVertexBuffer::MAP_TANGENT | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_TEXCOORD2, false, rigged,
+                    soft_marks ? &blended : nullptr);
     }
 
     gGL.setColorMask(true, false);
@@ -619,7 +625,16 @@ void LLDrawPoolAlpha::renderRiggedPbrEmissives(std::vector<LLDrawInfo*>& emissiv
     }
 }
 
-void LLDrawPoolAlpha::renderAlpha(U32 mask, bool depth_only, bool rigged)
+/// Draws the blended groups culled for this pool's pass (rigged or not, above or below the water as the pool is): each
+/// draw with its program, maps and blend function, then the group's emissive draws into the alpha channel as glow.
+/// @param mask the vertex attributes the caller asks for (unread: each draw's buffer brings its own)
+/// @param depth_only true for the depth-only pass for depth of field, which draws no glow
+/// @param rigged true to draw the rigged groups, false the rest
+/// @param soft_mark the blended stencil scope open around these draws, where the exposure meter reads soft marks
+///        (AlchemyExposureSoftBlends): a draw that keeps fragments too faint to show (a custom blend's, or a particle's)
+///        marks ALBlendStencil::SOFT_BIT in place of the blended bit, and the glow marks nothing. Null to leave every
+///        draw to mark the blended bit, as the scope does.
+void LLDrawPoolAlpha::renderAlpha(U32 mask, bool depth_only, bool rigged, ALBlendStencil::Mark* soft_mark)
 {
     LL_PROFILE_ZONE_SCOPED_CATEGORY_DRAWPOOL;
     bool initialized_lighting = false;
@@ -871,9 +886,23 @@ void LLDrawPoolAlpha::renderAlpha(U32 mask, bool depth_only, bool rigged)
                         reset_minimum_alpha = true;
                     }
 
+                    // A custom blend keeps every fragment, and a particle's soft sprite is faint but rarely quite
+                    // transparent across its quad, so either marks its whole quad: as soft, which the exposure meter
+                    // reads in a way the transparent bulk cannot throw (alblendstencil.h).
+                    const bool soft = soft_mark && (reset_minimum_alpha || is_particle_or_hud_particle);
+                    if (soft)
+                    {
+                        soft_mark->setMarks(ALBlendStencil::SOFT_BIT);
+                    }
+
                     params.mVertexBuffer->setBuffer();
                     params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
                     stop_glerror();
+
+                    if (soft)
+                    {
+                        soft_mark->setMarks(ALBlendStencil::BLENDED_BIT);
+                    }
 
                     if (reset_minimum_alpha)
                     {
@@ -924,6 +953,12 @@ void LLDrawPoolAlpha::renderAlpha(U32 mask, bool depth_only, bool rigged)
             {
                 gPipeline.enableLightsDynamic();
 
+                // The glow discards nothing, so it would mark its whole quad; its surface's own draw has marked already.
+                if (soft_mark)
+                {
+                    soft_mark->setMarks(0u);
+                }
+
                 // install glow-accumulating blend mode
                 // don't touch color, add to alpha (glow)
                 gGL.blendFunc(LLRender::BF_ZERO, LLRender::BF_ONE, LLRender::BF_ONE, LLRender::BF_ONE);
@@ -968,6 +1003,10 @@ void LLDrawPoolAlpha::renderAlpha(U32 mask, bool depth_only, bool rigged)
 
                 // restore our alpha blend mode
                 gGL.blendFunc(mColorSFactor, mColorDFactor, mAlphaSFactor, mAlphaDFactor);
+                if (soft_mark)
+                {
+                    soft_mark->setMarks(ALBlendStencil::BLENDED_BIT);
+                }
 
                 if (lastShader && rebind)
                 {
