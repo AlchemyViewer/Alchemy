@@ -103,9 +103,19 @@
  * It applies to components of up to 8 bits.
  *
  * A decode runs it in 16-bit fixed point for them by default, which is
- * faster and within about a code value of floating point. An image's
- * alpha, the second component of two or the fourth of four, runs in
- * floating point either way, so that its 0 and 255 stay 0 and 255.
+ * faster and within about a code value of floating point. These run in
+ * floating point either way:
+ *
+ * - an image's alpha, the second component of two or the fourth of four,
+ *   so that its 0 and 255 stay 0 and 255;
+ * - a component the decode synthesises no level of, its lowest resolution
+ *   alone, where `reduce` discards all its levels;
+ * - every component of an image of 32 by 32 pixels or fewer at the
+ *   resolution decoded (a region of a larger image keeps fixed point);
+ * - planes of `PNJ2K_FLOAT_PLANES`.
+ *
+ * Floating point decodes the second and third no slower, and fixed point
+ * put up to three of their samples in a hundred a code value from it.
  */
 #define PNJ2K_FLOATING_POINT 2
 
@@ -119,9 +129,13 @@
  * `pnj2k_decode_params.flags`: converts a JP2 file's colours to sRGB.
  *
  * Colours go to sRGB, and grey to sRGB's greyscale, as the file's first
- * colour specification says (sYCC, or a restricted ICC profile),
- * upsampling as `PNJ2K_UPSAMPLE` does; sRGB, greyscale and raw
- * codestreams are left as they are. `pnj2k_decode` alone takes it: with
+ * colour specification says (sYCC, or a restricted ICC profile without
+ * lookup tables for rendering intent 0); sRGB, greyscale and raw
+ * codestreams are left as they are. Subsampled components are upsampled
+ * to T.800 I.5.3.1.1's default image size: the reference grid divided by
+ * the greatest common divisor of every component's subsampling, which is
+ * the grid itself wherever a component is not subsampled. With
+ * `PNJ2K_UPSAMPLE` too, they are upsampled to the grid. `pnj2k_decode` alone takes it: with
  * components named, or for `pnj2k_decode_planes`, it is
  * `PNJ2K_INVALID_REQUEST`.
  */
@@ -570,7 +584,10 @@ typedef enum pnj2k_sample_type {
  */
 typedef enum pnj2k_warning_kind {
   /**
-   * A kind this header does not know; the message describes it.
+   * A kind this library has no value for; the message describes it.
+   *
+   * A library newer than the header may give a value past the last the
+   * header names: a program reads it as this.
    */
   PNJ2K_WARNING_OTHER = 0,
   /**
@@ -628,7 +645,8 @@ typedef enum pnj2k_warning_kind {
    */
   PNJ2K_WARNING_MISSING_EPH = 11,
   /**
-   * A code-block's data in `tile` holds a marker; its data ends there.
+   * A code-block's data in `tile` holds a marker; data of Part 1's
+   * passes ends there, and an HT code-block's segment is read whole.
    */
   PNJ2K_WARNING_MARKER_IN_CODE_BLOCK = 12,
   /**
@@ -676,19 +694,28 @@ typedef enum pnj2k_warning_kind {
   /**
    * The JP2 box of type `code` at `offset` disagrees with the codestream.
    *
-   * It is an image header box whose height, width or component count is
-   * not SIZ's; a component mapping box with a reserved mapping type, read
+   * It is an image header box whose height, width, component count or
+   * bits per component is not SIZ's, or whose length, compression type,
+   * UnkC or IPR T.800 I.5.3.1 does not allow; a bits per component box
+   * whose bits are not SIZ's, or of components all alike (I.5.3.2); a
+   * component mapping box with a reserved mapping type, read
    * as direct use, or that names a component or palette column the file
    * does not have, which a decode into pixels refuses with
-   * `PNJ2K_INVALID_DATA`; or a channel definition box that names a channel
+   * `PNJ2K_INVALID_DATA`, or in a header box with no palette box, which
+   * is ignored; or a channel definition box that names a channel
    * the image does not have, leaves one out, gives a colour no channel, or
    * gives two channels one type and association or a colour two opacity
    * channels (I.5.3.6), or makes a channel of
    * signed values opacity (T.800 Table I.16); or a colour
    * specification box of sRGB, greyscale or sYCC over a colour channel of
-   * signed values, which none of them takes (T.800 Table I.10). The
-   * codestream's size is used, and a definition of a channel the image
-   * lacks is ignored.
+   * signed values, which none of them takes (T.800 Table I.10). Strict
+   * mode also holds the first colour specification box to a method and
+   * enumerated space the file's format defines, the file type box to
+   * its brand, a JPH file's codestream to HTJ2K, channel definitions
+   * and component mappings to T.800 Tables I.14 to I.19, and boxes to
+   * Annex I's structure; the message names the rule. The codestream's
+   * size is used, and a definition of a channel the image lacks is
+   * ignored.
    */
   PNJ2K_WARNING_INVALID_BOX = 20,
   /**
@@ -698,6 +725,89 @@ typedef enum pnj2k_warning_kind {
    * T.800 does not allow that; it is applied all the same.
    */
   PNJ2K_WARNING_COLOUR_TRANSFORM_DEPTH = 21,
+  /**
+   * The marker segment `code` at `offset` holds a value the standard
+   * does not allow.
+   *
+   * In a tile-part header, the header ends there, and the tile-part has
+   * no packet data. A POC marker segment whose bounds T.800 Table A.32
+   * does not allow gives the packets its bounds cover, if any.
+   */
+  PNJ2K_WARNING_INVALID_SEGMENT = 22,
+  /**
+   * The PPM or PPT marker segment `code` at `offset` does not end with a
+   * completed packet header (T.800 A.7.4, A.7.5).
+   *
+   * The header is read across the segment's end all the same.
+   */
+  PNJ2K_WARNING_PACKED_HEADER_SPLIT = 23,
+  /**
+   * A second marker segment `code`, at `offset`, in a header that allows
+   * one.
+   *
+   * A second COD or QCD, a second COC, QCC or RGN for one component, a
+   * repeated TLM, PLT, PPM or PPT index, or a main header's second CRG,
+   * PRF or CPF. The later COD, QCD, COC, QCC or RGN takes precedence; the
+   * first CRG, PRF or CPF stands.
+   */
+  PNJ2K_WARNING_DUPLICATE_SEGMENT = 24,
+  /**
+   * The codestream holds no tile-part, though T.800 A.4.2 requires one.
+   *
+   * Every tile is missing.
+   */
+  PNJ2K_WARNING_NO_TILE_PARTS = 25,
+  /**
+   * The tile-part at `offset` is out of order, or miscounts its tile's
+   * tile-parts.
+   *
+   * Its index (TPsot) is not the number of its tile's tile-parts before
+   * it, or its count of them (TNsot) is neither 0 nor how many the
+   * codestream holds. Its packet data is read in the order the codestream
+   * holds it.
+   */
+  PNJ2K_WARNING_TILE_PART_ORDER = 26,
+  /**
+   * An HT code-block's data in `tile` is not as T.814 clause 7 has it.
+   *
+   * Data T.814 gives no meaning decodes to zero coefficients; data that
+   * breaks a rule but stays decodable is decoded all the same.
+   */
+  PNJ2K_WARNING_BAD_HT_CODE_BLOCK = 27,
+  /**
+   * The codestream has HT code-blocks but does not declare itself an
+   * HTJ2K one, in SIZ's Rsiz and a CAP marker segment (T.814 A.2, A.3).
+   *
+   * They are decoded as HT code-blocks all the same.
+   */
+  PNJ2K_WARNING_HT_NOT_DECLARED = 28,
+  /**
+   * The HTJ2K codestream breaks a restriction of T.814 Annex A.
+   *
+   * The message names the restriction. It is decoded all the same.
+   */
+  PNJ2K_WARNING_HT_RESTRICTION = 29,
+  /**
+   * `tile`'s packets follow RPCL or PCRL over a component whose samples
+   * are not a power of two apart (T.800 B.12.1.3, B.12.1.4).
+   *
+   * They are read in the order B.12's loops give all the same.
+   */
+  PNJ2K_WARNING_PROGRESSION_SAMPLING = 30,
+  /**
+   * A raw segment of selective arithmetic coding bypass in `tile` ends
+   * with 0xFF, which T.800 D.6 forbids.
+   *
+   * Its passes are decoded as they would be without that byte.
+   */
+  PNJ2K_WARNING_BAD_TERMINATION = 31,
+  /**
+   * A tile-part's packet data holds bytes, from `offset`, that no packet
+   * of its tile takes (T.800 B.11).
+   *
+   * They are ignored.
+   */
+  PNJ2K_WARNING_TRAILING_PACKET_DATA = 32,
 } pnj2k_warning_kind;
 
 /**
@@ -1329,6 +1439,8 @@ typedef struct pnj2k_decode_params {
   uint32_t flags;
   /**
    * The most quality layers to decode; 0 for all.
+   *
+   * Not as Rust's `DecodeRequest::layers`, where 0 decodes none.
    */
   uint32_t layers;
   /**
@@ -1468,8 +1580,10 @@ typedef struct pnj2k_image {
 /**
  * Allocates `size` bytes aligned to `align`, a power of two, or returns NULL.
  *
- * `size` is never 0. It runs on the thread of the call that allocates,
- * and must not unwind. It must not call a pnj2k function on the decoder or
+ * `size` is never 0. Memory off `align` is given back to the matching
+ * free function, and the call that asked for it fails with
+ * `PNJ2K_INVALID_ARGUMENT`. It runs on the thread of the call that
+ * allocates, and must not unwind. It must not call a pnj2k function on the decoder or
  * encoder whose call it runs in.
  */
 typedef void *(*pnj2k_alloc_fn)(void *user, size_t size, size_t align);
@@ -1789,8 +1903,8 @@ typedef struct pnj2k_roi {
    */
   size_t rect_count;
   /**
-   * A mask over the image's area, row after row, non-zero inside; NULL
-   * for none.
+   * A mask over the image's area, row after row, non-zero inside; NULL,
+   * with `mask_width` and `mask_height` 0, for none.
    */
   const uint8_t *mask;
   /**
@@ -1802,7 +1916,8 @@ typedef struct pnj2k_roi {
    */
   uint32_t mask_height;
   /**
-   * The components the region applies to; NULL for every one.
+   * The components the region applies to; NULL, with `component_count`
+   * 0, for every one.
    */
   const uint16_t *components;
   /**
@@ -1931,7 +2046,8 @@ typedef struct pnj2k_codestream_params {
    */
   size_t component_count;
   /**
-   * A region of interest; NULL for none.
+   * A region of interest, where `fields` holds `PNJ2K_CS_ROI`, which a
+   * NULL `roi` fails with `PNJ2K_INVALID_ARGUMENT`.
    */
   const struct pnj2k_roi *roi;
   /**
@@ -2081,8 +2197,8 @@ typedef struct pnj2k_jp2_params {
    */
   uint32_t enumerated;
   /**
-   * A restricted ICC profile's bytes, in place of `enumerated`; NULL for
-   * none.
+   * A restricted ICC profile's bytes, in place of `enumerated`; NULL,
+   * with `icc_len` 0, for none.
    */
   const uint8_t *icc;
   /**
@@ -2090,8 +2206,8 @@ typedef struct pnj2k_jp2_params {
    */
   size_t icc_len;
   /**
-   * The palette's columns, as the palette box writes them; NULL for no
-   * palette.
+   * The palette's columns, as the palette box writes them; NULL, with
+   * `palette_column_count` and `palette_value_count` 0, for no palette.
    *
    * Each is a precision less 1 in the low seven bits, with the high bit
    * set where signed.
@@ -2588,13 +2704,47 @@ pnj2k_status pnj2k_codestream_parse(struct pnj2k_decoder *dec,
                                     struct pnj2k_codestream **out);
 
 /**
+ * Parses the main header `data` begins with alone, as a codestream of no
+ * tile-part, which decodes to mid-grey.
+ *
+ * Its decodes give every tile missing, each sample at the middle of its
+ * component's range, with the warning `PNJ2K_WARNING_TRUNCATED`. It is for the first bytes of a stream, which `pnj2k_codestream_parse`
+ * refuses with `PNJ2K_TRUNCATED` until they hold the SOT marker that ends
+ * the main header, since a longer prefix may hold more of its marker
+ * segments: a viewer decodes it where it would decode the texture, at the
+ * image's size and in its pixel format. The main header's marker segments
+ * `data` holds whole are read, up to its first SOT or EOC marker; a
+ * segment the data ends inside is not, nor anything from the first SOT
+ * marker on. So its levels, registration and comments may not be those of
+ * the whole codestream. `pnj2k_codestream_extend` with more of the data
+ * parses it as `pnj2k_codestream_parse` does.
+ *
+ * A codestream whose EOC marker follows its main header parses as
+ * `pnj2k_codestream_parse` gives it. The data is `PNJ2K_TRUNCATED` only
+ * where it ends before the main header's SIZ, COD and QCD marker segments
+ * are whole. Strict mode, which fails on every warning, refuses the rest
+ * as `PNJ2K_STRICT`. Otherwise as `pnj2k_codestream_parse`, whose
+ * arguments it takes.
+ *
+ * # Safety
+ *
+ * As `pnj2k_codestream_parse`.
+ */
+pnj2k_status pnj2k_codestream_parse_main_header(struct pnj2k_decoder *dec,
+                                                const uint8_t *data,
+                                                size_t len,
+                                                const struct pnj2k_parse_params *params,
+                                                struct pnj2k_codestream **out);
+
+/**
  * Frees a codestream, on any thread, once no other thread uses it. NULL
  * is ignored.
  *
  * # Safety
  *
- * `cs` is NULL or a codestream from `pnj2k_codestream_parse` that no
- * thread is using, not used again.
+ * `cs` is NULL or a codestream from `pnj2k_codestream_parse` or
+ * `pnj2k_codestream_parse_main_header` that no thread is using, not used
+ * again.
  */
 void pnj2k_codestream_free(struct pnj2k_codestream *cs);
 
@@ -2629,9 +2779,10 @@ pnj2k_status pnj2k_codestream_extend(struct pnj2k_decoder *dec,
  *
  * # Safety
  *
- * `cs` is NULL or a codestream from `pnj2k_codestream_parse`, not yet
- * freed, that no thread is extending; `out` is NULL or points to a
- * `pnj2k_info` whose `struct_size` is set.
+ * `cs` is NULL or a codestream from `pnj2k_codestream_parse` or
+ * `pnj2k_codestream_parse_main_header`, not yet freed, that no thread is
+ * extending; `out` is NULL or points to a `pnj2k_info` whose
+ * `struct_size` is set.
  */
 pnj2k_status pnj2k_codestream_info(const struct pnj2k_codestream *cs, struct pnj2k_info *out);
 
@@ -2653,8 +2804,9 @@ pnj2k_status pnj2k_codestream_component(const struct pnj2k_codestream *cs,
  *
  * # Safety
  *
- * `cs` is NULL or a codestream from `pnj2k_codestream_parse`, not yet
- * freed, that no thread is extending.
+ * `cs` is NULL or a codestream from `pnj2k_codestream_parse` or
+ * `pnj2k_codestream_parse_main_header`, not yet freed, that no thread is
+ * extending.
  */
 size_t pnj2k_codestream_comment_count(const struct pnj2k_codestream *cs);
 
@@ -2722,8 +2874,9 @@ pnj2k_status pnj2k_codestream_image_info(struct pnj2k_decoder *dec,
  *
  * # Safety
  *
- * As `pnj2k_decode`, `cs` a codestream from `pnj2k_codestream_parse`, not
- * yet freed, that no thread is extending.
+ * As `pnj2k_decode`, `cs` a codestream from `pnj2k_codestream_parse` or
+ * `pnj2k_codestream_parse_main_header`, not yet freed, that no thread is
+ * extending.
  */
 pnj2k_status pnj2k_codestream_decode(struct pnj2k_decoder *dec,
                                      const struct pnj2k_codestream *cs,
@@ -2760,7 +2913,8 @@ pnj2k_status pnj2k_codestream_decode_planes(struct pnj2k_decoder *dec,
  * `*alloc` itself need not outlive the call.
  *
  * Returns NULL where `alloc` is malformed (a wrong `struct_size`, either
- * function NULL). Free the decoder with `pnj2k_decoder_free`.
+ * function NULL), or after an internal error, a panic caught at the
+ * boundary. Free the decoder with `pnj2k_decoder_free`.
  *
  * # Safety
  *
@@ -2849,8 +3003,8 @@ pnj2k_status pnj2k_decoder_reach(const struct pnj2k_decoder *dec, struct pnj2k_r
 /**
  * Makes a cancellation token, lowered.
  *
- * Never NULL; running out of memory aborts. Free it with
- * `pnj2k_cancel_free`.
+ * NULL only after an internal error, a panic caught at the boundary;
+ * running out of memory aborts. Free it with `pnj2k_cancel_free`.
  */
 struct pnj2k_cancel *pnj2k_cancel_new(void);
 
@@ -2963,8 +3117,10 @@ void pnj2k_image_free(struct pnj2k_image *image);
  * `PNJ2K_UPSAMPLE`. Samples of the reversible wavelet are exact, but for
  * those `PNJ2K_INTERPOLATE` makes between a component's own. The
  * irreversible wavelet of components of up to 8 bits runs in 16-bit fixed
- * point unless `PNJ2K_FLOATING_POINT` asks for floating point, but for an
- * image's alpha, which runs in floating point.
+ * point unless `PNJ2K_FLOATING_POINT` asks for floating point, but for
+ * those that flag's description names, an image's alpha, a component with
+ * no level synthesised and an image of 32 by 32 pixels or fewer among
+ * them, which run in floating point either way.
  * `*out` is set to the planes, or to NULL on every failure; free them with
  * `pnj2k_planes_free`.
  *
@@ -3023,7 +3179,8 @@ void pnj2k_planes_free(struct pnj2k_planes *planes);
  * copy of it, so `*alloc` itself need not outlive the call.
  *
  * Returns NULL where `alloc` is malformed (a wrong `struct_size`, either
- * function NULL). Free the encoder with `pnj2k_encoder_free`.
+ * function NULL), or after an internal error, a panic caught at the
+ * boundary. Free the encoder with `pnj2k_encoder_free`.
  *
  * # Safety
  *
@@ -3176,8 +3333,8 @@ void pnj2k_buffer_free(struct pnj2k_buffer *buffer);
  * threads for each call, as a decoder does, and a call that finds them all
  * taken runs on its caller's thread.
  *
- * Never NULL; running out of memory aborts. Free it with
- * `pnj2k_pool_free`.
+ * NULL only after an internal error, a panic caught at the boundary;
+ * running out of memory aborts. Free it with `pnj2k_pool_free`.
  */
 struct pnj2k_pool *pnj2k_pool_new(uint32_t threads);
 

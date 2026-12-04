@@ -132,9 +132,9 @@ namespace
 
     // Whether the image is larger than the viewer holds, a side or in its
     // components. A raw image is sized by what the header declares, all of
-    // its components whatever a decode takes of them, and a header alone
-    // decodes, to mid-grey of that size, so a larger one is refused, not
-    // held.
+    // its components whatever a decode takes of them, and a codestream that
+    // holds no packet decodes, to mid-grey of that size, so a larger one is
+    // refused, not held.
     bool tooLarge(const pnj2k_info& info)
     {
         return info.width > U32(MAX_IMAGE_SIZE) || info.height > U32(MAX_IMAGE_SIZE)

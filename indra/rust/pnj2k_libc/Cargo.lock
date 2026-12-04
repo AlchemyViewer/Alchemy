@@ -11,7 +11,7 @@ checksum = "629c9d6b6f30b5604089e0980f4d924a013aacb1654a6cdf5d3d852224f68651"
 [[package]]
 name = "pnj2k"
 version = "0.1.0"
-source = "git+https://github.com/AlchemyViewer/pnj2k?rev=db22345027b7ab2ed4b02e88e62dbcddafe90a81#db22345027b7ab2ed4b02e88e62dbcddafe90a81"
+source = "git+https://github.com/AlchemyViewer/pnj2k?rev=fdfeee7513ef6fd64c8a93ace18f7c92f6a2b03d#fdfeee7513ef6fd64c8a93ace18f7c92f6a2b03d"
 dependencies = [
  "fearless_simd",
  "thiserror",
@@ -20,7 +20,7 @@ dependencies = [
 [[package]]
 name = "pnj2k-capi"
 version = "0.1.0"
-source = "git+https://github.com/AlchemyViewer/pnj2k?rev=db22345027b7ab2ed4b02e88e62dbcddafe90a81#db22345027b7ab2ed4b02e88e62dbcddafe90a81"
+source = "git+https://github.com/AlchemyViewer/pnj2k?rev=fdfeee7513ef6fd64c8a93ace18f7c92f6a2b03d#fdfeee7513ef6fd64c8a93ace18f7c92f6a2b03d"
 dependencies = [
  "pnj2k",
 ]

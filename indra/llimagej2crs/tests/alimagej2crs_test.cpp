@@ -684,21 +684,28 @@ TEST_CASE("alimagej2crs: refuses what is not a codestream", "[alimagej2crs]")
     const Decode ours = decode(junk.data(), S32(junk.size()), 0);
     CHECK_FALSE(ours.metadata);
 
-    // The main header alone, cut before the tile-part: no packet has
-    // arrived, so it decodes to mid-grey.
+    // The main header cut before the first tile-part's SOT marker: its size
+    // reads, but more of the header may follow, so it does not decode.
     const std::vector<U8> data = encode(makeTexture(64, 3), false, nullptr);
     LLPointer<TestJ2C> j2c = imageFrom(data.data(), S32(data.size()));
     REQUIRE(j2c->updateData());
     const S32 header = j2c->getLayout().mHeaderLength;
     const Decode cut = decode(data.data(), header, 0);
     CHECK(cut.metadata);
-    REQUIRE(cut.decoded);
-    CHECK(std::all_of(cut.pixels.begin(), cut.pixels.end(), [](U8 v) { return v == 128; }));
+    CHECK_FALSE(cut.decoded);
+
+    // With the marker the main header is whole, and no packet has arrived,
+    // so it decodes to mid-grey.
+    const Decode marked = decode(data.data(), header + 2, 0);
+    CHECK(marked.metadata);
+    REQUIRE(marked.decoded);
+    CHECK(std::all_of(marked.pixels.begin(), marked.pixels.end(), [](U8 v) { return v == 128; }));
 }
 
-// A header alone decodes, to mid-grey of the size it declares, so a size
-// past what the viewer holds is refused where the header is read, before a
-// raw image is sized by it, and again by a decode that read no header.
+// A codestream that holds no packet decodes, to mid-grey of the size it
+// declares, so a size past what the viewer holds is refused where the header
+// is read, before a raw image is sized by it, and again by a decode that read
+// no header.
 TEST_CASE("alimagej2crs: refuses an image larger than the viewer holds", "[alimagej2crs]")
 {
     const std::vector<U8> data = encode(makeTexture(64, 3), false, nullptr);
