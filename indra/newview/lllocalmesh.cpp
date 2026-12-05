@@ -1556,10 +1556,19 @@ LLViewerObject* LLLocalMeshMgr::spawnLinkset(const LLUUID& tracking_id, const LL
         vol->mIsLocalOnly = true;
         vol->setFlagsWithoutUpdate(FLAGS_OBJECT_YOU_OWNER | FLAGS_OBJECT_MODIFY | FLAGS_OBJECT_MOVE | FLAGS_OBJECT_COPY | FLAGS_OBJECT_TRANSFER, true);
 
-        // Build the drawable and force a valid LOD before setVolume (a NO_LOD
-        // drawable would make LLVOVolume::setVolume build a placeholder cube and
-        // skip the repository injection). See applyPartGeometry.
+        // Give the prim its volume BEFORE its drawable, as a server object gets
+        // its volume from processUpdateMessage() before the pipeline creates its
+        // drawable: createDrawable() updates the drawable's distance and so the
+        // object's LOD, which reads the volume. setVolume() takes the object's
+        // current LOD, so set a valid one first (NO_LOD would build a placeholder
+        // cube and skip the repository injection). See applyPartGeometry.
+        vol->setLOD(LLVolumeLODGroup::NUM_LODS - 1);
+        vol->setScale(part.mScale, false);
+        applyPartGeometry(vol, part);
+
         gPipeline.createObject(obj);
+        // createDrawable() picked an LOD from the camera distance; hold the one
+        // the geometry was applied at, as before.
         vol->setLOD(LLVolumeLODGroup::NUM_LODS - 1);
 
         if (root)
@@ -1574,9 +1583,6 @@ LLViewerObject* LLLocalMeshMgr::spawnLinkset(const LLUUID& tracking_id, const LL
         {
             root = obj;
         }
-
-        vol->setScale(part.mScale, false);
-        applyPartGeometry(vol, part);
 
         if (obj == root)
         {
