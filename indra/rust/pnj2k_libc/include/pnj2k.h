@@ -3054,6 +3054,14 @@ uint32_t pnj2k_abi_version(void);
 const char *pnj2k_version(void);
 
 /**
+ * Returns the library's name and version, `ParanoidJ2K major.minor.patch`,
+ * as a static string: for a program's log or about box.
+ *
+ * The version is the one `pnj2k_version` returns.
+ */
+const char *pnj2k_version_string(void);
+
+/**
  * Reads a codestream's or JP2 file's size, components, levels and layers.
  *
  * Nothing is allocated or decoded. Only the main header is read, up to

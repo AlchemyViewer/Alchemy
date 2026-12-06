@@ -526,12 +526,13 @@ namespace
     }
 } // namespace
 
-// The texture cache's header holds the engine info in 32 bytes, its
+// The engine info is the library's name and version, as the about box and the
+// log show it. The texture cache's header holds it in 32 bytes, its
 // terminator included, and fails at startup on a longer one.
-TEST_CASE("alimagej2crs: names pnj2k in engine info the texture cache can hold", "[alimagej2crs]")
+TEST_CASE("alimagej2crs: names the library and its version in engine info the texture cache can hold", "[alimagej2crs]")
 {
     const std::string info = LLImageJ2C::getEngineInfo();
-    CHECK(info.find("pnj2k") != std::string::npos);
+    CHECK(info == std::string("ParanoidJ2K ") + pnj2k_version());
     CHECK(info.size() + 1 <= 32);
 }
 

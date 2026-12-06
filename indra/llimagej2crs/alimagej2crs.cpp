@@ -246,9 +246,10 @@ namespace
 
 std::string ALImageJ2CRS::getEngineInfo() const
 {
+    // The library's name and version, as the about box and the log show it.
     // The texture cache keeps this in its header, in 31 bytes and a
     // terminator, and empties itself when it changes.
-    return (std::string("pnj2k ") + pnj2k_version()).substr(0, 31);
+    return std::string(pnj2k_version_string()).substr(0, 31);
 }
 
 bool ALImageJ2CRS::initDecode(LLImageJ2C& base, LLImageRaw& raw_image, int discard_level, int* region)
