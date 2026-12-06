@@ -1339,6 +1339,36 @@ void LLTextEditor::removeChar()
     }
 }
 
+// NOTE: this function exists in the `indra\llui\lllineeditor.cpp`
+// Adding this back cause to for the Ctrl+Backspace behaviour. Not sure why this was removed.
+// -- Fallen
+// Remove a word (set of characters up to next space/punctuation) from the text
+void LLTextEditor::removeWord(bool prev)
+{
+    const S32 pos(mCursorPos);
+    if (prev ? pos > 0 : pos < getLengthBytes())
+    {
+        S32 new_pos(prev ? prevWordPos(pos) : nextWordPos(pos));
+        if (new_pos == pos) // Other character we don't jump over
+            new_pos = prev ? prevWordPos(new_pos-1) : nextWordPos(new_pos+1);
+
+        const S32 diff(llabs((pos - new_pos)));
+        if (prev)
+        {
+            remove(new_pos, diff, false);
+            setCursorPos(new_pos);
+        }
+        else
+        {
+            remove(pos, diff, false);
+        }
+    }
+    else
+    {
+        LLUI::getInstance()->reportBadKeystroke();
+    }
+}
+
 // Add a single character to the text
 S32 LLTextEditor::addChar(S32 pos, llwchar wc)
 {
@@ -1990,7 +2020,14 @@ bool LLTextEditor::handleSpecialKey(const KEY key, const MASK mask)
         else
         if( 0 < mCursorPos )
         {
-            removeCharOrTab();
+            if (mask == MASK_CONTROL)
+            {
+                removeWord(true);
+            }
+            else
+            {
+                removeCharOrTab();
+            }
         }
         else
         {
