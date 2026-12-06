@@ -162,7 +162,9 @@ void RlvHandler::cleanup()
     //
     // Clean up any restrictions that are still active
     //
-    RLV_ASSERT(LLApp::isExiting() || gDoDisconnect);    // Several commands toggle debug settings but won't if they know the viewer is quitting
+    // RLVa can be turned off while the viewer runs, so this is not only reached at exit or disconnect: the @clears below undo every
+    // restriction, settings included (commands skip restoring a setting only when they know the viewer is quitting). They run while
+    // m_fEnabled still holds, as handlers gated on it would otherwise leave their restriction in place.
 
     // Assume we have no way to predict how m_Objects will change so make a copy ahead of time
     uuid_vec_t idRlvObjects;
@@ -1514,10 +1516,16 @@ bool RlvHandler::setEnabled(bool fEnable)
     if (m_fEnabled == fEnable)
         return fEnable;
 
-    m_fEnabled = fEnable;
-
-    if (m_fEnabled && !m_fInitialized)
+    if (!fEnable)
     {
+        // cleanup() clears m_fEnabled itself, once every restriction has been undone
+        if (m_fInitialized)
+            RlvHandler::instance().cleanup();
+        m_fEnabled = false;
+    }
+    else if (!m_fInitialized)
+    {
+        m_fEnabled = true;
         m_fInitialized = true;
         RLV_INFOS << "Enabling Restrained Love API support - " << RlvStrings::getVersionAbout() << RLV_ENDL;
 
@@ -1556,9 +1564,9 @@ bool RlvHandler::setEnabled(bool fEnable)
             pFocusOffsetRLVaView->setHiddenFromSettingsEditor(true);
         }
     }
-    else if (!m_fEnabled)
+    else
     {
-        RlvHandler::instance().cleanup();
+        m_fEnabled = true;
     }
 
     rlvMenuToggleVisible();
