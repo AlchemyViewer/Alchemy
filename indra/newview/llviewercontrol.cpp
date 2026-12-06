@@ -53,6 +53,7 @@
 #include "llviewershadermgr.h"
 
 #include "llhudtext.h"
+#include "llimagej2c.h"
 #include "llvieweraudio.h"
 #include "llviewermenu.h"
 #include "llviewertexturelist.h"
@@ -248,6 +249,12 @@ static bool handleNumpadControlChanged(const LLSD& newvalue)
     return true;
 }
 
+// LLAppViewer::initThreads hands the codec the starting value.
+static bool handleTextureCodecThreadsChanged(const LLSD& newvalue)
+{
+    LLImageJ2C::setCodecThreads(newvalue.asBoolean());
+    return true;
+}
 
 // An input of the programs or the render resources (ALShaderInputs, ALRenderResourceInputs), or the frames' pacing: the
 // frame's application latches the inputs again with its other changes, and reloads and reconciles only what they moved.
@@ -964,6 +971,7 @@ void settings_setup_listeners()
     LL_PROFILE_ZONE_SCOPED;
     setting_setup_signal_listener(gSavedSettings, "FirstPersonAvatarVisible", handleRenderAvatarMouselookChanged);
     setting_setup_signal_listener(gSavedSettings, "NumpadControl", handleNumpadControlChanged);
+    setting_setup_signal_listener(gSavedSettings, "AlchemyTextureCodecThreads", handleTextureCodecThreadsChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderFarClip", handleRenderFarClipChanged);
     setting_setup_signal_listener(gSavedSettings, "AlchemyRenderMemoryDrawDistanceLimit", handleMemoryDrawDistanceLimitChanged);
     // Listeners only fire on change, so hand LLMemory the starting value.

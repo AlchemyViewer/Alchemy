@@ -28,6 +28,8 @@
 
 #include "pnj2k.h"
 
+#include <atomic>
+#include <cstring>
 #include <memory>
 
 // Factory function: see declaration in llimagej2c.cpp
@@ -97,6 +99,79 @@ namespace
         return encoder.get();
     }
 
+    // The threads every thread's decodes and encodes spread over between
+    // them, as many as the machine runs at once, which sleep while no decode
+    // or encode has work for them. A decode's first job runs on its caller's
+    // thread and the rest go to the pool, so a decode that finds the pool
+    // busy goes on alone until threads come free, and one with too little to
+    // repay other threads runs on its caller's alone. It is made by the first
+    // decode or encode that may spread over it, so that a viewer whose codec
+    // threads are off from its start runs none, and never freed: a decode may
+    // still run on another thread as the process exits, and the system ends
+    // the pool's threads with the process. NULL where pnj2k is not the version
+    // this was built against, or could not make it, and decodes and encodes
+    // then run on their callers' threads.
+    const pnj2k_pool* sharedPool()
+    {
+        static const pnj2k_pool* const pool =
+            pnj2k_abi_version() == PNJ2K_ABI_VERSION ? pnj2k_pool_new(0) : nullptr;
+        return pool;
+    }
+
+    // The pool a decode or an encode starting now spreads over: the shared
+    // one while LLImageJ2C's codec threads are on, and while they are off
+    // none, which runs it on its caller's thread alone. A pool made while
+    // they were on keeps its threads asleep while they are off.
+    const pnj2k_pool* poolForCall()
+    {
+        return LLImageJ2C::getCodecThreads() ? sharedPool() : nullptr;
+    }
+
+    // The decodes running on the shared pool.
+    std::atomic<U32> sPoolDecodes{ 0 };
+
+    // A decode's share of the shared pool, held while it decodes: the pool's
+    // threads divided among the decodes on it as it starts, itself counted,
+    // and never fewer than two jobs at once, its caller's and one on the
+    // pool. A texture that decodes alone takes every thread, and the more
+    // decodes run the fewer each takes, so that a small texture's jobs do not
+    // queue behind those of large ones.
+    class PoolShare
+    {
+    public:
+        explicit PoolShare(const pnj2k_pool* pool) : mPool(pool)
+        {
+            if (mPool)
+            {
+                const U32 decodes = sPoolDecodes.fetch_add(1, std::memory_order_relaxed) + 1;
+                mThreads = llmax(pnj2k_pool_threads(mPool) / decodes, 2u);
+            }
+        }
+
+        ~PoolShare()
+        {
+            if (mPool)
+            {
+                sPoolDecodes.fetch_sub(1, std::memory_order_relaxed);
+            }
+        }
+
+        PoolShare(const PoolShare&) = delete;
+        PoolShare& operator=(const PoolShare&) = delete;
+
+        // Gives the decode its share: no pool and the caller's thread alone
+        // where there is no pool.
+        void applyTo(pnj2k_decode_params& params) const
+        {
+            params.pool = mPool;
+            params.threads = mThreads;
+        }
+
+    private:
+        const pnj2k_pool* mPool;
+        U32 mThreads = 0;
+    };
+
     U32 contentOf(EJ2CContent content)
     {
         switch (content)
@@ -148,11 +223,24 @@ namespace
             + " a side or " + std::to_string(MAX_IMAGE_COMPONENTS) + " components";
     }
 
+    // A failure's text: the status's description, then the message the
+    // decoder or encoder kept, which says what was wrong without saying the
+    // status again, unless it is the description itself.
+    std::string failure(pnj2k_status status, const char* detail)
+    {
+        const char* description = pnj2k_status_message(status);
+        std::string text = std::string("pnj2k: ") + description;
+        if (detail && *detail && strcmp(detail, description) != 0)
+        {
+            text += ": ";
+            text += detail;
+        }
+        return text;
+    }
+
     std::string message(const pnj2k_decoder* dec, pnj2k_status status)
     {
-        const char* detail = pnj2k_decoder_last_error(dec);
-        return std::string("pnj2k: ")
-            + (detail && *detail ? detail : pnj2k_status_message(status));
+        return failure(status, pnj2k_decoder_last_error(dec));
     }
 } // namespace
 
@@ -209,14 +297,16 @@ bool ALImageJ2CRS::encodeImpl(LLImageJ2C& base, const LLImageRaw& raw_image, con
     params.flags = PNJ2K_ENCODE_FLIP_ROWS | (reversible ? PNJ2K_ENCODE_REVERSIBLE : 0);
     params.content = contentOf(base.getEncodeContent());
     params.comment = comment_text;
+    // Every thread of the shared pool: an upload's encode is rare, and its
+    // caller waits for it. With no pool, 0 is the caller's thread alone.
+    params.pool = poolForCall();
+    params.threads = 0;
 
     pnj2k_buffer out = sized<pnj2k_buffer>();
     const pnj2k_status status = pnj2k_encode(enc, &source, &params, &out);
     if (status != PNJ2K_OK)
     {
-        const char* detail = pnj2k_encoder_last_error(enc);
-        const std::string why = std::string("pnj2k: ")
-            + (detail && *detail ? detail : pnj2k_status_message(status));
+        const std::string why = failure(status, pnj2k_encoder_last_error(enc));
         base.setLastError(why);
         LL_WARNS() << "pnj2k encoding failed: " << why << LL_ENDL;
         return false;
@@ -274,7 +364,7 @@ bool ALImageJ2CRS::resizeImpl(LLImageJ2C& base, LLImageRaw& raw_image, S32 new_w
         pnj2k_resize(enc, &source, U32(new_width), U32(new_height), contentOf(base.getEncodeContent()), &image);
     if (status != PNJ2K_OK)
     {
-        LL_WARNS() << "pnj2k resize failed: " << pnj2k_encoder_last_error(enc) << LL_ENDL;
+        LL_WARNS() << "pnj2k resize failed: " << failure(status, pnj2k_encoder_last_error(enc)) << LL_ENDL;
         ll_aligned_free_16(pixels);
         return false;
     }
@@ -407,6 +497,8 @@ bool ALImageJ2CRS::decodeImpl(LLImageJ2C& base, LLImageRaw& raw_image, F32 decod
 
     image.pixels = raw_image.getData();
     image.size = size_t(raw_image.getDataSize());
+    const PoolShare share(poolForCall());
+    share.applyTo(params);
     status = pnj2k_codestream_decode(dec, cs.get(), data, size_t(size), &params, &image);
     if (status != PNJ2K_OK)
     {

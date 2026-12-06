@@ -31,6 +31,8 @@
 #include "llimage.h"
 #include "llassettype.h"
 
+#include <atomic>
+
 // JPEG2000 : compression rate used in j2c conversion.
 const F32 DEFAULT_COMPRESSION_RATE = 1.f/8.f;
 
@@ -98,6 +100,13 @@ public:
 
     static std::string getEngineInfo();
 
+    // Whether a decode, or an upload's encode, may spread over threads the
+    // codec shares between them, where the codec has such threads, rather than
+    // run on its caller's thread alone. On until set otherwise; a change
+    // applies to the decodes and encodes that start after it.
+    static void setCodecThreads(bool spread) { sCodecThreads.store(spread, std::memory_order_relaxed); }
+    static bool getCodecThreads() { return sCodecThreads.load(std::memory_order_relaxed); }
+
 protected:
     friend class LLImageJ2CImpl;
     friend class LLImageJ2COJ;
@@ -120,6 +129,8 @@ protected:
     EJ2CContent mEncodeContent = EJ2CContent::Colour;
     std::unique_ptr<LLImageJ2CImpl> mImpl;
     std::string mLastError;
+
+    static std::atomic<bool> sCodecThreads;
 };
 
 // Derive from this class to implement JPEG2000 decoding

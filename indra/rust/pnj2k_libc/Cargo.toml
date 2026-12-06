@@ -18,7 +18,9 @@ path = "src/lib.rs"
 crate-type = ["staticlib"]
 
 [dependencies]
-pnj2k-capi = { git = "https://github.com/AlchemyViewer/pnj2k", rev = "fdfeee7513ef6fd64c8a93ace18f7c92f6a2b03d" }
+# `parallel`: the pool every decode and encode shares keeps its threads,
+# where without it each call would start threads of its own.
+pnj2k-capi = { git = "https://github.com/AlchemyViewer/pnj2k", rev = "4d2d0d9d4adb982bae1994c419d3e21ebed6c687", features = ["parallel"] }
 
 # A workspace of its own, with its own Cargo.lock: in one workspace with
 # velopack_libc, every cargo run would fetch pnj2k's repository, a build

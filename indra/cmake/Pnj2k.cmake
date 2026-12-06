@@ -13,11 +13,15 @@ if(AL_USE_PNJ2K)
   # and its name: rust/pnj2k_libc, a workspace of its own, which takes
   # pnj2k-capi from pnj2k's repository at the revision its Cargo.lock pins
   # and carries that revision's pnj2k.h; or, where PNJ2K_SOURCE_DIR names a
-  # checkout of pnj2k, the checkout's own pnj2k-capi and header.
+  # checkout of pnj2k, the checkout's own pnj2k-capi and header. Either
+  # builds pnj2k-capi with its `parallel` feature: the pinned crate's
+  # manifest asks for it, and a checkout's crate is asked for it here.
   if(PNJ2K_SOURCE_DIR)
     set(pnj2k_crate "${PNJ2K_SOURCE_DIR}" crates/pnj2k-capi pnj2k-capi)
+    set(pnj2k_features parallel)
   else()
     set(pnj2k_crate "${INDRA_SOURCE_DIR}/rust/pnj2k_libc" . pnj2k_libc)
+    set(pnj2k_features "")
   endif()
   list(GET pnj2k_crate 0 pnj2k_workspace)
   list(GET pnj2k_crate 1 pnj2k_dir)
@@ -52,6 +56,7 @@ if(AL_USE_PNJ2K)
     CRATE_TYPES staticlib
     PROFILE release
     LOCKED
+    FEATURES ${pnj2k_features}
   )
   # Built for the viewer that links it, not by every build with pnj2k on.
   set_target_properties(cargo-build_${pnj2k_target} PROPERTIES EXCLUDE_FROM_ALL TRUE)
