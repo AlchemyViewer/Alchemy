@@ -19,7 +19,7 @@ Every platform needs a C++ toolchain plus:
 
 - **CMake** 4.0+
 - **Git**
-- **Rust** 1.89+, installed with [rustup](https://rustup.rs) — only for a build with [pnj2k](https://github.com/AlchemyViewer/pnj2k), the JPEG 2000 codec of proprietary builds, or with the Velopack update client (`-DAL_USE_VELOPACK=ON`); cargo compiles both from `indra/rust`. An open-source build, whose codec is OpenJPEG, needs none
+- **Rust** 1.89+, installed with [rustup](https://rustup.rs) — for [pnj2k](https://github.com/AlchemyViewer/pnj2k), the JPEG 2000 codec of every build, and for the Velopack update client (`-DAL_USE_VELOPACK=ON`); cargo compiles both from `indra/rust`. A build with OpenJPEG as its codec (`-DAL_USE_OPENJPEG=ON`) and Velopack off needs none
 - **.NET SDK** — only for Velopack installers; on Linux the AppImage also needs `mksquashfs` (`squashfs-tools`)
 - **Python** 3 — only for the tests that spawn a Python peer (see [Running tests](#running-tests))
 
@@ -34,7 +34,7 @@ Install the following:
 - [Visual Studio 2026](https://visualstudio.microsoft.com/vs/community/) — select the **Desktop development with C++** workload
 - [CMake](https://cmake.org/download/) 4.0+
 - [Git for Windows](https://git-scm.com/install/windows)
-- [Rust](https://rust-lang.org/tools/install/) — run `rustup-init.exe` and accept defaults (pnj2k and Velopack only)
+- [Rust](https://rust-lang.org/tools/install/) — run `rustup-init.exe` and accept defaults
 - [.NET SDK](https://dotnet.microsoft.com/en-us/download) (packaging only)
 
 Sanity-check in a fresh terminal:
@@ -55,7 +55,7 @@ brew install git cmake zip unzip curl pkgconf automake autoconf autoconf-archive
     gettext libtool rustup dotnet
 ```
 
-Put Homebrew's rustup on the path and install a stable toolchain (pnj2k and Velopack only). The formula is keg-only and no longer provides `rustup-init`; add the `export` to your shell profile too:
+Put Homebrew's rustup on the path and install a stable toolchain. The formula is keg-only and no longer provides `rustup-init`; add the `export` to your shell profile too:
 
 ```
 export PATH="$(brew --prefix rustup)/bin:$PATH"
@@ -66,7 +66,7 @@ rustup default stable
 
 Install system packages for your distro. Media plays through GStreamer; the VLC media plugin is left out on Linux unless configured with `-DAL_BUILD_VLC_PLUGIN=ON`, which also needs LibVLC's development package (`libvlc` on Arch, `libvlc-dev` on Debian and Ubuntu, `vlc-devel` on Fedora and openSUSE).
 
-A build with pnj2k or Velopack takes Rust from [rustup](https://rustup.rs) on every distro, since a distro's own `rustc` may be older than 1.89:
+Rust comes from [rustup](https://rustup.rs) on every distro, since a distro's own `rustc` may be older than 1.89:
 
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -339,13 +339,13 @@ Options are defined in [`indra/CMakeLists.txt`](../indra/CMakeLists.txt). The mo
 
 | Option             | Default | Description                                                               |
 |:-------------------|:--------|:--------------------------------------------------------------------------|
-| `AL_USE_PNJ2K`     | ON in proprietary builds | Decode and encode textures with [pnj2k](https://github.com/AlchemyViewer/pnj2k), the Rust codec |
-| `AL_USE_OPENJPEG`  | ON in `-os` builds | OpenJPEG                                                       |
+| `AL_USE_PNJ2K`     | ON      | Decode and encode textures with [pnj2k](https://github.com/AlchemyViewer/pnj2k), the Rust codec |
+| `AL_USE_OPENJPEG`  | OFF     | Decode and encode textures with OpenJPEG instead                          |
 | `PNJ2K_SOURCE_DIR` | empty   | A checkout of pnj2k to build in place of the pinned revision              |
 
-A tree has one codec, and installs, builds and tests that one alone. Turning the other on holds the tree's default off, so one option switches: `-DAL_USE_PNJ2K=ON` in an `-os` build, `-DAL_USE_OPENJPEG=ON` in a proprietary one. Both off stops the configure.
+A tree has one codec, and installs, builds and tests that one alone. pnj2k is every build's, proprietary and `-os` alike; `-DAL_USE_OPENJPEG=ON` holds it off and takes OpenJPEG instead. Both off stops the configure. A tree configured before pnj2k became the `-os` builds' default keeps the codec its cache holds until it is configured afresh or given `-DAL_USE_OPENJPEG=OFF`.
 
-cargo builds pnj2k's C API as a static library from `indra/rust/pnj2k_libc`, which takes the revision of pnj2k's repository its `Cargo.lock` pins and fetches it on the first build, with the access to AlchemyViewer's repositories the private registry below takes. Where cargo cannot reach a repository git can, set `CARGO_NET_GIT_FETCH_WITH_CLI=true`.
+cargo builds pnj2k's C API as a static library from `indra/rust/pnj2k_libc`, which takes the revision of pnj2k's repository its `Cargo.lock` pins and fetches it from GitHub on the first build. Where cargo cannot reach a repository git can, set `CARGO_NET_GIT_FETCH_WITH_CLI=true`.
 
 The library is built to give nothing of pnj2k's sources away: no debug information, no file or line in a panic's location, and symbols named by a hash. The last two are rustc `-Z` options, which the build turns on for that one cargo run with `RUSTC_BOOTSTRAP=1`, so a toolchain that drops either fails there. `cmake/Pnj2kAudit.cmake` then checks each new build of the library and stops the build on a path into pnj2k's sources or a symbol that spells one out.
 
@@ -572,13 +572,13 @@ dotnet tool restore
 
 ### `rustc` not found when configuring
 
-A build with pnj2k, which a proprietary build takes by default, compiles its C API, `indra/rust/pnj2k_libc`, and one with `AL_USE_VELOPACK=ON` compiles Velopack's, `indra/rust/velopack_libc`, with cargo through [Corrosion](https://github.com/corrosion-rs/corrosion), which looks for `rustc` on the path and in `~/.cargo/bin`. Install a stable toolchain, 1.89 or later:
+A build with pnj2k, which every build takes by default, compiles its C API, `indra/rust/pnj2k_libc`, and one with `AL_USE_VELOPACK=ON` compiles Velopack's, `indra/rust/velopack_libc`, with cargo through [Corrosion](https://github.com/corrosion-rs/corrosion), which looks for `rustc` on the path and in `~/.cargo/bin`. Install a stable toolchain, 1.89 or later:
 
 ```
 rustup default stable
 ```
 
-`-DAL_USE_OPENJPEG=ON` builds a proprietary tree with OpenJPEG instead, which needs no Rust unless Velopack is on.
+`-DAL_USE_OPENJPEG=ON` builds a tree with OpenJPEG instead, which needs no Rust unless Velopack is on.
 
 On macOS, Homebrew's rustup keeps `rustc` and `cargo` in `$(brew --prefix rustup)/bin`, which must be on the path. A target the toolchain lacks, such as `x86_64-apple-darwin` for an x86_64 build on Apple silicon, is added with rustup while configuring; `-DRust_RUSTUP_INSTALL_MISSING_TARGET=OFF` stops that.
 
