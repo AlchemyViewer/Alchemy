@@ -35,6 +35,8 @@ class LLFace;
 class LLColor4;
 class LLGLSLShader;
 
+namespace ALBlendStencil { class Mark; }
+
 class LLDrawPoolAlpha final: public LLRenderPass
 {
 public:
@@ -69,7 +71,7 @@ public:
     void renderDebugAlpha();
 
     void renderGroupAlpha(LLSpatialGroup* group, U32 type, U32 mask, bool texture = true);
-    void renderAlpha(U32 mask, bool depth_only = false, bool rigged = false);
+    void renderAlpha(U32 mask, bool depth_only = false, bool rigged = false, ALBlendStencil::Mark* soft_mark = nullptr);
     void renderAlphaHighlight();
 
     static bool sShowDebugAlpha;
