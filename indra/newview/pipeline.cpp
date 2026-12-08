@@ -9695,7 +9695,11 @@ LLPipeline::Bloom LLPipeline::generateBloomHDR(LLRenderTarget* src, ALTransientT
         // no_post already disables extraction via the threshold; keep the clamp out of its way.
         gBloomExtractProgram.uniform1f(LLShaderMgr::BLOOM_FIREFLY_CLAMP,
                                        no_post ? 1e9f : llmax(bloom_firefly_clamp(), 0.f));
-        gBloomExtractProgram.uniform1f(LLShaderMgr::BLOOM_ALPHA_GLOW_BOOST, llmax(alpha_glow_boost(), 0.0f));
+        // The alpha term is the legacy prim glow the glow passes accumulate in the screen's alpha, so it follows the
+        // switch those passes and generateGlow follow. Without glow the alpha holds no glow to read: what the blended
+        // glow faces still add there, and in a GLTF material preview the swatch's coverage, 1 across the sphere, which
+        // the pyramid's additive levels would otherwise add back about eight times over.
+        gBloomExtractProgram.uniform1f(LLShaderMgr::BLOOM_ALPHA_GLOW_BOOST, sRenderGlow ? llmax(alpha_glow_boost(), 0.0f) : 0.f);
 
         // Reuse the warmth weights from legacy glow so the halation red-bias
         // matches artist expectations set by the old RenderGlowWarmthWeights knob.
