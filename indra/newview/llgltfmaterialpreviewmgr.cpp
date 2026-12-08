@@ -488,6 +488,8 @@ bool LLGLTFPreviewTexture::render()
     LLGLDisable stencil(GL_STENCIL_TEST);
     LLGLDisable scissor(GL_SCISSOR_TEST);
     SetTemporarily<bool> no_dof(&LLPipeline::RenderDepthOfField, false);
+    // The screen's alpha is the swatch's coverage, not glow: neither the legacy glow nor the HDR bloom's glow term
+    // reads it while this holds.
     SetTemporarily<bool> no_glow(&LLPipeline::sRenderGlow, false);
     SetTemporarily<LLPipeline::RenderTargetPack*> use_auxiliary_render_target(&gPipeline.mRT, &gPipeline.mAuxillaryRT);
 
