@@ -4325,10 +4325,15 @@ void LLPanelFace::onCopyTexture()
                 te_data["te"]["bumpshiny"] = tep->getBumpShiny();
                 te_data["te"]["bumpfullbright"] = tep->getBumpShinyFullbright();
                 te_data["te"]["texgen"] = tep->getTexGen();
-                te_data["te"]["pbr"] = pbr_id;
-                if (tep->getGLTFMaterialOverride() != nullptr)
+                // Only a face with a material carries "pbr": paste takes the key for a material
+                // whose permissions were recorded here, and clears the target's material without it.
+                if (pbr_id.notNull())
                 {
-                    te_data["te"]["pbr_override"] = tep->getGLTFMaterialOverride()->asJSON();
+                    te_data["te"]["pbr"] = pbr_id;
+                    if (tep->getGLTFMaterialOverride() != nullptr)
+                    {
+                        te_data["te"]["pbr_override"] = tep->getGLTFMaterialOverride()->asJSON();
+                    }
                 }
 
                 if (te_data["te"].has("imageid") || pbr_id.notNull())
