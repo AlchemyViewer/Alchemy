@@ -1498,6 +1498,64 @@ bool LLWindowSDL::copyTextToClipboard(const std::string& text)
 #endif
 }
 
+namespace
+{
+    // The image last copied, held here as the text is above: SDL asks for it
+    // whenever another application pastes, for as long as the viewer owns the
+    // clipboard, and its cleanup can come while a source it handed the data
+    // to still serves it. Replaced by the next image copied.
+    std::vector<LLClipboardImage::Encoded> sClipboardImage;
+    std::vector<const char*> sClipboardImageTypes;
+
+    const void* SDLCALL clipboardImage(void*, const char* mime_type, size_t* size)
+    {
+        for (const LLClipboardImage::Encoded& encoded : sClipboardImage)
+        {
+            if (mime_type && encoded.mMimeType == mime_type)
+            {
+                *size = encoded.mData.size();
+                return encoded.mData.data();
+            }
+        }
+        *size = 0;
+        return nullptr;
+    }
+
+    void SDLCALL keepClipboardImage(void*) {}
+}
+
+bool LLWindowSDL::copyImageToClipboard(const LLClipboardImage& image)
+{
+    std::vector<LLClipboardImage::Encoded> encoded;
+    for (const LLClipboardImage::Encoded& one : image.mEncoded)
+    {
+        if (!one.mMimeType.empty() && !one.mData.empty())
+        {
+            encoded.push_back(one);
+        }
+    }
+    if (encoded.empty())
+    {
+        return false;
+    }
+
+    // SDL asks for the data only from the main thread's event pump, so the
+    // old image can go before the new one is offered.
+    sClipboardImage = std::move(encoded);
+    sClipboardImageTypes.clear();
+    for (const LLClipboardImage::Encoded& one : sClipboardImage)
+    {
+        sClipboardImageTypes.push_back(one.mMimeType.c_str());
+    }
+
+    if (!SDL_SetClipboardData(clipboardImage, keepClipboardImage, nullptr, sClipboardImageTypes.data(), sClipboardImageTypes.size()))
+    {
+        LL_WARNS("Window") << "Could not put the image on the clipboard: " << SDL_GetError() << LL_ENDL;
+        return false;
+    }
+    return true;
+}
+
 bool LLWindowSDL::isPrimaryTextAvailable()
 {
     return SDL_HasPrimarySelectionText();

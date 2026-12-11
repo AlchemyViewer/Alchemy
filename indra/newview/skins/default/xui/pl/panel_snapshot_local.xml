@@ -18,5 +18,6 @@
 	<flyout_button label="Zapisz" name="save_btn" tool_tip="Zapisz obraz do pliku">
 		<flyout_button.item label="Zapisz" name="save_item" />
 		<flyout_button.item label="Zapisz jako..." name="saveas_item" />
+		<flyout_button.item label="Kopiuj do schowka" name="clipboard_item" />
 	</flyout_button>
 </panel>

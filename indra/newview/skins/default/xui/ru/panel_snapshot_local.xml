@@ -28,5 +28,6 @@
 	<flyout_button label="Сохранить" name="save_btn" tool_tip="Сохранить изображение в файл">
 		<flyout_button.item label="Сохранить" name="save_item"/>
 		<flyout_button.item label="Сохранить как..." name="saveas_item"/>
+		<flyout_button.item label="Копировать в буфер обмена" name="clipboard_item"/>
 	</flyout_button>
 </panel>

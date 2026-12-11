@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		コンピュータに保存されました！
 	</string>
+	<string name="clipboard_succeeded_str">
+		クリップボードにコピーされました！
+	</string>
 	<!-- 字数制限のため「プロフィールフィードに画像をアップロードできませんでした。」から変更 -->
 	<string name="profile_failed_str">
 		フィードにアップできませんでした。
@@ -39,6 +42,9 @@
 	</string>
 	<string name="local_failed_str">
 		コンピュータへの保存に失敗しました。
+	</string>
+	<string name="clipboard_failed_str">
+		クリップボードへのコピーに失敗しました。
 	</string>
 	<button label="リフレッシュ" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

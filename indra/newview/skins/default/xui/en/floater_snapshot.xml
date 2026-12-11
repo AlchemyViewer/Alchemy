@@ -52,6 +52,10 @@
  	    Saved to Computer!
  	</string>
  	<string
+ 	 name="clipboard_succeeded_str">
+ 	    Copied to Clipboard!
+ 	</string>
+ 	<string
      name="profile_failed_str">
  	    Failed to upload image to your Profile Feed.
  	</string>
@@ -66,6 +70,10 @@
  	<string
  	 name="local_failed_str">
  	    Failed to save to computer.
+ 	</string>
+ 	<string
+ 	 name="clipboard_failed_str">
+ 	    Failed to copy to clipboard.
  	</string>
     <string name="cutout_nothing">Nothing picked</string>
     <string name="cutout_picking">Click an avatar or object</string>

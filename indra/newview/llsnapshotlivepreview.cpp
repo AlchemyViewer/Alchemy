@@ -1201,6 +1201,106 @@ void LLSnapshotLivePreview::saveLocal(const snapshot_saved_signal_t::slot_type& 
     saveLocal(mFormattedImage, success_cb, failure_cb);
 }
 
+namespace
+{
+    const char* snapshot_mime_type(LLSnapshotModel::ESnapshotFormat format)
+    {
+        switch (format)
+        {
+        case LLSnapshotModel::SNAPSHOT_FORMAT_PNG:
+            return "image/png";
+        case LLSnapshotModel::SNAPSHOT_FORMAT_JPEG:
+            return "image/jpeg";
+        case LLSnapshotModel::SNAPSHOT_FORMAT_BMP:
+            return "image/bmp";
+        case LLSnapshotModel::SNAPSHOT_FORMAT_WEBP:
+            return "image/webp";
+        case LLSnapshotModel::SNAPSHOT_FORMAT_AVIF:
+        case LLSnapshotModel::SNAPSHOT_FORMAT_AVIF_LOSSLESS:
+            return "image/avif";
+        }
+        return "image/png";
+    }
+
+    LLClipboardImage::Encoded clipboard_encoded(const char* mime_type, const LLImageFormatted& image)
+    {
+        LLClipboardImage::Encoded encoded;
+        encoded.mMimeType = mime_type;
+        if (const U8* data = image.getData(); data && image.getDataSize() > 0)
+        {
+            encoded.mData.assign(data, data + image.getDataSize());
+        }
+        return encoded;
+    }
+}
+
+bool LLSnapshotLivePreview::copyToClipboard()
+{
+    LLWindow* window = gViewerWindow ? gViewerWindow->getWindow() : nullptr;
+    if (!window)
+    {
+        return false;
+    }
+
+    // Update mFormattedImage if necessary
+    LLPointer<LLImageFormatted> formatted = getFormattedImage();
+    if (formatted.isNull() || !formatted->getData() || formatted->getDataSize() <= 0)
+    {
+        LL_WARNS("Snapshot") << "No encoded snapshot to copy to the clipboard" << LL_ENDL;
+        return false;
+    }
+
+    const LLSnapshotModel::ESnapshotFormat format = getSnapshotFormat();
+
+    // The pixels the format holds, for the bitmap and the PNG beside it, so
+    // that whatever an application pastes is the picture Save would write.
+    LLPointer<LLImageRaw> pixels = new LLImageRaw;
+    {
+        LLImageDataSharedLock lock(mPreviewImage);
+        if (format == LLSnapshotModel::SNAPSHOT_FORMAT_BMP)
+        {
+            // As getEncodedImage: BMP keeps the pixels as they are, and its
+            // decode is not to be trusted.
+            pixels->resize(mPreviewImage->getWidth(), mPreviewImage->getHeight(), mPreviewImage->getComponents());
+            pixels->copy(mPreviewImage);
+        }
+        else if (!formatted->decode(pixels, 0))
+        {
+            pixels = nullptr;
+        }
+    }
+
+    LLClipboardImage image;
+    image.mEncoded.push_back(clipboard_encoded(snapshot_mime_type(format), *formatted));
+
+    if (pixels.notNull() && pixels->getData() && (pixels->getComponents() == 3 || pixels->getComponents() == 4))
+    {
+        if (format != LLSnapshotModel::SNAPSHOT_FORMAT_PNG)
+        {
+            LLPointer<LLImagePNG> png = new LLImagePNG();
+            if (png->encode(pixels, 0))
+            {
+                image.mEncoded.push_back(clipboard_encoded("image/png", *png));
+            }
+        }
+        image.mWidth = pixels->getWidth();
+        image.mHeight = pixels->getHeight();
+        image.mComponents = pixels->getComponents();
+        image.mPixels = pixels->getData();
+    }
+
+    const bool copied = window->copyImageToClipboard(image);
+    if (copied)
+    {
+        add(LLStatViewer::SNAPSHOT, 1);
+    }
+    else
+    {
+        LL_WARNS("Snapshot") << "Could not copy the snapshot to the clipboard" << LL_ENDL;
+    }
+    return copied;
+}
+
 // static
 LLPointer<LLImageFormatted> LLSnapshotLivePreview::createFormattedImage(LLSnapshotModel::ESnapshotFormat format, S32 quality)
 {

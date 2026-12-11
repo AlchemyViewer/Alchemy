@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Salvato sul computer.
 	</string>
+	<string name="clipboard_succeeded_str">
+		Copiato negli appunti.
+	</string>
 	<string name="profile_failed_str">
 		Caricamento immagine sul feed del profilo non riuscito.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Non salvato sul computer.
+	</string>
+	<string name="clipboard_failed_str">
+		Non copiato negli appunti.
 	</string>
 	<button label="AGGIORNA" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

@@ -3861,6 +3861,144 @@ bool LLWindowWin32::copyTextToClipboard(const std::string& utf8text)
     return success;
 }
 
+namespace
+{
+    // Moves @a size bytes, which @a fill writes, into memory the clipboard
+    // can own. Null where it could not be had.
+    template <typename Fill>
+    HGLOBAL clipboard_global(size_t size, Fill&& fill)
+    {
+        HGLOBAL hglobal = GlobalAlloc(GMEM_MOVEABLE, size);
+        if (!hglobal)
+        {
+            return nullptr;
+        }
+        U8* dst = (U8*)GlobalLock(hglobal);
+        if (!dst)
+        {
+            GlobalFree(hglobal);
+            return nullptr;
+        }
+        fill(dst);
+        GlobalUnlock(hglobal);
+        return hglobal;
+    }
+
+    // The registered clipboard format other applications read @a mime_type
+    // by: the names Office, the browsers and the image editors use for PNG
+    // and JPEG, the MIME type itself for the rest.
+    UINT clipboard_format_for(const std::string& mime_type)
+    {
+        if (mime_type == "image/png")
+        {
+            return RegisterClipboardFormatW(L"PNG");
+        }
+        if (mime_type == "image/jpeg")
+        {
+            return RegisterClipboardFormatW(L"JFIF");
+        }
+        if (mime_type == "image/bmp")
+        {
+            return 0; // the device-independent bitmap stands for it
+        }
+        return RegisterClipboardFormatW(ll_convert<std::wstring>(mime_type).c_str());
+    }
+}
+
+bool LLWindowWin32::copyImageToClipboard(const LLClipboardImage& image)
+{
+    const bool has_pixels = image.mPixels && image.mWidth > 0 && image.mHeight > 0
+                            && (image.mComponents == 3 || image.mComponents == 4);
+    if (!has_pixels && image.mEncoded.empty())
+    {
+        return false;
+    }
+
+    if (!OpenClipboard(mWindowHandle))
+    {
+        return false;
+    }
+    EmptyClipboard();
+
+    bool success = false;
+
+    for (const LLClipboardImage::Encoded& encoded : image.mEncoded)
+    {
+        const UINT format = clipboard_format_for(encoded.mMimeType);
+        if (!format || encoded.mData.empty())
+        {
+            continue;
+        }
+        HGLOBAL hglobal = clipboard_global(encoded.mData.size(),
+                                           [&](U8* dst) { memcpy(dst, encoded.mData.data(), encoded.mData.size()); });
+        if (hglobal && SetClipboardData(format, hglobal))
+        {
+            success = true;
+        }
+        else if (hglobal)
+        {
+            GlobalFree(hglobal);
+        }
+    }
+
+    // Every application that takes a picture reads a device-independent
+    // bitmap: bottom-up rows, as the pixels come, each padded to 4 bytes, in
+    // BGR order. With alpha it is 32 bits a pixel, BI_RGB, the alpha in the
+    // fourth byte as the browsers write it.
+    if (has_pixels)
+    {
+        const S32 components = image.mComponents;
+        const WORD bit_count = (WORD)(components * 8);
+        const size_t src_stride = (size_t)image.mWidth * components;
+        const size_t dst_stride = ((size_t)image.mWidth * bit_count + 31) / 32 * 4;
+        const size_t pixels_size = dst_stride * image.mHeight;
+
+        HGLOBAL hglobal = clipboard_global(sizeof(BITMAPINFOHEADER) + pixels_size, [&](U8* dst)
+        {
+            BITMAPINFOHEADER header{};
+            header.biSize = sizeof(BITMAPINFOHEADER);
+            header.biWidth = image.mWidth;
+            header.biHeight = image.mHeight; // positive: bottom-up
+            header.biPlanes = 1;
+            header.biBitCount = bit_count;
+            header.biCompression = BI_RGB;
+            header.biSizeImage = (DWORD)pixels_size;
+            memcpy(dst, &header, sizeof(header));
+
+            U8* rows = dst + sizeof(BITMAPINFOHEADER);
+            for (S32 y = 0; y < image.mHeight; ++y)
+            {
+                const U8* src = image.mPixels + src_stride * y;
+                U8* row = rows + dst_stride * y;
+                for (S32 x = 0; x < image.mWidth; ++x, src += components, row += components)
+                {
+                    row[0] = src[2];
+                    row[1] = src[1];
+                    row[2] = src[0];
+                    if (components == 4)
+                    {
+                        row[3] = src[3];
+                    }
+                }
+                // The padding is written too, so nothing of the allocation's
+                // old contents goes to another process.
+                memset(rows + dst_stride * y + src_stride, 0, dst_stride - src_stride);
+            }
+        });
+        if (hglobal && SetClipboardData(CF_DIB, hglobal))
+        {
+            success = true;
+        }
+        else if (hglobal)
+        {
+            GlobalFree(hglobal);
+        }
+    }
+
+    CloseClipboard();
+    return success;
+}
+
 // Constrains the mouse to the window.
 void LLWindowWin32::setMouseClipping( bool b )
 {

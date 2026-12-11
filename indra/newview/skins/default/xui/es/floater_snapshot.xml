@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		¡Guardado en el equipo!
 	</string>
+	<string name="clipboard_succeeded_str">
+		¡Copiado al portapapeles!
+	</string>
 	<string name="profile_failed_str">
 		Error al subir la imagen a los comentarios de tu perfil.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Error al guardar en el equipo.
+	</string>
+	<string name="clipboard_failed_str">
+		Error al copiar al portapapeles.
 	</string>
 	<button label="ACTUALIZAR" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

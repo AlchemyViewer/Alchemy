@@ -138,6 +138,7 @@ public:
     bool isClipboardTextAvailable() override;
     bool pasteTextFromClipboard(std::string &dst) override;
     bool copyTextToClipboard(const std::string &src) override;
+    bool copyImageToClipboard(const LLClipboardImage& image) override;
 
     bool isPrimaryTextAvailable() override;
     bool pasteTextFromPrimary(std::string &dst) override;

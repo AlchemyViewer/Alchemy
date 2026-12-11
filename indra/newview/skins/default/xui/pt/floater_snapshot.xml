@@ -27,6 +27,9 @@
 	<string name="local_succeeded_str">
 		Salvo no computador!
 	</string>
+	<string name="clipboard_succeeded_str">
+		Copiado para a área de transferência!
+	</string>
 	<string name="profile_failed_str">
 		Falha ao carregar a imagem no feed do seu perfil.
 	</string>
@@ -38,6 +41,9 @@
 	</string>
 	<string name="local_failed_str">
 		Falha ao salvar no computador.
+	</string>
+	<string name="clipboard_failed_str">
+		Falha ao copiar para a área de transferência.
 	</string>
 	<button label="ATUALIZAR" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">

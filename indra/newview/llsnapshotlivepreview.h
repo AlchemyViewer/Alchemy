@@ -117,6 +117,10 @@ public:
     void updateSnapshot(bool new_snapshot, bool new_thumbnail = false, F32 delay = 0.f);
     void saveTexture(bool outfit_snapshot = false, std::string name = "");
     void saveLocal(const snapshot_saved_signal_t::slot_type& success_cb, const snapshot_saved_signal_t::slot_type& failure_cb);
+    /// Puts the image Save would write on the clipboard: its size, format and
+    /// quality, and a PNG beside it where the format is another, for the
+    /// applications that paste nothing else. False where it could not.
+    bool copyToClipboard();
 
     LLPointer<LLImageFormatted> getFormattedImage();
     LLPointer<LLImageRaw>       getEncodedImage();

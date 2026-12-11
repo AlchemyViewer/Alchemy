@@ -28,5 +28,6 @@
 	<flyout_button label="Salvar" name="save_btn" tool_tip="Salvar imagem em um arquivo">
 		<flyout_button.item label="Salvar" name="save_item"/>
 		<flyout_button.item label="Salvar como..." name="saveas_item"/>
+		<flyout_button.item label="Copiar para a área de transferência" name="clipboard_item"/>
 	</flyout_button>
 </panel>

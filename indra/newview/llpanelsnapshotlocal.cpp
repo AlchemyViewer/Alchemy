@@ -66,6 +66,7 @@ private:
     void onFormatComboCommit(LLUICtrl* ctrl);
     void onQualitySliderCommit(LLUICtrl* ctrl);
     void onSaveFlyoutCommit(LLUICtrl* ctrl);
+    void copyToClipboard();
 
     void onLocalSaved();
     void onLocalCanceled();
@@ -172,6 +173,12 @@ void LLPanelSnapshotLocal::onQualitySliderCommit(LLUICtrl* ctrl)
 
 void LLPanelSnapshotLocal::onSaveFlyoutCommit(LLUICtrl* ctrl)
 {
+    if (ctrl->getValue().asString() == "clipboard")
+    {
+        copyToClipboard();
+        return;
+    }
+
     if (ctrl->getValue().asString() == "save as")
     {
         gViewerWindow->resetSnapshotLoc();
@@ -181,6 +188,20 @@ void LLPanelSnapshotLocal::onSaveFlyoutCommit(LLUICtrl* ctrl)
 
     floater->notify(LLSD().with("set-working", true));
     floater->saveLocal((boost::bind(&LLPanelSnapshotLocal::onLocalSaved, this)), (boost::bind(&LLPanelSnapshotLocal::onLocalCanceled, this)));
+}
+
+void LLPanelSnapshotLocal::copyToClipboard()
+{
+    LLFloaterSnapshot* floater = LLFloaterSnapshot::getInstance();
+
+    // Synchronous, so there is no working state to show, and a failure
+    // leaves the panel where it is for another try.
+    const bool ok = floater->copyToClipboard();
+    if (ok)
+    {
+        mSnapshotFloater->postSave();
+    }
+    floater->notify(LLSD().with("set-finished", LLSD().with("ok", ok).with("msg", "clipboard")));
 }
 
 void LLPanelSnapshotLocal::onLocalSaved()

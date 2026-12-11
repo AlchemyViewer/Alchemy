@@ -93,6 +93,7 @@ public:
     bool isClipboardTextAvailable() override;
     bool pasteTextFromClipboard(std::string &dst) override;
     bool copyTextToClipboard(const std::string &src) override;
+    bool copyImageToClipboard(const LLClipboardImage& image) override;
     void flashIcon(F32 seconds) override;
     F32 getGamma() const override;
     bool setGamma(const F32 gamma) override; // Set the gamma
