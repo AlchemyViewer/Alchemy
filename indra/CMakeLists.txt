@@ -162,29 +162,18 @@ option(AL_ENABLE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" ON)
 option(AL_ENABLE_PROPRIETARY "Build with support for non-free libraries" OFF)
 
 # The JPEG 2000 codec, one of two, and the only one a tree installs, builds
-# or tests. A proprietary build's is pnj2k, the Rust codec (see
-# cmake/Pnj2k.cmake), and an open-source build's is OpenJPEG, unless the
-# other is asked for, which holds that one off. PNJ2K_SOURCE_DIR names a
-# checkout of pnj2k to build in place of the revision rust/pnj2k_libc pins.
-if(AL_ENABLE_PROPRIETARY)
-  option(AL_USE_OPENJPEG "Decode and encode JPEG 2000 with OpenJPEG" OFF)
-  cmake_dependent_option(
-    AL_USE_PNJ2K
-    "Decode and encode JPEG 2000 with pnj2k, the Rust codec"
-    ON
-    "NOT AL_USE_OPENJPEG"
-    OFF
-  )
-else()
-  option(AL_USE_PNJ2K "Decode and encode JPEG 2000 with pnj2k, the Rust codec" OFF)
-  cmake_dependent_option(
-    AL_USE_OPENJPEG
-    "Decode and encode JPEG 2000 with OpenJPEG"
-    ON
-    "NOT AL_USE_PNJ2K"
-    OFF
-  )
-endif()
+# or tests: pnj2k, the Rust codec (see cmake/Pnj2k.cmake), in proprietary
+# and open-source builds alike, unless OpenJPEG is asked for, which holds
+# pnj2k off. PNJ2K_SOURCE_DIR names a checkout of pnj2k to build in place of
+# the revision rust/pnj2k_libc pins.
+option(AL_USE_OPENJPEG "Decode and encode JPEG 2000 with OpenJPEG" OFF)
+cmake_dependent_option(
+  AL_USE_PNJ2K
+  "Decode and encode JPEG 2000 with pnj2k, the Rust codec"
+  ON
+  "NOT AL_USE_OPENJPEG"
+  OFF
+)
 if(NOT (AL_USE_PNJ2K OR AL_USE_OPENJPEG))
   message(FATAL_ERROR "No JPEG 2000 codec is on: turn on AL_USE_PNJ2K or AL_USE_OPENJPEG")
 endif()

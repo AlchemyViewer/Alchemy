@@ -37,6 +37,8 @@
 // linked.
 LLImageJ2CImpl* fallbackCreateLLImageJ2CImpl();
 
+std::atomic<bool> LLImageJ2C::sCodecThreads{ true };
+
 //static
 std::string LLImageJ2C::getEngineInfo()
 {

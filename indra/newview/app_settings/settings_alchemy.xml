@@ -1781,6 +1781,17 @@
             <key>Value</key>
             <integer>0</integer>
         </map>
+        <key>AlchemyTextureCodecThreads</key>
+        <map>
+            <key>Comment</key>
+            <string>Texture decodes and upload encodes spread over one pool of threads they share, as many as the machine runs at once, each decode taking a share that shrinks as more decode at the same time. Off runs each decode and encode on its own thread alone. The OpenJPEG codec runs each on its own thread either way. Takes effect at once, for the decodes and encodes that start after the change.</string>
+            <key>Persist</key>
+            <integer>1</integer>
+            <key>Type</key>
+            <string>Boolean</string>
+            <key>Value</key>
+            <integer>1</integer>
+        </map>
         <key>AlchemyTextureDiscardOnFocusLoss</key>
         <map>
             <key>Comment</key>

@@ -2452,6 +2452,7 @@ bool LLAppViewer::initThreads()
     static const bool enable_threads = true;
 
     LLImage::initClass();
+    LLImageJ2C::setCodecThreads(gSavedSettings.getBOOL("AlchemyTextureCodecThreads"));
 
     LLLFSThread::initClass(enable_threads && true); // TODO: fix crashes associated with this shutdo
 

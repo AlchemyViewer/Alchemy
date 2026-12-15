@@ -28,7 +28,13 @@
 #include "alimagej2crs.h"
 #include "llimagej2c.h"
 
+#include "lltimer.h"
 #include "pnj2k.h"
+
+#if LL_WINDOWS
+#include "llwin32headers.h"
+#include <tlhelp32.h>
+#endif
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -42,6 +48,7 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace
@@ -519,12 +526,13 @@ namespace
     }
 } // namespace
 
-// The texture cache's header holds the engine info in 32 bytes, its
+// The engine info is the library's name and version, as the about box and the
+// log show it. The texture cache's header holds it in 32 bytes, its
 // terminator included, and fails at startup on a longer one.
-TEST_CASE("alimagej2crs: names pnj2k in engine info the texture cache can hold", "[alimagej2crs]")
+TEST_CASE("alimagej2crs: names the library and its version in engine info the texture cache can hold", "[alimagej2crs]")
 {
     const std::string info = LLImageJ2C::getEngineInfo();
-    CHECK(info.find("pnj2k") != std::string::npos);
+    CHECK(info == std::string("ParanoidJ2K ") + pnj2k_version());
     CHECK(info.size() + 1 <= 32);
 }
 
@@ -619,6 +627,201 @@ TEST_CASE("alimagej2crs: writes the image's top row first", "[alimagej2crs]")
     CHECK(native.pixels != bytesOf(raw));
 }
 
+// An upload's encode spreads over the threads every decode and encode
+// shares, and writes the bytes an encode on its caller's thread alone does.
+TEST_CASE("alimagej2crs: an encode over the shared threads writes one thread's bytes", "[alimagej2crs]")
+{
+    // Large enough that its code-blocks are coded on several threads.
+    LLPointer<LLImageRaw> raw = makeTexture(512, 4);
+    for (bool lossless : { false, true })
+    {
+        CAPTURE(lossless);
+        const std::vector<U8> ours = encode(raw, lossless, "comment");
+
+        pnj2k_source source{};
+        source.struct_size = sizeof(source);
+        source.pixels = raw->getData();
+        source.size = size_t(raw->getDataSize());
+        source.width = U32(raw->getWidth());
+        source.height = U32(raw->getHeight());
+        source.channels = U32(raw->getComponents());
+        pnj2k_encode_params params{};
+        params.struct_size = sizeof(params);
+        params.preset = PNJ2K_PRESET_SECOND_LIFE;
+        params.flags = PNJ2K_ENCODE_FLIP_ROWS | (lossless ? PNJ2K_ENCODE_REVERSIBLE : 0);
+        params.content = PNJ2K_CONTENT_COLOUR;
+        params.comment = "comment";
+
+        pnj2k_encoder* encoder = pnj2k_encoder_new(nullptr);
+        REQUIRE(encoder);
+        pnj2k_buffer out{};
+        out.struct_size = sizeof(out);
+        const pnj2k_status status = pnj2k_encode(encoder, &source, &params, &out);
+        std::vector<U8> theirs;
+        if (status == PNJ2K_OK)
+        {
+            theirs.assign(out.data, out.data + out.len);
+        }
+        pnj2k_buffer_free(&out);
+        pnj2k_encoder_free(encoder);
+        REQUIRE(status == PNJ2K_OK);
+        CHECK(ours == theirs);
+    }
+}
+
+#if LL_WINDOWS
+namespace
+{
+    // The shared pool's threads, which pnj2k names pnj2k-pool-N, as they are
+    // when it is made: open for reading the cycles they have run.
+    class PoolThreads
+    {
+    public:
+        PoolThreads()
+        {
+            const HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+            REQUIRE(snapshot != INVALID_HANDLE_VALUE);
+            THREADENTRY32 entry{};
+            entry.dwSize = sizeof(entry);
+            for (BOOL more = Thread32First(snapshot, &entry); more; more = Thread32Next(snapshot, &entry))
+            {
+                if (entry.th32OwnerProcessID != GetCurrentProcessId())
+                {
+                    continue;
+                }
+                const HANDLE thread = OpenThread(THREAD_QUERY_LIMITED_INFORMATION, FALSE, entry.th32ThreadID);
+                if (!thread)
+                {
+                    continue;
+                }
+                PWSTR name = nullptr;
+                const bool pool = SUCCEEDED(GetThreadDescription(thread, &name)) && name &&
+                                  wcsncmp(name, L"pnj2k-pool-", 11) == 0;
+                LocalFree(name);
+                if (pool)
+                {
+                    mThreads.push_back(thread);
+                }
+                else
+                {
+                    CloseHandle(thread);
+                }
+            }
+            CloseHandle(snapshot);
+        }
+
+        ~PoolThreads()
+        {
+            for (HANDLE thread : mThreads)
+            {
+                CloseHandle(thread);
+            }
+        }
+
+        PoolThreads(const PoolThreads&) = delete;
+        PoolThreads& operator=(const PoolThreads&) = delete;
+
+        size_t count() const { return mThreads.size(); }
+
+        // The cycles they have run between them.
+        ULONG64 cycles() const
+        {
+            ULONG64 total = 0;
+            for (HANDLE thread : mThreads)
+            {
+                ULONG64 ran = 0;
+                QueryThreadCycleTime(thread, &ran);
+                total += ran;
+            }
+            return total;
+        }
+
+    private:
+        std::vector<HANDLE> mThreads;
+    };
+
+    // The cycles the pool's threads and the calling thread ran over a call.
+    struct Ran
+    {
+        ULONG64 pool = 0;
+        ULONG64 caller = 0;
+    };
+
+    // What the pool's threads and the calling thread ran over `work`, once
+    // the pool's threads have stopped running for whatever ran before it.
+    template <typename Work>
+    Ran cyclesOver(const PoolThreads& pool, Work&& work)
+    {
+        for (int i = 0; i < 100; ++i)
+        {
+            const ULONG64 before = pool.cycles();
+            ms_sleep(10);
+            if (pool.cycles() == before)
+            {
+                break;
+            }
+        }
+        ULONG64 caller_before = 0;
+        ULONG64 caller_after = 0;
+        const ULONG64 pool_before = pool.cycles();
+        QueryThreadCycleTime(GetCurrentThread(), &caller_before);
+        work();
+        QueryThreadCycleTime(GetCurrentThread(), &caller_after);
+        return { pool.cycles() - pool_before, caller_after - caller_before };
+    }
+}
+
+// With LLImageJ2C's codec threads off, a decode and an upload's encode run on
+// their caller's thread alone, and none of the shared pool's threads runs for
+// them. On, the pool's threads take much of the work, which shows the count
+// sees them.
+TEST_CASE("alimagej2crs: decodes and encodes on the caller's thread alone with the codec threads off", "[alimagej2crs]")
+{
+    if (std::thread::hardware_concurrency() < 2)
+    {
+        SKIP("one thread has no others to spread over");
+    }
+    struct Restore
+    {
+        ~Restore() { LLImageJ2C::setCodecThreads(true); }
+    } restore;
+
+    // Large enough that its code-blocks are coded and decoded on several
+    // threads. The first encode makes the pool if nothing has yet, and the
+    // pool keeps the threads it starts with.
+    LLPointer<LLImageRaw> raw = makeTexture(1024, 4);
+    LLImageJ2C::setCodecThreads(true);
+    const std::vector<U8> data = encode(raw, false, nullptr);
+    REQUIRE_FALSE(data.empty());
+    const PoolThreads pool;
+    REQUIRE(pool.count() > 0);
+
+    Decode on_decode;
+    const Ran on_decode_ran = cyclesOver(pool, [&] { on_decode = decode(data.data(), S32(data.size()), 0); });
+    const Ran on_encode_ran = cyclesOver(pool, [&] { encode(raw, false, nullptr); });
+    REQUIRE(on_decode.decoded);
+
+    LLImageJ2C::setCodecThreads(false);
+    Decode off_decode;
+    const Ran off_decode_ran = cyclesOver(pool, [&] { off_decode = decode(data.data(), S32(data.size()), 0); });
+    std::vector<U8> off_data;
+    const Ran off_encode_ran = cyclesOver(pool, [&] { off_data = encode(raw, false, nullptr); });
+    REQUIRE(off_decode.decoded);
+
+    INFO("decode, on: pool " << on_decode_ran.pool << ", caller " << on_decode_ran.caller);
+    INFO("encode, on: pool " << on_encode_ran.pool << ", caller " << on_encode_ran.caller);
+    INFO("decode, off: pool " << off_decode_ran.pool << ", caller " << off_decode_ran.caller);
+    INFO("encode, off: pool " << off_encode_ran.pool << ", caller " << off_encode_ran.caller);
+    CHECK(on_decode_ran.pool > on_decode_ran.caller / 4);
+    CHECK(on_encode_ran.pool > on_encode_ran.caller / 4);
+    CHECK(off_decode_ran.pool < off_decode_ran.caller / 50);
+    CHECK(off_encode_ran.pool < off_encode_ran.caller / 50);
+    // The threads change nothing that comes out.
+    CHECK(off_decode.pixels == on_decode.pixels);
+    CHECK(off_data == data);
+}
+#endif
+
 TEST_CASE("alimagej2crs: the encode content reaches the encoder", "[alimagej2crs]")
 {
     // Packed data has no colour transform; colour has it.
@@ -684,21 +887,28 @@ TEST_CASE("alimagej2crs: refuses what is not a codestream", "[alimagej2crs]")
     const Decode ours = decode(junk.data(), S32(junk.size()), 0);
     CHECK_FALSE(ours.metadata);
 
-    // The main header alone, cut before the tile-part: no packet has
-    // arrived, so it decodes to mid-grey.
+    // The main header cut before the first tile-part's SOT marker: its size
+    // reads, but more of the header may follow, so it does not decode.
     const std::vector<U8> data = encode(makeTexture(64, 3), false, nullptr);
     LLPointer<TestJ2C> j2c = imageFrom(data.data(), S32(data.size()));
     REQUIRE(j2c->updateData());
     const S32 header = j2c->getLayout().mHeaderLength;
     const Decode cut = decode(data.data(), header, 0);
     CHECK(cut.metadata);
-    REQUIRE(cut.decoded);
-    CHECK(std::all_of(cut.pixels.begin(), cut.pixels.end(), [](U8 v) { return v == 128; }));
+    CHECK_FALSE(cut.decoded);
+
+    // With the marker the main header is whole, and no packet has arrived,
+    // so it decodes to mid-grey.
+    const Decode marked = decode(data.data(), header + 2, 0);
+    CHECK(marked.metadata);
+    REQUIRE(marked.decoded);
+    CHECK(std::all_of(marked.pixels.begin(), marked.pixels.end(), [](U8 v) { return v == 128; }));
 }
 
-// A header alone decodes, to mid-grey of the size it declares, so a size
-// past what the viewer holds is refused where the header is read, before a
-// raw image is sized by it, and again by a decode that read no header.
+// A codestream that holds no packet decodes, to mid-grey of the size it
+// declares, so a size past what the viewer holds is refused where the header
+// is read, before a raw image is sized by it, and again by a decode that read
+// no header.
 TEST_CASE("alimagej2crs: refuses an image larger than the viewer holds", "[alimagej2crs]")
 {
     const std::vector<U8> data = encode(makeTexture(64, 3), false, nullptr);
@@ -805,6 +1015,7 @@ TEST_CASE("alimagej2crs: holds a decode's samples to what an image may hold", "[
             CAPTURE(lossless);
             const std::vector<U8> data = encode(raw, lossless, nullptr);
             const Decode whole = decode(data.data(), S32(data.size()), 0);
+            INFO(LLImage::getLastThreadError());
             REQUIRE(whole.decoded);
             CHECK(whole.width == MAX_IMAGE_SIZE);
             CHECK(whole.height == MAX_IMAGE_SIZE);
@@ -840,8 +1051,12 @@ TEST_CASE("alimagej2crs: holds a decode's samples to what an image may hold", "[
     j2c->setDiscardLevel(0);
     LLPointer<LLImageRaw> raw = new LLImageRaw(j2c->getWidth(), j2c->getHeight(), j2c->getComponents());
     CHECK_FALSE(j2c->decode(raw, 0.f));
-    INFO(LLImage::getLastThreadError());
-    CHECK(LLImage::getLastThreadError().find("decoded bytes") != std::string::npos);
+    // The failure names its status, then what pnj2k kept of it.
+    const std::string error = LLImage::getLastThreadError();
+    INFO(error);
+    const std::string status = std::string("pnj2k: ") + pnj2k_status_message(PNJ2K_LIMIT_EXCEEDED) + ": ";
+    CHECK(error.rfind(status, 0) == 0);
+    CHECK(error.find("decoded bytes", status.size()) != std::string::npos);
 }
 
 // Components subsampled on the image's grid decode to the size the header

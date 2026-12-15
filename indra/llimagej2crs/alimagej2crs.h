@@ -42,7 +42,9 @@
 // and renormalises normal maps.
 //
 // Each thread keeps one pnj2k decoder and one encoder, whose working memory
-// their calls reuse.
+// their calls reuse. While LLImageJ2C's codec threads are on, the decodes and
+// encodes of every thread spread over one pool of threads they share; while
+// they are off, each runs on its caller's thread alone.
 class ALImageJ2CRS : public LLImageJ2CImpl
 {
 public:
