@@ -43,6 +43,7 @@
 #include "llnotificationsutil.h"
 #include "llnotificationmanager.h"
 #include "llpanelgroup.h"
+#include "llpanelgroupnotices.h"
 #include "alregex.h"
 #include "llregionhandle.h"
 #include "llsdserialize.h"
@@ -1024,8 +1025,10 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             // Also send down the old path for now.
             if (IM_GROUP_NOTICE_REQUESTED == dialog)
             {
-
-                LLPanelGroup::showNotice(subj, mes, group_id, has_inventory, item_name, info);
+                if (!LLPanelGroupNotices::consumeRecoveredNotice(group_id, subj, has_inventory != 0, item_name, info))
+                {
+                    LLPanelGroup::showNotice(subj, mes, group_id, has_inventory, item_name, info);
+                }
             }
             else
             {
