@@ -469,7 +469,7 @@ L$が不足しているので、このグループに参加することができ
 		このアイテムをアップロードするには、L$ [COST]が必要です。
 	</notification>
 	<notification name="ErrorEncodingImage">
-    画像のエンコードに失敗しました。原因：[REASON]
+		画像のエンコードに失敗しました。原因：[REASON]
 	</notification>
 	<notification name="ErrorPhotoCannotAfford">
 		インベントリに写真を保存するには、L$ [COST]が必要です。L$を購入するか、代わりに写真をコンピュータに保存できます。
@@ -961,7 +961,7 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 	</notification>
 	<notification label="フォルダ作成" name="CreateLandmarkFolder">
 
-フォルダ名を入力してください：
+		フォルダ名を入力してください：
 		<form name="form">
 			<input name="message" type="text"/>
 			<button name="OK" text="ＯＫ"/>
@@ -1241,7 +1241,7 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 	</notification>
 	<notification name="OutOfDiskSpace">
 		システムのディスク容量が不足しています。コンピューターの空き容量を増やすか、キャッシュをクリアする必要があります。
-</notification>
+	</notification>
 	<notification name="YouHaveBeenLoggedOut">
 		しまった、Second Lifeからログアウトされてしまいました。
 [MESSAGE]
@@ -1348,7 +1348,7 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 		</form>
 	</notification>
 	<notification label="選択したアイテムの名前変更" name="RenameItem">
-以下の新しい名前を入力してください：
+		以下の新しい名前を入力してください：
 [NAME]
 		<form name="form">
 			<input name="new_name">[NAME]</input>
@@ -1495,7 +1495,7 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 		描画サブシステムの変更により、画面設定は推奨レベルに設定されました。
 	</notification>
 	<notification name="ErrorMessage">
-[ERROR_MESSAGE]
+		[ERROR_MESSAGE]
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="AvatarMovedDesired">
@@ -1533,7 +1533,7 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 		<usetemplate ignoretext="ＨＵＤが複雑すぎる場合の警告" name="notifyignore"/>
 	</notification>
 	<notification name="FirstRun">
-[APP_NAME]のインストールが完了しました。
+		[APP_NAME]のインストールが完了しました。
 Second Lifeを使ったことがない場合は、ログインする前にアカウントの作成を行ってください。
 		<usetemplate name="okcancelbuttons" notext="続行" yestext="アカウントを作成…"/>
 	</notification>
@@ -1556,7 +1556,7 @@ Second Lifeを使ったことがない場合は、ログインする前にアカ
 		</form>
 	</notification>
 	<notification name="LoginPacketNeverReceivedNoTP">
-			接続に問題があります。お使いのインターネット接続か、[SECOND_LIFE_GRID]の問題と考えられます。
+		接続に問題があります。お使いのインターネット接続か、[SECOND_LIFE_GRID]の問題と考えられます。
 
 インターネット接続を確認してから数分後に再接続するか、ヘルプをクリックして [SUPPORT_SITE]をご覧になるか、テレポートをクリックしてホームに移動してみてください。
 		<url name="url">
@@ -2788,10 +2788,10 @@ Webページにリンクすると、他人がこの場所に簡単にアクセ�
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="MissingMaterialCaps">
-    マテリアル対応リージョンに接続されていません。
+		マテリアル対応リージョンに接続されていません。
 	</notification>
 	<notification name="CantSelectReflectionProbe">
-    反射プローブを設置しましたが、「反射プローブの選択」が無効になっています。反射プローブを選択できるようにするには、「ビルド」＞「オプション」＞「反射プローブを選択」にチェックを入れてください。
+		反射プローブを設置しましたが、「反射プローブの選択」が無効になっています。反射プローブを選択できるようにするには、「ビルド」＞「オプション」＞「反射プローブを選択」にチェックを入れてください。
 		<usetemplate ignoretext="次回から表示しない" name="okignore" yestext="はい"/>
 	</notification>
 	<notification name="IncompleteInventory">
@@ -3140,7 +3140,7 @@ Webページにリンクすると、他人がこの場所に簡単にアクセ�
 		</form>
 	</notification>
 	<notification name="GotoURL">
-[MESSAGE]
+		[MESSAGE]
 [URL]
 		<form name="form">
 			<button name="Later" text="あとで"/>
@@ -3392,7 +3392,7 @@ Your L$ balance is shown in the upper-right.
 		あなたが参加しようとしているボイスコール[VOICE_CHANNEL_NAME]は、参加者が最大限に達しました。後でもう一度お試しください。
 	</notification>
 	<notification name="ProximalVoiceChannelFull">
-このエリアのボイスチャットは、混雑のため容量を超えてしまっています。申し訳ありませんが、他のエリアでボイスチャットをお試しください。
+		このエリアのボイスチャットは、混雑のため容量を超えてしまっています。申し訳ありませんが、他のエリアでボイスチャットをお試しください。
 	</notification>
 	<notification name="VoiceChannelDisconnected">
 		[VOICE_CHANNEL_NAME]への接続が切れました。
@@ -4800,7 +4800,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		</form>
 	</notification>
 	<notification label="多段階認証トークンプロンプト" name="PromptMFATokenWithSave">
-    [MESSAGE]
+		[MESSAGE]
 		<form name="form">
 			<ignore name="ignore" text="このコンピューターを３０日間記録する"/>
 			<button name="continue" text="続ける"/>
@@ -4915,7 +4915,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		[REGION]から[AGENT]が去りました。
 	</notification>
 	<notification name="StreamInfo">
-[STATION]
+		[STATION]
 
 [INFO]
 	</notification>

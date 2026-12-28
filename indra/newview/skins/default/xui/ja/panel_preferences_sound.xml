@@ -9,118 +9,118 @@
 	<panel.string name="button5_mouse">
 		マウスボタン５
 	</panel.string>
-    <tab_container name="sound_prefs_tab_container">
-    <panel name="general_sound_panel" label="一般">
-	<slider label="全体のボリューム" name="System Volume"/>
-	<check_box  name="mute_when_minimized" label="最小化時にミュート"/>
-	<slider label="ボタン" name="UI Volume"/>
-	<slider label="環境音" name="Wind Volume"/>
-	<slider label="効果音" name="SFX Volume"/>
-	<slider label="ストリーミング音楽" name="Music Volume"/>
-	<check_box label="有効" name="enable_music"/>
-	<slider label="メディア" name="Media Volume"/>
-	<check_box label="有効" name="enable_media"/>
-	<slider label="ボイスチャット" name="Voice Volume"/>
-	<check_box label="有効" name="enable_voice_check"/>
-	<text name="Listen media from">
-		聞き取り位置：
-	</text>
-	<text name="media_autoplay_label">
-		メディアの自動再生：
-	</text>
-	<combo_box name="media_auto_play_combo">
-		<item label="再生しない" name="autoplay_disabled"/>
-		<item label="常に再生" name="autoplay_enabled"/>
-		<item label="その都度確認" name="autoplay_ask"/>
-	</combo_box>
-	<text name="media_firstinteract_label">
-		メディアの開始インタラクト：
-	</text>
-	<combo_box name="media_first_interact_combo" tool_tip="の設定は、読み込まれたメディアのうち、対象をクリックせずにインタラクションを開始できるメディアを制御します。これにより、対象をクリックする必要がなくなり、メディアに直接クリック情報が渡されるようになります。">
-		<item label="無効" name="media_first_click_none"/>
-		<item label="装着しているＨＵＤのみ" name="media_first_click_hud"/>
-		<item label="自身のオブジェクト" name="media_first_click_own"/>
-		<item label="フレンドのオブジェクト" name="media_first_click_friend"/>
-		<item label="グループのオブジェクト" name="media_first_click_group"/>
-		<item label="土地所有者のオブジェクト" name="media_first_click_land"/>
-		<item label="誰かのオブジェクト" name="media_first_interact_any"/>
-		<item label="すべてのＭＯＡＰ" name="media_first_click_all"/>
-	</combo_box>
-	<check_box name="media_show_on_others_btn" tool_tip="ここのチェックを外すと、近くにいる他のアバターに取り付けられたメディアを非表示にします。" label="近くのアバターのメディアを自動再生"/>
-	<check_box name="media_huds_autoplay" tool_tip="チェックを外すと、ＨＵＤは標準のメディア自動再生設定に従います。" label="ＨＵＤに装着されたメディアを自動再生する"/>
-	<check_box name="gesture_audio_play_btn" tool_tip="ジェスチャーからのサウンドを聞くにはこれを選択します。" label="ジェスチャーのサウンドを再生する"/>
-	<combo_box name="media_ear_location_combo">
-		<item label="アバターの位置" name="avatar_position"/>
-		<item label="カメラの位置" name="camera_position"/>
-	</combo_box>
-	<text name="audio_output_device_label">
-		出力デバイス：
-	</text>
-	<combo_box name="audio_output_device_combo" tool_tip="特定のオーディオ出力デバイスを選択します。すぐに適用され（オーディオの再起動中は一瞬無音になります）、次回の起動用にも保存されます。"/>
-	<text name="audio_reverb_label">
-		リバーブのプリセット：
-	</text>
-	<combo_box name="audio_reverb_combo" tool_tip="使用中のオーディオバックエンドが適用するI3DL2リバーブのプリセット。すぐに適用されます。">
-		<item name="reverb_default" label="デフォルト"/>
-		<item name="reverb_generic" label="一般"/>
-		<item name="reverb_paddedcell" label="防音室"/>
-		<item name="reverb_room" label="部屋"/>
-		<item name="reverb_bathroom" label="浴室"/>
-		<item name="reverb_livingroom" label="リビングルーム"/>
-		<item name="reverb_stoneroom" label="石造りの部屋"/>
-		<item name="reverb_auditorium" label="講堂"/>
-		<item name="reverb_concerthall" label="コンサートホール"/>
-		<item name="reverb_cave" label="洞窟"/>
-		<item name="reverb_arena" label="アリーナ"/>
-		<item name="reverb_hangar" label="格納庫"/>
-		<item name="reverb_carpetedhallway" label="絨毯敷きの廊下"/>
-		<item name="reverb_hallway" label="廊下"/>
-		<item name="reverb_stonecorridor" label="石造りの通路"/>
-		<item name="reverb_alley" label="路地"/>
-		<item name="reverb_forest" label="森"/>
-		<item name="reverb_city" label="都市"/>
-		<item name="reverb_mountains" label="山"/>
-		<item name="reverb_quarry" label="採石場"/>
-		<item name="reverb_plain" label="平原（屋外）"/>
-		<item name="reverb_parkinglot" label="駐車場"/>
-		<item name="reverb_sewerpipe" label="下水管"/>
-		<item name="reverb_underwater" label="水中"/>
-		<item name="reverb_smallroom" label="小部屋"/>
-	</combo_box>
-	<slider name="audio_reverb_send_slider" label="リバーブの量" tool_tip="リバーブのサブミックスをマスターにどれだけ戻すか。0でリバーブのセンドを無効にします。使用中のバックエンドごとのセンド量のキーに紐付いています（同じ値が3つの異なるDSPを動かすため、FAudio／OpenAL／FMODはそれぞれ独自の値を保持します）。すぐに適用されます。"/>
-	<check_box name="collision_audio_play_btn" label="衝突時にサウンドを再生する" tool_tip="オブジェクトが衝突したときのSLのデフォルトのサウンド"/>
-	<check_box name="al_typing_sounds_btn" label="入力中のサウンドを再生する" tool_tip="アバターが入力中のときにサウンドを鳴らすかどうか"/>
-	<check_box name="al_teleport_sounds_btn" label="テレポートのサウンドを再生する" tool_tip="テレポート時に「シュッ」という音を鳴らすかどうか"/>
-	<text name="media_section">
-		メディア：
-	</text>
-	</panel>
-	<panel name="voice_sound_panel" label="ボイス">
-	<text name="noise_suppression_label">
-		マイクのノイズ抑制：
-	</text>
-	<combo_box name="noise_suppression_combo">
-		<item label="オフ" name="noise_suppression_none"/>
-		<item label="低" name="noise_suppression_low"/>
-		<item label="中" name="noise_suppression_moderate"/>
-		<item label="高" name="noise_suppression_high"/>
-		<item label="最高" name="noise_suppression_max"/>
-	</combo_box>
-	<text name="Listen from">
-		ボイスの聞き取り位置：
-	</text>
-	<combo_box name="ear_location_combo">
-		<item label="カメラの位置" name="camera_position"/>
-		<item label="アバターの位置" name="avatar_position"/>
-	</combo_box>
-	<check_box label="喋ったときにアバターの口を動かす" name="enable_lip_sync"/>
-	<check_box tool_tip="ここをチェックするとボイスのエコーを除去します。" label="エコー除去" name="enable_echo_cancellation"/>
-	<check_box label="ツールバーのボタンでボイスの切り替え" name="push_to_talk_toggle_check" tool_tip="トグルモードでは、トリガーキーを押すことでマイクのオン／オフを切り替えます。そうでない場合は、トリガーキーを押している間だけマイクがオンになります。"/>
-	<check_box tool_tip="ここをチェックすると、自動ゲインコントロールを有効化します。" label="自動音量調整" name="voice_automatic_gain_control"/>
-	<check_box tool_tip="アバターの上に音声ドットインジケーターを表示するにはチェックを入れます。" label="アバターの上にボイスのドットを表示する" name="voice_dot_visualizer"/>
-		<check_box name="stop_mic_capture_when_muted" label="ミュート中はマイクを停止" tool_tip="ミュート中はマイクを停止します。Bluetoothヘッドセットが通話モードのままにならず、インワールドの音声が本来の音質で再生されます。ミュート解除の直後に、短いノイズが入ることがあります。"/>
-	<button label="入出力機器の設定" name="device_settings_btn"/>
-	</panel>
+	<tab_container name="sound_prefs_tab_container">
+		<panel name="general_sound_panel" label="一般">
+			<slider label="全体のボリューム" name="System Volume"/>
+			<check_box  name="mute_when_minimized" label="最小化時にミュート"/>
+			<slider label="ボタン" name="UI Volume"/>
+			<slider label="環境音" name="Wind Volume"/>
+			<slider label="効果音" name="SFX Volume"/>
+			<slider label="ストリーミング音楽" name="Music Volume"/>
+			<check_box label="有効" name="enable_music"/>
+			<slider label="メディア" name="Media Volume"/>
+			<check_box label="有効" name="enable_media"/>
+			<slider label="ボイスチャット" name="Voice Volume"/>
+			<check_box label="有効" name="enable_voice_check"/>
+			<text name="Listen media from">
+				聞き取り位置：
+			</text>
+			<text name="media_autoplay_label">
+				メディアの自動再生：
+			</text>
+			<combo_box name="media_auto_play_combo">
+				<item label="再生しない" name="autoplay_disabled"/>
+				<item label="常に再生" name="autoplay_enabled"/>
+				<item label="その都度確認" name="autoplay_ask"/>
+			</combo_box>
+			<text name="media_firstinteract_label">
+				メディアの開始インタラクト：
+			</text>
+			<combo_box name="media_first_interact_combo" tool_tip="の設定は、読み込まれたメディアのうち、対象をクリックせずにインタラクションを開始できるメディアを制御します。これにより、対象をクリックする必要がなくなり、メディアに直接クリック情報が渡されるようになります。">
+				<item label="無効" name="media_first_click_none"/>
+				<item label="装着しているＨＵＤのみ" name="media_first_click_hud"/>
+				<item label="自身のオブジェクト" name="media_first_click_own"/>
+				<item label="フレンドのオブジェクト" name="media_first_click_friend"/>
+				<item label="グループのオブジェクト" name="media_first_click_group"/>
+				<item label="土地所有者のオブジェクト" name="media_first_click_land"/>
+				<item label="誰かのオブジェクト" name="media_first_interact_any"/>
+				<item label="すべてのＭＯＡＰ" name="media_first_click_all"/>
+			</combo_box>
+			<check_box name="media_show_on_others_btn" tool_tip="ここのチェックを外すと、近くにいる他のアバターに取り付けられたメディアを非表示にします。" label="近くのアバターのメディアを自動再生"/>
+			<check_box name="media_huds_autoplay" tool_tip="チェックを外すと、ＨＵＤは標準のメディア自動再生設定に従います。" label="ＨＵＤに装着されたメディアを自動再生する"/>
+			<check_box name="gesture_audio_play_btn" tool_tip="ジェスチャーからのサウンドを聞くにはこれを選択します。" label="ジェスチャーのサウンドを再生する"/>
+			<combo_box name="media_ear_location_combo">
+				<item label="アバターの位置" name="avatar_position"/>
+				<item label="カメラの位置" name="camera_position"/>
+			</combo_box>
+			<text name="audio_output_device_label">
+				出力デバイス：
+			</text>
+			<combo_box name="audio_output_device_combo" tool_tip="特定のオーディオ出力デバイスを選択します。すぐに適用され（オーディオの再起動中は一瞬無音になります）、次回の起動用にも保存されます。"/>
+			<text name="audio_reverb_label">
+				リバーブのプリセット：
+			</text>
+			<combo_box name="audio_reverb_combo" tool_tip="使用中のオーディオバックエンドが適用するI3DL2リバーブのプリセット。すぐに適用されます。">
+				<item name="reverb_default" label="デフォルト"/>
+				<item name="reverb_generic" label="一般"/>
+				<item name="reverb_paddedcell" label="防音室"/>
+				<item name="reverb_room" label="部屋"/>
+				<item name="reverb_bathroom" label="浴室"/>
+				<item name="reverb_livingroom" label="リビングルーム"/>
+				<item name="reverb_stoneroom" label="石造りの部屋"/>
+				<item name="reverb_auditorium" label="講堂"/>
+				<item name="reverb_concerthall" label="コンサートホール"/>
+				<item name="reverb_cave" label="洞窟"/>
+				<item name="reverb_arena" label="アリーナ"/>
+				<item name="reverb_hangar" label="格納庫"/>
+				<item name="reverb_carpetedhallway" label="絨毯敷きの廊下"/>
+				<item name="reverb_hallway" label="廊下"/>
+				<item name="reverb_stonecorridor" label="石造りの通路"/>
+				<item name="reverb_alley" label="路地"/>
+				<item name="reverb_forest" label="森"/>
+				<item name="reverb_city" label="都市"/>
+				<item name="reverb_mountains" label="山"/>
+				<item name="reverb_quarry" label="採石場"/>
+				<item name="reverb_plain" label="平原（屋外）"/>
+				<item name="reverb_parkinglot" label="駐車場"/>
+				<item name="reverb_sewerpipe" label="下水管"/>
+				<item name="reverb_underwater" label="水中"/>
+				<item name="reverb_smallroom" label="小部屋"/>
+			</combo_box>
+			<slider name="audio_reverb_send_slider" label="リバーブの量" tool_tip="リバーブのサブミックスをマスターにどれだけ戻すか。0でリバーブのセンドを無効にします。使用中のバックエンドごとのセンド量のキーに紐付いています（同じ値が3つの異なるDSPを動かすため、FAudio／OpenAL／FMODはそれぞれ独自の値を保持します）。すぐに適用されます。"/>
+			<check_box name="collision_audio_play_btn" label="衝突時にサウンドを再生する" tool_tip="オブジェクトが衝突したときのSLのデフォルトのサウンド"/>
+			<check_box name="al_typing_sounds_btn" label="入力中のサウンドを再生する" tool_tip="アバターが入力中のときにサウンドを鳴らすかどうか"/>
+			<check_box name="al_teleport_sounds_btn" label="テレポートのサウンドを再生する" tool_tip="テレポート時に「シュッ」という音を鳴らすかどうか"/>
+			<text name="media_section">
+				メディア：
+			</text>
+		</panel>
+		<panel name="voice_sound_panel" label="ボイス">
+			<text name="noise_suppression_label">
+				マイクのノイズ抑制：
+			</text>
+			<combo_box name="noise_suppression_combo">
+				<item label="オフ" name="noise_suppression_none"/>
+				<item label="低" name="noise_suppression_low"/>
+				<item label="中" name="noise_suppression_moderate"/>
+				<item label="高" name="noise_suppression_high"/>
+				<item label="最高" name="noise_suppression_max"/>
+			</combo_box>
+			<text name="Listen from">
+				ボイスの聞き取り位置：
+			</text>
+			<combo_box name="ear_location_combo">
+				<item label="カメラの位置" name="camera_position"/>
+				<item label="アバターの位置" name="avatar_position"/>
+			</combo_box>
+			<check_box label="喋ったときにアバターの口を動かす" name="enable_lip_sync"/>
+			<check_box tool_tip="ここをチェックするとボイスのエコーを除去します。" label="エコー除去" name="enable_echo_cancellation"/>
+			<check_box label="ツールバーのボタンでボイスの切り替え" name="push_to_talk_toggle_check" tool_tip="トグルモードでは、トリガーキーを押すことでマイクのオン／オフを切り替えます。そうでない場合は、トリガーキーを押している間だけマイクがオンになります。"/>
+			<check_box tool_tip="ここをチェックすると、自動ゲインコントロールを有効化します。" label="自動音量調整" name="voice_automatic_gain_control"/>
+			<check_box tool_tip="アバターの上に音声ドットインジケーターを表示するにはチェックを入れます。" label="アバターの上にボイスのドットを表示する" name="voice_dot_visualizer"/>
+			<check_box name="stop_mic_capture_when_muted" label="ミュート中はマイクを停止" tool_tip="ミュート中はマイクを停止します。Bluetoothヘッドセットが通話モードのままにならず、インワールドの音声が本来の音質で再生されます。ミュート解除の直後に、短いノイズが入ることがあります。"/>
+			<button label="入出力機器の設定" name="device_settings_btn"/>
+		</panel>
 	</tab_container>
 	<panel.string name="audio_output_system_default">
 		システムのデフォルト
