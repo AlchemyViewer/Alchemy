@@ -257,7 +257,7 @@
 			<button label="表示" label_selected="表示" name="ShowOther"/>
 			<button label="返却" name="ReturnOther..." tool_tip="オブジェクトを所有者に返却します。"/>
 			<text name="Selected / sat upon:">
-				選択済み／決定済み：
+				選択済み／座っている：
 			</text>
 			<text name="selected_objects_text" width="64">
 				[COUNT]個
@@ -456,7 +456,7 @@
 					<text label="常に許可" name="AllowedText">
 						常に許可（全[MAX]人中[COUNT]人）
 					</text>
-					<name_list name="AccessList" tool_tip="（全[MAX]人中[COUNT]人）"/>
+					<name_list name="AccessList" tool_tip="（全[MAX]人中[LISTED]人）"/>
 					<button label="追加" name="add_allowed"/>
 					<button label="削除" label_selected="削除" name="remove_allowed"/>
 				</layout_panel>
@@ -464,7 +464,7 @@
 					<text label="バン" name="BanCheck">
 						バンした人物（全[MAX]人中[COUNT]人）
 					</text>
-					<name_list name="BannedList" tool_tip="（全[MAX]人中[COUNT]人）">
+					<name_list name="BannedList" tool_tip="（全[MAX]人中[LISTED]人）">
 						<columns label="名前" name="name"/>
 						<columns label="期間" name="duration"/>
 					</name_list>

@@ -13,7 +13,7 @@
 		[NUM]箇所のリンクが見つかりました。
 	</string>
 	<string name="ItemsRemaining">
-		残りリンク数：[NUM]箇所
+		残りのリンク数：[NUM]箇所
 	</string>
 	<string name="ReplaceFinished">
 		インベントリのリンクの置換えが完了しました。

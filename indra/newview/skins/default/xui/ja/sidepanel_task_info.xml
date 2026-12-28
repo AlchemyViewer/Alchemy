@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <panel name="object properties" title="オブジェクトのプロフィール">
 	<panel.string name="text deed continued">
-		続けて寄贈
+		寄贈
 	</panel.string>
 	<panel.string name="text deed">
 		寄贈
 	</panel.string>
 	<panel.string name="text modify info 1">
-		このオブジェクトは、修正することができます。
+		このオブジェクトを修正できます。
 	</panel.string>
 	<panel.string name="text modify info 2">
-		これらのオブジェクトは、修正することができます。
+		これらのオブジェクトを修正できます。
 	</panel.string>
 	<panel.string name="text modify info 3">
-		このオブジェクトは、修正することができません。
+		このオブジェクトを修正できません。
 	</panel.string>
 	<panel.string name="text modify info 4">
-		これらのオブジェクトは、修正することができません。
+		これらのオブジェクトを修正できません。
 	</panel.string>
 	<panel.string name="text modify info 5">
-		リージョンの境界を越えて、このオブジェクトを修正することはできません。
+		リージョンの境界を越えてこのオブジェクトを修正できません。
 	</panel.string>
 	<panel.string name="text modify info 6">
-		リージョンの境界を越えて、これらのオブジェクトを修正することはできません。
+		リージョンの境界を越えてこれらのオブジェクトを修正できません。
 	</panel.string>
 	<panel.string name="text modify warning">
 		このオブジェクトには、パーツがリンクされています。
@@ -37,10 +37,10 @@
 		単価：L$
 	</panel.string>
 	<panel.string name="Cost Mixed">
-		総額
+		複数の価格
 	</panel.string>
 	<panel.string name="Sale Mixed">
-		販売額
+		複数の販売設定
 	</panel.string>
 	<text name="title" value="オブジェクトのプロフィール"/>
 	<text name="where" value="（インワールド）"/>

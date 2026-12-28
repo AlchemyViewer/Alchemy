@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<floater name="bulk_rename" title="一括名前変更">
+	<text name="mode_label">
+		モード：
+	</text>
+	<combo_box name="mode_combo">
+		<combo_box.item name="mode_add" label="テキストを追加"/>
+		<combo_box.item name="mode_replace" label="テキストを置換"/>
+		<combo_box.item name="mode_format" label="フォーマット"/>
+	</combo_box>
+	<panel name="add_panel">
+		<text name="add_label">
+			テキスト：
+		</text>
+		<text name="position_label">
+			位置：
+		</text>
+		<combo_box name="position_combo">
+			<combo_box.item name="position_before" label="前"/>
+			<combo_box.item name="position_after" label="後"/>
+		</combo_box>
+	</panel>
+	<panel name="replace_panel">
+		<text name="replace_label">
+			置換前：
+		</text>
+		<text name="with_label">
+			置換後：
+		</text>
+	</panel>
+	<panel name="format_panel">
+		<text name="format_kind_label">
+			種類：
+		</text>
+		<combo_box name="format_kind_combo">
+			<combo_box.item name="format_kind_date_current" label="名前と現在の日付"/>
+			<combo_box.item name="format_kind_date_acquired" label="名前と入手日"/>
+			<combo_box.item name="format_kind_count" label="名前とカウント"/>
+			<combo_box.item name="format_kind_index" label="名前と番号"/>
+			<combo_box.item name="format_kind_custom" label="カスタム"/>
+		</combo_box>
+		<panel name="format_position_panel">
+			<text name="format_position_label">
+				位置：
+			</text>
+			<combo_box name="format_position_combo">
+				<combo_box.item name="format_position_before" label="前"/>
+				<combo_box.item name="format_position_after" label="後"/>
+			</combo_box>
+		</panel>
+		<text name="format_label">
+			フォーマット：
+		</text>
+		<panel name="format_date_panel">
+			<text name="date_format_label">
+				日付：
+			</text>
+		</panel>
+		<panel name="format_counter_panel">
+			<text name="counter_start_label">
+				開始番号：
+			</text>
+		</panel>
+		<panel name="format_custom_panel">
+			<text name="custom_format_label" tool_tip="$n = 元の名前&#10;$i = 番号（1, 2, 10）&#10;$c = ゼロ埋めのカウント（01, 02, 10）&#10;$a = 入手日（YYYY-MM-DD）&#10;$t = 入手時刻（HH:MM:SS）&#10;&#10;strftimeのコードには現在の時刻が使われます（例：%Y %m %d %H %M %S）。&#10;例：$n_%Y-%m-%d_$c">
+				使用できるトークン
+			</text>
+		</panel>
+	</panel>
+	<text name="preview_old_label">
+		現在：
+	</text>
+	<text name="preview_new_label">
+		変更後：
+	</text>
+	<button name="btn_ok" label="ＯＫ"/>
+	<button name="btn_cancel" label="キャンセル"/>
+</floater>

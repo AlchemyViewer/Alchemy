@@ -33,7 +33,7 @@
 		<button name="activate_btn" tool_tip="選択したジェスチャーの有効化／無効化します。"/>
 		<button name="del_btn" tool_tip="このジェスチャーを削除します。"/>
 	</panel>
-	<button label="開く" name="edit_btn" tool_tip="選択したジェスチャーの編集ウィンドウを開きます。"/>
+	<button label="開く" name="edit_btn" tool_tip="選択したジェスチャーを開きます。"/>
 	<button label="再生" name="play_btn" tool_tip="インワールドで選択したジェスチャーを実行します。"/>
 	<button label="停止" name="stop_btn"/>
 </floater>

@@ -24,7 +24,7 @@
 		</layout_panel>
 	</layout_stack>
 	<text name="dimensions">
-				[WIDTH]px✕[HEIGHT]px
+				[WIDTH]px✕[HEIGHT]px [UPLOAD_INFO]
 			</text>
 	<text name="desc txt">
 				説明：

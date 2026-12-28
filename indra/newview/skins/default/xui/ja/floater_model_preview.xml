@@ -63,6 +63,9 @@
 	<string name="phys_status_degenerate_triangles">
 		物理メッシュが密すぎるか、極小な三角形が含まれています。この問題を解決するには、分析／簡素化を使用します。
 	</string>
+	<string name="pivot_status_rigged">ピボットはリグなしメッシュ用です。リグ付きメッシュはスケルトンによって配置されます。</string>
+	<string name="pivot_status_analyze">ピボットを設定するには物理効果を解析してください。解析していない物理形状は、オブジェクトの中心に置かれたままになります。</string>
+	<string name="pivot_status_no_physics">物理形状が定義されていないため、オブジェクトは自身を中心とするデフォルトの凸包で衝突します。ファントムのパーツや、物理効果の種類が「なし」の場合は問題ありません。</string>
 	<string name="layer_all">
 		全て
 	</string>
@@ -296,6 +299,9 @@
 					<text name="hulls_per_mesh_label">
 						解像度：
 					</text>
+					<text name="hulls_label">
+						メッシュごとの凸包数：
+					</text>
 					<text name="quality_label">
 						殻あたりのメッシュ：
 					</text>
@@ -373,6 +379,24 @@
 					[X]✕[Y]✕[Z]
 				</text>
 				<check_box label="テクスチャを含む" name="upload_textures"/>
+				<text name="packing_label">
+					データの格納方式：
+				</text>
+				<combo_box name="upload_packing" tool_tip="モデルのデータの格納方式です。詳細度（LOD）ごとのデータが小さいほどダウンロードウエイトが軽くなり、それによって決まるランドインパクトも下がります。「標準」は他のビューアと同じ方式です。「最小」は見た目がまったく変わりません。法線を12ビットに丸めると最大0.024度、10ビットでは最大0.096度向きがずれ、滑らかに湾曲した鏡のような面では、鋭い反射にずれが見えることがあります。">
+					<combo_box.item name="standard" label="標準"/>
+					<combo_box.item name="smallest" label="最小"/>
+					<combo_box.item name="normals_12" label="最小、法線を12ビットに丸める"/>
+					<combo_box.item name="normals_10" label="最小、法線を10ビットに丸める"/>
+				</combo_box>
+				<check_box name="upload_round_weights" label="スキンのウエイトを8ビットに丸める" tool_tip="スキンのウエイトを8ビットに丸めて、リグ付きの詳細度（LOD）のデータを小さくします。頂点のずれは、影響するジョイントがそれぞれ頂点を動かす先の距離の最大0.5%です（10cm離れる場合で0.5mm）。別のメッシュに密着した衣類では、ジョイントを大きく曲げた箇所でずれが見えることがあります。「標準」以外の格納方式が必要です。"/>
+				<text name="pivot_label" tool_tip="バウンディングボックス内での、オブジェクトの原点（回転の中心）の位置です。パーセントでは-100と100が面、0が中心です。メートルでは中心からの距離です。">
+					ピボット：
+				</text>
+				<radio_group name="pivot_mode">
+					<radio_item name="pivot_mode_file" label="ファイルの設定" tool_tip="Blenderのオブジェクトの原点など、ファイルに記録された各モデルの原点を使用します。原点がボックスの外にあるモデルは、中心のままになります。"/>
+					<radio_item name="pivot_mode_centre" label="中心" tool_tip="バウンディングボックスの中心です。ピボットを指定しないアップロードと同じ位置になります。"/>
+					<radio_item name="pivot_mode_custom" label="カスタム" tool_tip="最後に表示していたピボットを初期値として、下の欄で設定します。モデルが1つの場合のみ使用できます。"/>
+				</radio_group>
 			</panel>
 			<panel label="オーバーライド" name="rigging_panel" title="リグ">
 				<check_box label="スキンのウエイトを含める" name="upload_skin"/>
@@ -512,6 +536,7 @@
 		<check_box label="スキンのウエイト" name="show_skin_weight"/>
 		<check_box label="ジョイント位置のオーバーライド" name="show_joint_overrides"/>
 		<check_box label="ジョイント数" name="show_joint_positions"/>
+		<check_box name="show_origin" label="原点"/>
 		<text name="physics_explode_label">
 			プレビュー：
 		</text>

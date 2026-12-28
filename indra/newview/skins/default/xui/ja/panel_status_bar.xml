@@ -9,6 +9,8 @@
 	<panel.string name="time">
 		[ampm, datetime, slt]　[hour12, datetime, slt]：[min, datetime, slt]　[timezone,datetime, slt]
 	</panel.string>
+	<panel.string name="time_ampm_sec">[ampm, datetime, slt]　[hour12, datetime, slt]：[min, datetime, slt]：[second, datetime, slt]　[timezone,datetime, slt]</panel.string>
+	<panel.string name="time_sec">[hour, datetime, slt]：[min, datetime, slt]：[second, datetime, slt]　[timezone,datetime, slt]</panel.string>
 	<panel.string name="timeTooltip">
 		[year, datetime, slt]年[month, datetime, slt]月[day, datetime, slt]日（[weekday, datetime, slt]）
 	</panel.string>
@@ -19,7 +21,7 @@
 		<search_editor label="メニュー検索" name="search_menu_edit" tool_tip="検索したい内容をここに入力してください。メニューに部分的に一致する結果が表示されます。"/>
 	</panel>
 	<panel name="balance_bg">
-		<text name="balance" tool_tip="クリックしてL$残高を更新します。"/>
+		<text name="balance" tool_tip="L$ [AMT]&#10;クリックしてL$残高を更新します。&#10;ダブルクリックでL$残高の表示／非表示を切り替えます。"/>
 		<button label="L$を購入" name="buyL" tool_tip="クリックしてL$を購入します。" width="60"/>
 		<button label="ショップ" name="goShop" tool_tip="SecondLifeマーケットプレイスを開きます。" width="75"/>
 	</panel>

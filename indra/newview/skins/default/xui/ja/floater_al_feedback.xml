@@ -3,6 +3,8 @@
 	<floater.string name="placeholder_problem">何が起きて、本来はどうなるはずでしたか？　再現手順があると非常に助かります。</floater.string>
 	<floater.string name="placeholder_idea">Alchemyに何をしてほしいですか？　それは何のためですか？</floater.string>
 	<floater.string name="placeholder_other">ご意見をお聞かせください。</floater.string>
+	<floater.string name="linked_date">[mthnum,datetime,local]月[day,datetime,local]日</floater.string>
+	<floater.string name="linked_time_12">[ampm,datetime,local][hour12,datetime,local]:[min,datetime,local]</floater.string>
 	<floater.string name="linked_crash">[DATE] [TIME]のクラッシュについて</floater.string>
 	<floater.string name="linked_freeze">[DATE] [TIME]のフリーズについて</floater.string>
 	<floater.string name="linked_crash_undated">前回のクラッシュについて</floater.string>
@@ -99,6 +101,9 @@
 		メール
 	</text>
 	<check_box name="remember_email_check" label="記憶する" tool_tip="次回のレポートでもこのアドレスを使います"/>
+	<text name="email_hint">
+		返信が必要な場合のみ入力してください。
+	</text>
 	<text name="privacy_text">
 		「送信」を押したときにだけ、Alchemyの開発者に送信されます。
 	</text>

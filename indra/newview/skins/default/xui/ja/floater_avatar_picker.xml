@@ -38,7 +38,7 @@
 		</panel>
 		<panel label="フレンド" name="FriendsPanel">
 			<text name="InstructSelectFriend">
-				人物を選択
+				人物を選択：
 			</text>
 		</panel>
 		<panel label="近くにいる人" name="NearMePanel">

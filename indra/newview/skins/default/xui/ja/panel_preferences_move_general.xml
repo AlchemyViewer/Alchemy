@@ -39,5 +39,5 @@
 		<combo_box.item name="1" label="クリックした場所へ移動"/>
 		<combo_box.item name="2" label="クリックした場所へテレポート"/>
 	</combo_box>
-	<button name="joystick_setup_button" label="その他のデバイス"/>
+	<button name="joystick_setup_button" label="3Dconnexionデバイス"/>
 </panel>

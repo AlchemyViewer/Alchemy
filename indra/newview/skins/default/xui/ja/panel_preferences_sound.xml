@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <panel label="サウンド" name="Preference Media panel">
 	<panel.string name="middle_mouse">
-		中央のボタン
+		マウスボタン中央
 	</panel.string>
 	<panel.string name="button4_mouse">
-		４ボタン
+		マウスボタン４
 	</panel.string>
 	<panel.string name="button5_mouse">
-		５ボタン
+		マウスボタン５
 	</panel.string>
     <tab_container name="sound_prefs_tab_container">
     <panel name="general_sound_panel" label="一般">
@@ -118,6 +118,7 @@
 	<check_box label="ツールバーのボタンでボイスの切り替え" name="push_to_talk_toggle_check" tool_tip="トグルモードでは、トリガーキーを押すことでマイクのオン／オフを切り替えます。そうでない場合は、トリガーキーを押している間だけマイクがオンになります。"/>
 	<check_box tool_tip="ここをチェックすると、自動ゲインコントロールを有効化します。" label="自動音量調整" name="voice_automatic_gain_control"/>
 	<check_box tool_tip="アバターの上に音声ドットインジケーターを表示するにはチェックを入れます。" label="アバターの上にボイスのドットを表示する" name="voice_dot_visualizer"/>
+		<check_box name="stop_mic_capture_when_muted" label="ミュート中はマイクを停止" tool_tip="ミュート中はマイクを停止します。Bluetoothヘッドセットが通話モードのままにならず、インワールドの音声が本来の音質で再生されます。ミュート解除の直後に、短いノイズが入ることがあります。"/>
 	<button label="入出力機器の設定" name="device_settings_btn"/>
 	</panel>
 	</tab_container>

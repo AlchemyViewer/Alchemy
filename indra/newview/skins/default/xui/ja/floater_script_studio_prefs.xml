@@ -197,6 +197,12 @@
 			<line_editor name="vimrc_notecard" label="ここにノートカードをドロップ" tool_tip="インベントリのノートカードをここにドロップすると、どこでログインしてもvimrcとして使います。変更されるまでキャッシュされます"/>
 			<button name="vimrc_edit" label="編集" tool_tip="vimrcをScript Studioで開きます：ノートカード、なければファイル（存在しない場合は作成）"/>
 			<button name="vimrc_clear" label="クリア" tool_tip="ノートカードの使用をやめ、設定フォルダー内のvimrcファイルを再度読み込みます"/>
+			<text name="definitions_heading">
+				言語の定義
+			</text>
+			<line_editor name="definitions_folder" label="リージョンの定義" tool_tip="リージョンの定義より新しい定義を入れたフォルダーです。フォルダー内の各ファイル（secondlife.d.luau、secondlife.docs.json、builtins.txt、lsl_keywords.xml、lua_keywords.xml）は、チェック、ホバー表示、補完、色分けで、リージョンの同名ファイルの代わりに読み込まれます。リージョンでのコンパイルには、リージョン自身の定義が使われます。空欄にすると、リージョンの定義だけを使用します。"/>
+			<button name="definitions_browse" label="参照…" tool_tip="定義のフォルダーを選択します"/>
+			<button name="definitions_clear" label="クリア" tool_tip="リージョンの定義だけを使用します"/>
 		</panel>
 		<panel name="build_tab" label="ビルド">
 			<text name="saving_heading">
@@ -348,6 +354,7 @@
 			<check_box name="convert_key_text_any" label="キーとして渡すテキストに型チェッカー用の:: anyを付ける" tool_tip="ll.Key2Name(name :: any)：SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取りますが、型チェッカーはuuidを要求します。オフにするとテキストをそのまま書き、型チェッカーが確認箇所として示します。uuid(x)はUUIDでないテキストでスクリプトを停止し、touuid(x)はnilを返します。"/>
 			<check_box name="convert_comments" label="2つの言語で異なる箇所ごとに -- LSL: コメントを付ける" tool_tip="SLuaでＬＳＬと意味が異なる箇所や、SLua独自の書き方がある箇所を、その行の上に記載します。オフにすると「出力」にのみ記載します。"/>
 			<check_box name="convert_keep_comments" label="スクリプト自身のコメントを、それぞれ元の位置に残す" tool_tip="//を--に、/* */を--[[ ]]にして、元のグローバル、関数、ハンドラー、文の上（行内で後ろにあった場合はその後、またはそれを含むものの末尾）に置きます。アスタリスクやスラッシュの罫線はダッシュに、//* ... //*/ は ---[[ ... --]] にします。オフにすると、SLuaにはコメントを残しません。"/>
+			<check_box name="convert_comment_code" label="コメント内のコードもSLuaにする（コメントのまま）" tool_tip="//llOwnerSay((string)n); を、その場所で --print(tostring(n)) に書き換えます。対象は、コメントを外しても構文が正しく、スクリプトの他の部分の書き方が変わらないコメントで、スクリプトの名前、型、detectedテーブルに合わせます。ブロックはブロックのまま残り、/* ... //*/ はダッシュ1つで有効にできる --[[ ... --]] になります。正しく変換できないコメントは、ＬＳＬのまま残します。オフにすると、すべてのコメントをＬＳＬのまま残します。"/>
 		</panel>
 		<panel name="keys_tab" label="キー"/>
 	</tab_container>

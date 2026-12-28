@@ -4,7 +4,7 @@
 		&lt;nolink&gt;[NAME]&lt;/nolink&gt;に含まれるもの：
 	</text>
 	<text name="buy_text">
-		[NAME] からL$ [AMOUNT]で購入しますか？
+		[NAME]から、L$ [AMOUNT]で購入しますか？
 	</text>
 	<button label="キャンセル" label_selected="キャンセル" name="cancel_btn"/>
 	<button label="購入" label_selected="購入" name="buy_btn"/>

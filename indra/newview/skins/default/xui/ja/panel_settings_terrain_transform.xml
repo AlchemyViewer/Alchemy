@@ -34,7 +34,7 @@
 	<spinner label="スケールＵ" name="terrain2Rotation"/>
 	<spinner label="スケールＵ" name="terrain3Rotation"/>
 	<text name="terrain0OffsetU_label">
-		オフセットＹ
+		オフセットＵ
 	</text>
 	<spinner label="オフセットＵ" name="terrain0OffsetU"/>
 	<spinner label="スケールＵ" name="terrain1OffsetU"/>

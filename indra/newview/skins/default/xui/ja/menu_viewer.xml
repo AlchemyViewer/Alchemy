@@ -16,7 +16,7 @@
 		<menu_item_call label="リンデンドルの購入…" name="Buy and Sell L$"/>
 		<menu_item_call label="マーケットプレイス…" name="Marketplace"/>
 		<menu_item_check label="取引ログ…" name="transaction_log"/>
-		<menu_item_call label="マーケットプレイスに出品…" name="MarketplaceListings"/>
+		<menu_item_call label="マーケットプレイスの出品リスト…" name="MarketplaceListings"/>
 		<menu_item_call label="アカウントのダッシュボード…" name="Manage My Account"/>
 		<menu_item_call label="[Membership]" name="Membership"/>
 		<menu_item_call label="初期設定…" name="Preferences"/>
@@ -98,6 +98,7 @@
 		<menu_item_call label="現在地をホームとして設定" name="Set Home to Here"/>
 		<menu_item_call label="スナップショット" name="Take Snapshot"/>
 		<menu_item_call label="３６０度スナップショット" name="Capture 360"/>
+		<menu_item_check name="Lightbox" label="ライトボックス"/>
 		<menu label="ズームレベル" name="Zoom menu">
 			<menu_item_call label="ズームアウト" name="Zoom Out"/>
 			<menu_item_call label="デフォルト" name="Zoom Default"/>
@@ -197,7 +198,6 @@
 			<menu_item_check label="反射プローブを選択する" name="Select Reflection Probes"/>
 			<menu_item_check label="範囲内を選択する" name="Select By Surrounding"/>
 			<menu_item_check label="選択のアウトラインを表示する" name="Show Selection Outlines"/>
-			<menu_item_check label="隠れた部分を表示" name="Show Hidden Selection"/>
 			<menu_item_check label="選択した光の効果範囲を表示する" name="Show Light Radius for Selection"/>
 			<menu_item_check label="反射プローブの影響範囲を表示する" name="Show Reflection Probe Volumes"/>
 			<menu_item_check label="選択ビームを表示する" name="Show Selection Beam"/>
@@ -219,6 +219,7 @@
 			<menu_item_call label="デフォルトの権限設定…" name="Set default permissions"/>
 			<menu_item_check name="Show Selection Wireframe" label="選択範囲のワイヤーフレームを表示"/>
 			<menu name="Selection Outline Options" label="選択範囲の輪郭のオプション">
+				<menu_item_check name="Show Hidden Selection" label="隠れた部分を表示"/>
 				<menu_item_check name="Outline Whole Faces" label="面全体の輪郭を表示（アルファを無視）"/>
 				<menu_item_check name="Outline Thin" label="細い輪郭"/>
 				<menu_item_check name="Outline Normal" label="標準の輪郭"/>
@@ -235,7 +236,7 @@
 			<menu_item_check name="RenderParcelSelectionToMaxHeight" label="最大建築高度まで境界を表示"/>
 		</menu>
 		<menu label="アップロード" name="Upload">
-			<menu_item_call label="画像（L$ [COST]）…" name="Upload Image"/>
+			<menu_item_call label="画像…" name="Upload Image"/>
 			<menu_item_call label="サウンド（L$ [COST]）…" name="Upload Sound"/>
 			<menu_item_call label="アニメーション（L$ [COST]）…" name="Upload Animation"/>
 			<menu_item_call label="モデル…" name="Upload Model"/>
@@ -291,7 +292,7 @@
 		<menu_item_check label="カメラの距離制限を解除" name="Disable Camera Distance"/>
 		<menu_item_check label="アバターを身軽に" name="Avatar Ignore Prejump"/>
 		<menu_item_check label="高解像度スナップショット" name="HighResSnapshot"/>
-		<menu_item_check label="スナップショットをディスクに保存" name="QuietSnapshotsToDisk"/>
+		<menu_item_check label="シャッター音を出さずにスナップショットをディスクに保存" name="QuietSnapshotsToDisk"/>
 		<menu label="パフォーマンスツール" name="Performance Tools">
 			<menu_item_call label="遅延メーター" name="Lag Meter"/>
 			<menu_item_check label="統計バー" name="Statistics Bar"/>
@@ -385,6 +386,7 @@
 			<menu_item_check label="マトリックスを表示する" name="Show Matrices"/>
 			<menu_item_check label="カーソルを乗せた場所の色を表示する" name="Show Color Under Cursor"/>
 			<menu_item_check label="メモリを表示" name="Show Memory"/>
+			<menu_item_check name="Show Game Controller State" label="ゲームコントローラーの状態を表示"/>
 			<menu_item_check label="オブジェクトの更新を表示する" name="Show Updates"/>
 		</menu>
 		<menu label="エラー実行" name="Force Errors">
@@ -544,6 +546,8 @@
 			<menu_item_check label="WindowProcのデバッグ" name="Debug WindowProc"/>
 		</menu>
 		<menu label="ＸＵＩ／色" name="XUI">
+			<menu_item_call name="XUI Studio" label="XUI Studio"/>
+			<menu_item_call name="Script Studio" label="Script Studio"/>
 			<menu_item_call label="色の設定" name="Color Settings"/>
 			<menu_item_call label="色の設定をリロード" name="Reload Color Settings"/>
 			<menu_item_call label="フォントテストを表示" name="Show Font Test"/>

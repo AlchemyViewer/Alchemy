@@ -22,7 +22,7 @@
 		メートル単位で測定すると、最低の値はマテリアル＃１の最大の高さ、最高の値はマテリアル＃４の最小の高さになります。
 	</text>
 	<text name="height_text_lbl6">
-		北東
+		北西
 	</text>
 	<text name="height_text_lbl7">
 		北東
@@ -39,7 +39,7 @@
 		南西
 	</text>
 	<text name="height_text_lbl9">
-		南西
+		南東
 	</text>
 	<!-- southwest low-->
 	<spinner label="最低" name="height_start_spin_0"/>

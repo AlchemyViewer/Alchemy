@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Joystick" title="ジョイスティックの設定">
+<floater name="Joystick" title="3Dconnexionデバイスの設定">
 	<floater.string name="JoystickDisabled">
 		なし
 	</floater.string>
 	<text name="joystick_lbl" width="112">
-		ジョイスティック：
+		デバイス：
 	</text>
 	<spinner label="Ｘ軸マッピング" name="JoystickAxis1"/>
 	<spinner label="Ｙ軸マッピング" name="JoystickAxis2"/>
@@ -21,8 +21,8 @@
 	</text>
 	<check_box label="アバター" name="JoystickAvatarEnabled"/>
 	<check_box label="ビルド" name="JoystickBuildEnabled"/>
-	<check_box label="フライカム" name="JoystickFlycamEnabled"/>
-	<stat_view label="ジョイスティック・モニター" name="axis_view">
+	<check_box label="フライカム" name="JoystickFlycamEnabled" tool_tip="このデバイスでフライカムを操作できるようにします。"/>
+	<stat_view label="軸のモニター" name="axis_view">
 		<stat_bar label="軸０" name="axis0"/>
 		<stat_bar label="軸１" name="axis1"/>
 		<stat_bar label="軸２" name="axis2"/>
