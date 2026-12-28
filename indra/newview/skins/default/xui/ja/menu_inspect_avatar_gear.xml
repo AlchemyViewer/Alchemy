@@ -34,6 +34,6 @@
 		<menu_item_call name="copy_display_name" label="表示名をコピー"/>
 		<menu_item_call name="copy_username" label="エージェント名をコピー"/>
 		<menu_item_call name="copy_slurl" label="SLurlをコピー"/>
-		<menu_item_call name="copy_uuid" label="UUIDをコピー"/>
+		<menu_item_call name="copy_uuid" label="ＵＵＩＤをコピー"/>
 	</context_menu>
 </toggleable_menu>

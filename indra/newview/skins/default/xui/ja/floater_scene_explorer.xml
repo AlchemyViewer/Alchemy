@@ -59,7 +59,7 @@
 					</scroll_container>
 				</layout_panel>
 				<layout_panel name="detail_faces_layout">
-					<scroll_list name="detail_faces" tool_tip="選択したオブジェクトの面ごとのマテリアルとテクスチャ（アセットIDはフル権限のアセットのみ表示）">
+					<scroll_list name="detail_faces" tool_tip="選択したオブジェクトの面ごとのマテリアルとテクスチャ（アセットＩＤはフル権限のアセットのみ表示）">
 						<scroll_list.columns name="material" label="マテリアル／テクスチャ"/>
 						<scroll_list.columns name="alpha" label="アルファ"/>
 						<scroll_list.columns name="glow" label="グロー"/>

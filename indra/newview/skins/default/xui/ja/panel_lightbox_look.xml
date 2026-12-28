@@ -48,7 +48,7 @@
 			</panel>
 		</accordion_tab>
 		<accordion_tab name="atab_sec_grading" title="カラーグレーディング">
-			<accordion_tab.header_check_box name="grading_enable" tool_tip="すべてのカラーグレーディングの主スイッチ：3D LUTと、基本、ホワイトバランス、スプリットトーン、リフト／ガンマ／ゲイン、トーンカーブのすべてのコントロール。セクションごとのスイッチとは異なり、これは設定の1つで、ルックと一緒に保存されます。"/>
+			<accordion_tab.header_check_box name="grading_enable" tool_tip="すべてのカラーグレーディングの主スイッチ：３Ｄ ＬＵＴと、基本、ホワイトバランス、スプリットトーン、リフト／ガンマ／ゲイン、トーンカーブのすべてのコントロール。セクションごとのスイッチとは異なり、これは設定の1つで、ルックと一緒に保存されます。"/>
 			<panel name="sec_grading">
 				<text name="grading_compare_note" value="セクションの見出しのチェックボックスを外すと、確認中だけそのセクションをオフにできます。" tool_tip="セクションをオフにしても何も保存されず、ルックも変更済みになりません。Lightboxを閉じるとすべてのセクションが元に戻ります。"/>
 				<text name="reference_label" value="参照用静止画：フレームを固定して比較します"/>
@@ -111,12 +111,12 @@
 		<accordion_tab name="atab_sec_lut">
 			<accordion_tab.header_check_box name="section_lut" tool_tip="３Ｄ　ＬＵＴを適用するかどうか。比較中にこのセクションをオフにするにはチェックを外します：何も保存されず、ルックも変更済みにならず、ライトボックスを閉じると元に戻ります。"/>
 			<panel name="sec_lut">
-				<combo_box name="colorlut_combo" tool_tip="グレーディングに使うカラールックアップテーブル。ユーザーの「colorlut」フォルダーに置いたファイルがここに表示されます。">
+				<combo_box name="colorlut_combo" tool_tip="グレーディングに使うカラールックアップテーブル。ユーザの「colorlut」フォルダーに置いたファイルがここに表示されます。">
 					<combo_box.item name="lut_none" label="なし"/>
 				</combo_box>
 				<button name="lut_combo_rst" tool_tip="デフォルトにリセットします"/>
 				<setting_row name="lut_strength" label="強度" tool_tip="ＬＵＴが画像をグレーディングする強さ"/>
-				<button name="lut_open_folder" label="フォルダを開く" tool_tip="ＬＵＴフォルダーをファイルブラウザーで開きます。.cubeや画像のLUTをそこに置くと、次にLightboxを開いたときに一覧に表示されます。"/>
+				<button name="lut_open_folder" label="フォルダを開く" tool_tip="ＬＵＴフォルダーをファイルブラウザーで開きます。.cubeや画像のＬＵＴをそこに置くと、次にLightboxを開いたときに一覧に表示されます。"/>
 				<button name="sec_lut_reset" label="すべてリセット" tool_tip="このセクションをデフォルトにリセットします"/>
 			</panel>
 		</accordion_tab>

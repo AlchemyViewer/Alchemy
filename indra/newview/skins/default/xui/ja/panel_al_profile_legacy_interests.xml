@@ -3,7 +3,7 @@
 	<text name="i_want_label">
 		やりたいこと：
 	</text>
-	<check_box name="wanna_build" label="作る"/>
+	<check_box name="wanna_build" label="ビルドする"/>
 	<check_box name="wanna_explore" label="探検する"/>
 	<check_box name="wanna_yiff" label="出会う"/>
 	<check_box name="wanna_work" label="雇われる"/>

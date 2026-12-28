@@ -6,5 +6,5 @@
 	<menu_item_check name="MenuSearch" label="メニュー検索を表示"/>
 	<menu_item_check name="ShowStatusBarTime" label="時計を表示"/>
 	<menu_item_check name="ShowStatusBarSeconds" label="時計に秒を表示"/>
-	<menu_item_check name="ShowStatusBarFPS" label="FPSを表示"/>
+	<menu_item_check name="ShowStatusBarFPS" label="ＦＰＳを表示"/>
 </menu>

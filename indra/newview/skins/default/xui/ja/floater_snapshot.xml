@@ -64,7 +64,7 @@
 		</combo_box>
 		<check_box name="cutout_check" label="切り抜き" tool_tip="選択したアバターまたはオブジェクトだけを描画します。それ以外はピッカーの横の色で塗りつぶされます（アルファが0なら透明）。これがオンの間は「スナップショットをディスクに保存」も切り抜きになります。"/>
 		<button name="cutout_pick_btn" tool_tip="切り抜く対象を選択します：これをクリックしてから、アバターまたはオブジェクトをクリックしてください。装着物をクリックすると、それを身に着けている人が選択されます。Escでキャンセルします。"/>
-		<color_swatch name="cutout_fill_swatch" tool_tip="被写体以外を塗りつぶす色。アルファ0では透明になります。JPEG、BMP、ポストカードは透明に対応していないため、単色で塗りつぶされます。"/>
+		<color_swatch name="cutout_fill_swatch" tool_tip="被写体以外を塗りつぶす色。アルファ0では透明になります。ＪＰＥＧ、ＢＭＰ、ポストカードは透明に対応していないため、単色で塗りつぶされます。"/>
 		<text name="cutout_target_text">
 			何も選択されていません
 		</text>

@@ -506,7 +506,7 @@
 			<button name="button publish" label="Script Studioで開く" label_selected="編集を終了" tool_tip="このオブジェクトをScript Studioのエクスプローラーで開きます"/>
 			<panel.string name="studio_label">Script Studioで開く</panel.string>
 			<panel.string name="studio_tooltip">このオブジェクトをScript Studioのエクスプローラーで開きます</panel.string>
-			<panel.string name="ide_label">IDEで開く</panel.string>
+			<panel.string name="ide_label">ＩＤＥで開く</panel.string>
 			<panel.string name="ide_tooltip">WebSocket同期を通じて、このオブジェクトを外部エディターに公開します</panel.string>
 		</panel>
 	</tab_container>

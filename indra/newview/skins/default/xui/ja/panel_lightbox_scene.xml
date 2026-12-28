@@ -80,7 +80,7 @@
 				<button name="sec_mirrors_reset" label="すべてリセット" tool_tip="このセクションをデフォルトにリセットします"/>
 			</panel>
 		</accordion_tab>
-		<accordion_tab name="atab_sec_shadow" title="影とAO">
+		<accordion_tab name="atab_sec_shadow" title="影とＡＯ">
 			<panel name="sec_shadow">
 				<text name="shadow_detail_label" value="影"/>
 				<combo_box name="shadow_detail_combo" tool_tip="影を落とす光源。変更するとシェーダーを再構築します（一瞬カクつきます）。">
@@ -98,7 +98,7 @@
 				</combo_box>
 				<button name="shadow_filter_rst" tool_tip="デフォルトにリセットします"/>
 				<text name="shadow_res_scale_label" value="解像度スケール"/>
-				<combo_box name="shadow_res_scale_combo" tool_tip="シャドウマップの解像度の倍率。変更するたびにシャドウマップを再確保します。x2はVRAMの少ないGPUではVRAMを使い切る場合があります。"/>
+				<combo_box name="shadow_res_scale_combo" tool_tip="シャドウマップの解像度の倍率。変更するたびにシャドウマップを再確保します。x2はＶＲＡＭの少ないＧＰＵではＶＲＡＭを使い切る場合があります。"/>
 				<button name="shadow_res_scale_rst" tool_tip="デフォルトにリセットします"/>
 				<text name="shadow_avatar_label" value="アバターの影"/>
 				<combo_box name="shadow_avatar_combo" tool_tip="アバターのジオメトリのどこまでが影を落とすか">
@@ -111,7 +111,7 @@
 				<button name="sec_shadow_reset" label="すべてリセット" tool_tip="このセクション（「詳細」を含む）をデフォルトにリセットします"/>
 			</panel>
 		</accordion_tab>
-		<accordion_tab name="atab_sec_shadow_adv" title="影とAO - 詳細">
+		<accordion_tab name="atab_sec_shadow_adv" title="影とＡＯ - 詳細">
 			<panel name="sec_shadow_adv">
 				<text name="shadow_hdr_tuning" value="影の調整"/>
 				<setting_row name="shadow_bias" label="バイアス" tool_tip="太陽／月の影の深度バイアス。シャドウアクネとピーターパン現象のバランスを調整します"/>
@@ -125,13 +125,13 @@
 				<setting_row name="ssao_factor" label="係数" tool_tip="オクルージョンの強さの減衰係数"/>
 				<setting_row name="ssao_effect_value" label="遮蔽部の明度" tool_tip="完全に遮蔽された部分の明るさ（HSVの明度）の倍率。部分的な遮蔽では元の色に向かって混ざります"/>
 				<setting_row name="ssao_effect_saturation" label="遮蔽部の彩度" tool_tip="完全に遮蔽された部分の彩度の倍率。部分的な遮蔽では元の色に向かって混ざります"/>
-				<button name="sec_shadow_adv_reset" label="すべてリセット" tool_tip="影とAOの詳細設定をデフォルトにリセットします"/>
+				<button name="sec_shadow_adv_reset" label="すべてリセット" tool_tip="影とＡＯの詳細設定をデフォルトにリセットします"/>
 			</panel>
 		</accordion_tab>
 		<accordion_tab name="atab_sec_perf" title="パフォーマンス">
 			<panel name="sec_perf">
 				<setting_row name="perf_farclip" label="描画距離（m）" tool_tip="ワールドを描画する距離（メートル）"/>
-				<setting_row name="perf_volume_lod" label="オブジェクトの詳細度" tool_tip="オブジェクトの詳細度（LOD）の係数。高いほど遠くまで細部が表示されます"/>
+				<setting_row name="perf_volume_lod" label="オブジェクトの詳細度" tool_tip="オブジェクトの詳細度（ＬｏＤ）の係数。高いほど遠くまで細部が表示されます"/>
 				<setting_row name="perf_max_complexity" label="アバターの最大複雑度" tool_tip="この描画コストを超えるアバターは単色のジェリードールとして描画されます。0＝無制限。"/>
 				<setting_row name="perf_max_nonimpostors" label="アニメーションするアバターの最大数" tool_tip="この数を超えるアバターは軽量なインポスターとして描画されます。0＝全員をアニメーションさせます。"/>
 				<button name="sec_perf_reset" label="すべてリセット" tool_tip="このセクション（「詳細」を含む）をデフォルトにリセットします"/>
@@ -146,9 +146,9 @@
 					<combo_box.item name="2" label="フレンドのみ表示"/>
 				</combo_box>
 				<button name="perf_complexity_mode_rst" tool_tip="デフォルトにリセットします"/>
-				<setting_row name="perf_avatar_lod" label="アバターの詳細度" tool_tip="アバターのメッシュの詳細度（LOD）の係数"/>
+				<setting_row name="perf_avatar_lod" label="アバターの詳細度" tool_tip="アバターのメッシュの詳細度（ＬｏＤ）の係数"/>
 				<setting_row name="perf_physics_lod" label="アバターの物理" tool_tip="アバターの物理（揺れ）の詳細度の係数"/>
-				<setting_row name="perf_terrain_lod" label="地形の詳細度" tool_tip="地形の詳細度（LOD）の係数"/>
+				<setting_row name="perf_terrain_lod" label="地形の詳細度" tool_tip="地形の詳細度（ＬｏＤ）の係数"/>
 				<check_box name="perf_terrain_smoothing" label="地形をなめらかにする" tool_tip="高さのサンプルを通るなめらかな面として地形を描画します。シミュレーターの衝突判定は平坦な面のままなので、起伏のある地面では足やオブジェクトが数センチずれることがあります。"/>
 				<check_box name="perf_terrain_hex_tiling" label="地形テクスチャを六角形タイル化" tool_tip="六角形の格子の各セルで、地形テクスチャを異なるオフセットと回転で表示し、繰り返しが目立たないようにします。テクスチャごとの読み込みが1回から最大3回になります。地形のシェーダーを再構築します。"/>
 				<text name="perf_water_hextile_label" value="水面の繰り返し防止"/>
@@ -160,7 +160,7 @@
 				<button name="perf_water_hextile_rst" tool_tip="デフォルトにリセットします"/>
 				<check_box name="perf_water_waves" label="水面の波" tool_tip="カメラ付近の水面を波の形に変位させます。高さは陰影に使う法線マップから積分するため、波頭が陰影の波頭と一致します。OpenGL 4.0が必要です。"/>
 				<setting_row name="perf_water_wave_height" label="波の高さ" tool_tip="法線マップを積分した高さに対する水面の波の高さ：1で陰影が示す傾きどおりに水面が持ち上がります"/>
-				<setting_row name="perf_tree_lod" label="樹木の詳細度" tool_tip="Lindenの樹木の詳細度（LOD）の係数"/>
+				<setting_row name="perf_tree_lod" label="樹木の詳細度" tool_tip="Lindenの樹木の詳細度（ＬｏＤ）の係数"/>
 				<setting_row name="perf_flex_time" label="フレキシプリムの時間" tool_tip="フレキシブルプリムの更新時間の予算係数"/>
 				<setting_row name="perf_max_particles" label="最大パーティクル数" tool_tip="画面上のパーティクルの最大数"/>
 				<button name="sec_perf_adv_reset" label="すべてリセット" tool_tip="パフォーマンスの詳細設定をデフォルトにリセットします"/>

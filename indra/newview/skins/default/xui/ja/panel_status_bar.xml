@@ -7,10 +7,10 @@
 		帯域幅
 	</panel.string>
 	<panel.string name="time">
-		[ampm, datetime, slt]　[hour12, datetime, slt]：[min, datetime, slt]　[timezone,datetime, slt]
+		[ampm, datetime, slt] [hour12, datetime, slt]：[min, datetime, slt] [timezone,datetime, slt]
 	</panel.string>
-	<panel.string name="time_ampm_sec">[ampm, datetime, slt]　[hour12, datetime, slt]：[min, datetime, slt]：[second, datetime, slt]　[timezone,datetime, slt]</panel.string>
-	<panel.string name="time_sec">[hour, datetime, slt]：[min, datetime, slt]：[second, datetime, slt]　[timezone,datetime, slt]</panel.string>
+	<panel.string name="time_ampm_sec">[ampm, datetime, slt] [hour12, datetime, slt]：[min, datetime, slt]：[second, datetime, slt] [timezone,datetime, slt]</panel.string>
+	<panel.string name="time_sec">[hour, datetime, slt]：[min, datetime, slt]：[second, datetime, slt] [timezone,datetime, slt]</panel.string>
 	<panel.string name="timeTooltip">
 		[year, datetime, slt]年[month, datetime, slt]月[day, datetime, slt]日（[weekday, datetime, slt]）
 	</panel.string>
@@ -23,14 +23,14 @@
 	<panel name="balance_bg">
 		<text name="balance" tool_tip="L$ [AMT]&#10;クリックしてL$残高を更新します。&#10;ダブルクリックでL$残高の表示／非表示を切り替えます。"/>
 		<button label="L$を購入" name="buyL" tool_tip="クリックしてL$を購入します。" width="60"/>
-		<button label="ショップ" name="goShop" tool_tip="SecondLifeマーケットプレイスを開きます。" width="75"/>
+		<button label="ショップ" name="goShop" tool_tip="SecondLifeマーケットプレイスを開きます。" width="85"/>
 	</panel>
 	<text name="TimeText" tool_tip="現在時刻（太平洋時間）" width="120">
-		午前　24：00　PST
+		午前 24：00 PST
 	</text>
 	<button name="media_toggle_btn" tool_tip="すべてのメディア（音楽、ビデオ、Webページ）を再生・停止します。"/>
 	<panel.string name="time_ampm">
-		[ampm, datetime, slt]　[hour12, datetime, slt]：[min, datetime, slt]　[timezone,datetime, slt]
+		[ampm, datetime, slt] [hour12, datetime, slt]：[min, datetime, slt] [timezone,datetime, slt]
 	</panel.string>
 	<text name="FPSText" tool_tip="現在のフレームレート"/>
 	<button name="presets_icon_camera" tool_tip="マイカメラプリセット"/>

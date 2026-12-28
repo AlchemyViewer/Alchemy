@@ -10,5 +10,5 @@
 	<menu_item_call name="report_abuse" label="嫌がらせを報告…"/>
 	<menu_item_call name="Copy Name" label="名前をコピー"/>
 	<menu_item_call name="Copy SLurl" label="SLurlをコピー"/>
-	<menu_item_call name="Copy ID" label="UUIDをコピー"/>
+	<menu_item_call name="Copy ID" label="ＵＵＩＤをコピー"/>
 </toggleable_menu>

@@ -23,7 +23,7 @@
 	<panel name="controls">
 		<!--TODO: replace + - images -->
 		<panel name="zoom">
-			<joystick_rotate name="cam_rotate_stick" tool_tip="対象にカメラを追尾させます。"/>
+			<joystick_rotate name="cam_rotate_stick" tool_tip="焦点を中心にカメラを回転させます。"/>
 			<slider_bar name="zoom_slider" tool_tip="対象にカメラをズームします。"/>
 			<joystick_track name="cam_track_stick" tool_tip="カメラを上下左右に動かします。"/>
 		</panel>

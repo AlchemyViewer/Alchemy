@@ -8,6 +8,6 @@
 		<menu_item_check name="view_permissions_per_user" label="ユーザごと"/>
 	</context_menu>
 	<menu_item_check label="人物のアイコン表示" name="view_icons"/>
-	<menu_item_check label="ユーザー名を非表示" name="view_usernames"/>
+	<menu_item_check label="ユーザ名を非表示" name="view_usernames"/>
 	<menu_item_check label="会話ログを表示…" name="view_conversation"/>
 </toggleable_menu>

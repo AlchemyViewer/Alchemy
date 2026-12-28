@@ -12,7 +12,7 @@
 	<text name="detail_material_text">
 		地形のマテリアル
 	</text>
-	<check_box label="ＰＢＲメタリック粗さ" name="terrain_material_type" tool_tip="チェックされている場合、地形にＰＢＲメタリック粗さマテリアルを使用します。チェックされていない場合は、テクスチャを使用します。"/>
+	<check_box label="ＰＢＲメタリック／粗さ" name="terrain_material_type" tool_tip="チェックされている場合、地形にＰＢＲメタリック／粗さマテリアルを使用します。チェックされていない場合は、テクスチャを使用します。"/>
 	<text name="height_text_lbl">
 		１（最低）
 	</text>

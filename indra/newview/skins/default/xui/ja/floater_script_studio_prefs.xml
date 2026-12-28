@@ -71,7 +71,7 @@
 	<floater.string name="LintLuauTableLiteral">テーブルリテラル内で２回指定されたキー</floater.string>
 	<floater.string name="LintLuauUninitializedLocal">値が与えられる前に読まれるローカル</floater.string>
 	<floater.string name="LintLuauDuplicateFunction">2回定義された同じ関数</floater.string>
-	<floater.string name="LintLuauDeprecatedApi">非推奨のAPI</floater.string>
+	<floater.string name="LintLuauDeprecatedApi">非推奨のＡＰＩ</floater.string>
 	<floater.string name="LintLuauTableOperations">正しく動作しない使い方をされたテーブル関数</floater.string>
 	<floater.string name="LintLuauDuplicateCondition">ifの連鎖内で２回現れる同じ条件</floater.string>
 	<floater.string name="LintLuauMisleadingAndOr">a and b or c（bがfalseまたはnilになりうる場合）</floater.string>
@@ -145,7 +145,7 @@
 			<text name="completion_heading">
 				補完
 			</text>
-			<check_box name="auto_complete" label="名前の入力中に補完候補を表示する" tool_tip="入力中に補完リストを開きます。オフにするとCtrl+Spaceを押したときだけ開きます。「LSLからSLua」のLuau型オプションがオンの間、SLuaのハンドラーはLuauの型付きで補完されます"/>
+			<check_box name="auto_complete" label="名前の入力中に補完候補を表示する" tool_tip="入力中に補完リストを開きます。オフにするとCtrl+Spaceを押したときだけ開きます。「ＬＳＬからSLua」のLuau型オプションがオンの間、SLuaのハンドラーはLuauの型付きで補完されます"/>
 			<text name="complete_after_label">
 				補完を開くまでの文字数：
 			</text>
@@ -301,7 +301,7 @@
 			<button name="snippet_new" label="新規" tool_tip="新しいスニペットを作成します"/>
 			<button name="snippet_copy" label="コピー" tool_tip="選択したスニペット（組み込みまたは自分のもの）を、変更できるよう自分のスニペットにコピーします"/>
 			<button name="snippet_delete" label="削除" tool_tip="選択したスニペットを削除します（自分のもののみ）"/>
-			<button name="snippet_to_inventory" label="インベントリに保存" tool_tip="自分のスニペット（LSLとSLua）を「ノートカード」フォルダーの新しいノートカードに保存し、保管や譲渡に使えるようにします。そのノートカードをここにドロップするとスニペットが追加されます。"/>
+			<button name="snippet_to_inventory" label="インベントリに保存" tool_tip="自分のスニペット（ＬＳＬとSLua）を「ノートカード」フォルダーの新しいノートカードに保存し、保管や譲渡に使えるようにします。そのノートカードをここにドロップするとスニペットが追加されます。"/>
 			<text name="snippet_notecard_label">
 				フォローするノートカード：
 			</text>
@@ -323,7 +323,7 @@
 			<text name="snippet_help">
 				${1:text}、${2}、$1は順番に移動するタブストップ、$0は最後にキャレットが置かれる位置です。
 			</text>
-			<button name="snippet_xml" label="XMLとして編集…" tool_tip="スニペットのファイルをScript StudioでXMLとして開きます。"/>
+			<button name="snippet_xml" label="ＸＭＬとして編集…" tool_tip="スニペットのファイルをScript StudioでＸＭＬとして開きます。"/>
 		</panel>
 		<panel name="templates_tab" label="テンプレート">
 			<text name="templates_note">
@@ -351,7 +351,7 @@
 			<check_box name="convert_uuid_keys" label="スクリプトのキーをSLuaのuuidにする" tool_tip="local owner: uuid = ll.GetOwner()。オフにすると、ＬＳＬと同様にスクリプトが保持するすべてのキーをテキストとして扱い（local owner: string = tostring(ll.GetOwner())）、&quot;&quot;やその他のテキストを与えられたキーがそれを保持・比較・送信できるようにします。"/>
 			<check_box name="convert_fields" label="ハンドラーをLLEventsのフィールドに代入する" tool_tip="SLua本来のスクリプトと同様に、function LLEvents.touch_start(detected) ... end と書きます。SLuaは代入されたハンドラーをLLEvents:onと同様に他のハンドラーと並べて登録しますが、LLEvents:offのために再取得できるのはLLEvents:handlersだけです。オフにするとLLEvents:on。"/>
 			<check_box name="convert_types" label="ローカル変数、パラメーター、戻り値にLuauの型を付ける" tool_tip="ＬＳＬの型から、local count: number = 0 や function names(who: string): string のように書きます。エディターが補完するハンドラーも同様に型付けされます：function LLEvents.on_rez(start_param: number)。"/>
-			<check_box name="convert_key_text_any" label="キーとして渡すテキストに型チェッカー用の:: anyを付ける" tool_tip="ll.Key2Name(name :: any)：SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取りますが、型チェッカーはuuidを要求します。オフにするとテキストをそのまま書き、型チェッカーが確認箇所として示します。uuid(x)はUUIDでないテキストでスクリプトを停止し、touuid(x)はnilを返します。"/>
+			<check_box name="convert_key_text_any" label="キーとして渡すテキストに型チェッカー用の:: anyを付ける" tool_tip="ll.Key2Name(name :: any)：SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取りますが、型チェッカーはuuidを要求します。オフにするとテキストをそのまま書き、型チェッカーが確認箇所として示します。uuid(x)はＵＵＩＤでないテキストでスクリプトを停止し、touuid(x)はnilを返します。"/>
 			<check_box name="convert_comments" label="2つの言語で異なる箇所ごとに -- LSL: コメントを付ける" tool_tip="SLuaでＬＳＬと意味が異なる箇所や、SLua独自の書き方がある箇所を、その行の上に記載します。オフにすると「出力」にのみ記載します。"/>
 			<check_box name="convert_keep_comments" label="スクリプト自身のコメントを、それぞれ元の位置に残す" tool_tip="//を--に、/* */を--[[ ]]にして、元のグローバル、関数、ハンドラー、文の上（行内で後ろにあった場合はその後、またはそれを含むものの末尾）に置きます。アスタリスクやスラッシュの罫線はダッシュに、//* ... //*/ は ---[[ ... --]] にします。オフにすると、SLuaにはコメントを残しません。"/>
 			<check_box name="convert_comment_code" label="コメント内のコードもSLuaにする（コメントのまま）" tool_tip="//llOwnerSay((string)n); を、その場所で --print(tostring(n)) に書き換えます。対象は、コメントを外しても構文が正しく、スクリプトの他の部分の書き方が変わらないコメントで、スクリプトの名前、型、detectedテーブルに合わせます。ブロックはブロックのまま残り、/* ... //*/ はダッシュ1つで有効にできる --[[ ... --]] になります。正しく変換できないコメントは、ＬＳＬのまま残します。オフにすると、すべてのコメントをＬＳＬのまま残します。"/>

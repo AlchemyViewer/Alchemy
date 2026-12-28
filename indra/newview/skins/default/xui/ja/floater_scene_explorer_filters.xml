@@ -20,7 +20,7 @@
 	<check_box name="check_particles" label="パーティクル" tool_tip="パーティクルの発生源のみ"/>
 	<check_box name="check_probe" label="反射プローブ" tool_tip="反射プローブのボリュームのみ"/>
 	<check_box name="check_animated" label="アニメーションメッシュ" tool_tip="アニメーション（アニメッシュ）オブジェクトのみ"/>
-	<check_box name="check_pbr" label="PBRマテリアル" tool_tip="いずれかの面にPBRマテリアルがあるオブジェクトのみ"/>
+	<check_box name="check_pbr" label="ＰＢＲマテリアル" tool_tip="いずれかの面にＰＢＲマテリアルがあるオブジェクトのみ"/>
 	<check_box name="check_alpha" label="透明" tool_tip="透明な面があるオブジェクトのみ"/>
 	<check_box name="check_attachment" label="アタッチメント" tool_tip="装着中のアタッチメントのみ"/>
 	<check_box name="check_for_sale" label="販売中" tool_tip="販売設定されているオブジェクトのみ"/>

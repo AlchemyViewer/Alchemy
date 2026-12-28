@@ -67,7 +67,7 @@
 		<button name="lightbox_find" tool_tip="設定やセクションを名前で検索して移動します（Ctrl+F）"/>
 	</panel>
 	<tab_container name="lightbox_tabs">
-		<panel name="tab_look" label="ルック" tool_tip="露光とトーンマッピング、カラーグレーディング、3D LUT、トーンカーブ。このタブの数字は、比較のためにオフにしているグレーディングのセクション数です。"/>
+		<panel name="tab_look" label="ルック" tool_tip="露光とトーンマッピング、カラーグレーディング、３Ｄ ＬＵＴ、トーンカーブ。このタブの数字は、比較のためにオフにしているグレーディングのセクション数です。"/>
 		<panel name="tab_lens" label="レンズ" tool_tip="カメラとフィルムの効果：被写界深度とボケ、レンズの収差、ブルーム／グローとクロスフィルター、レンズフレア、レンズの汚れ、色収差、歪み、周辺減光、粒子、シャープネス。"/>
 		<panel name="tab_scene" label="シーン" tool_tip="描画品質：アンチエイリアス、反射、ミラー、影とアンビエントオクルージョン、パフォーマンス、プレビュー補助。"/>
 		<panel name="tab_sky" label="空" tool_tip="ワールドの自然環境を自分用に変更するデイサイクルと、自分の画面にだけ描画される空の効果。"/>

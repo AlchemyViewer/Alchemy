@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <floater name="Model Preview" title="モデルのアップロード">
 	<string name="status_parse_error">
-		エラー：DAEファイルに問題が見つかりました。－詳細につきましてはログをご確認ください。
+		エラー：ＤＡＥファイルに問題が見つかりました。－詳細につきましてはログをご確認ください。
 	</string>
 	<string name="status_bind_shape_orientation">
 		警告：バインドシェイプマトリックスは、標準のＸ軸正方向にはありません。
@@ -84,7 +84,7 @@
 
 	<!-- Warnings and info from model loader-->
 	<string name="TooManyJoint">
-		ジョイントが多すぎるためスキニングが無効化されました：[MAX]個中[JOINTS]個
+		ジョイントが多すぎるためスキニングが無効化されました：[JOINTS]個（最大[MAX]個）
 	</string>
 	<string name="UnrecognizedJoint">
 		認識できないジョイント名をリグしようとしています：[NAME]
@@ -103,10 +103,10 @@
 		テクスチャの座標データが不完全です。
 	</string>
 	<string name="PositionNaN">
-		DAEモデルから位置データを読み込み時にNaNが見つかりました。このモデルは無効です。
+		ＤＡＥモデルから位置データを読み込み時にNaNが見つかりました。このモデルは無効です。
 	</string>
 	<string name="NormalsNaN">
-		DAEモデルの法線マップ読み込み時にNaNが見つかりました。このモデルは無効です。
+		ＤＡＥモデルの法線データの読み込み時にNaNが見つかりました。このモデルは無効です。
 	</string>
 	<string name="NegativeScaleTrans">
 		負のスケールが検出されました。domInstance_geometry要素の変換はサポートされていません：[LABEL]
@@ -124,7 +124,7 @@
 		シーンを解析できませんでした。
 	</string>
 	<string name="ParsingErrorCorrupt">
-		DAEファイルでエラーが見つかりました。－ファイルが破損しているようです。
+		ＤＡＥファイルでエラーが見つかりました。－ファイルが破損しているようです。
 	</string>
 	<string name="ParsingErrorNoController">
 		コントローラーを確認できませんでした。
@@ -164,16 +164,16 @@
 		マテリアル「[MATERIAL_NAME]」のテクスチャが見つかりました：[TEXTURE_NAME]
 	</string>
 	<string name="IgnoredExtension">
-		モデルは、サポートされていない拡張子[EXT]を使用しているため、関連するマテリアルのプロパティは無視されます。
+		モデルは、サポートされていない拡張機能[EXT]を使用しているため、関連するマテリアルのプロパティは無視されます。
 	</string>
 	<string name="UnsupportedExtension">
-		モデルが読み込めません。サポートされていない拡張子：[EXT]
+		モデルが読み込めません。サポートされていない拡張機能：[EXT]
 	</string>
 	<string name="FailedToCreateTempFile">
 		埋め込まれた[TEXTURE_TYPE]テクスチャ[TEXTURE_INDEX]の一時ファイルの作成に失敗しました：[TEMP_FILE]
 	</string>
 	<string name="SkinJointsOverLimit">
-		スキン[SKIN_INDEX]は、[MAX]箇所中[JOINT_COUNT]箇所の互換ジョイントを定義しています。未使用のジョイントはモデルごとに削除されます。
+		スキン[SKIN_INDEX]は、[JOINT_COUNT]箇所の互換ジョイントを定義していますが、最大数は[MAX]箇所です。未使用のジョイントはモデルごとに削除されます。
 	</string>
 	<string name="SkinUsupportedJoints">
 		スキン[SKIN_INDEX]は、[JOINT_COUNT]箇所のジョイントを定義していますが、認識されるのは互換性がある[LEGAL_COUNT]箇所だけです。
@@ -182,7 +182,7 @@
 		スキン[SKIN_INDEX]は、[JOINT_COUNT]箇所の互換性のあるジョイントを定義していますが、そのうち[USED_COUNT]箇所のみが使用されています。
 	</string>
 	<string name="ModelTooManyJoints">
-		モデル「[MODEL_NAME]」は、[MAX]箇所中[JOINT_COUNT]箇所のジョイントを使用しています。アップロードに失敗する可能性があります。
+		モデル「[MODEL_NAME]」は、[JOINT_COUNT]箇所のジョイントを使用していますが、最大数は[MAX]箇所です。アップロードに失敗する可能性があります。
 	</string>
 	<string name="ModelSplitPrimitive">
 		プリミティブ「[MODEL_NAME]」は、頂点が多すぎるため[FACE_COUNT]個の面に分割されました。
@@ -273,7 +273,7 @@
 					<text name="first_step_name">
 						ステップ１：描画詳細度
 					</text>
-					<combo_box name="physics_lod_combo" tool_tip="実像に適用するＬｏＤを定義します。">
+					<combo_box name="physics_lod_combo" tool_tip="物理シェイプに使用するＬｏＤを指定します。">
 						<combo_item name="choose_one" label="１つを選択…"/>
 						<combo_item name="physics_high" label="高"/>
 						<combo_item name="physics_medium" label="中"/>
@@ -294,7 +294,7 @@
 						ステップ２：殻への変換（オプション）
 					</text>
 					<text name="analysis_method_label">
-						フィルモード：
+						充填モード：
 					</text>
 					<text name="hulls_per_mesh_label">
 						解像度：
@@ -306,7 +306,7 @@
 						殻あたりのメッシュ：
 					</text>
 					<text name="smooth_method_label">
-						殻あたりの頂点：
+						殻あたりの頂点数：
 					</text>
 					<text name="tolerance_label">
 						許容誤差：
@@ -382,13 +382,13 @@
 				<text name="packing_label">
 					データの格納方式：
 				</text>
-				<combo_box name="upload_packing" tool_tip="モデルのデータの格納方式です。詳細度（LOD）ごとのデータが小さいほどダウンロードウエイトが軽くなり、それによって決まるランドインパクトも下がります。「標準」は他のビューアと同じ方式です。「最小」は見た目がまったく変わりません。法線を12ビットに丸めると最大0.024度、10ビットでは最大0.096度向きがずれ、滑らかに湾曲した鏡のような面では、鋭い反射にずれが見えることがあります。">
+				<combo_box name="upload_packing" tool_tip="モデルのデータの格納方式です。詳細度（ＬｏＤ）ごとのデータが小さいほどダウンロードウエイトが軽くなり、それによって決まるランドインパクトも下がります。「標準」は他のビューアと同じ方式です。「最小」は見た目がまったく変わりません。法線を12ビットに丸めると最大0.024度、10ビットでは最大0.096度向きがずれ、滑らかに湾曲した鏡のような面では、鋭い反射にずれが見えることがあります。">
 					<combo_box.item name="standard" label="標準"/>
 					<combo_box.item name="smallest" label="最小"/>
 					<combo_box.item name="normals_12" label="最小、法線を12ビットに丸める"/>
 					<combo_box.item name="normals_10" label="最小、法線を10ビットに丸める"/>
 				</combo_box>
-				<check_box name="upload_round_weights" label="スキンのウエイトを8ビットに丸める" tool_tip="スキンのウエイトを8ビットに丸めて、リグ付きの詳細度（LOD）のデータを小さくします。頂点のずれは、影響するジョイントがそれぞれ頂点を動かす先の距離の最大0.5%です（10cm離れる場合で0.5mm）。別のメッシュに密着した衣類では、ジョイントを大きく曲げた箇所でずれが見えることがあります。「標準」以外の格納方式が必要です。"/>
+				<check_box name="upload_round_weights" label="スキンのウエイトを8ビットに丸める" tool_tip="スキンのウエイトを8ビットに丸めて、リグ付きの詳細度（ＬｏＤ）のデータを小さくします。頂点のずれは、影響するジョイントがそれぞれ頂点を動かす先の距離の最大0.5%です（10cm離れる場合で0.5mm）。別のメッシュに密着した衣類では、ジョイントを大きく曲げた箇所でずれが見えることがあります。「標準」以外の格納方式が必要です。"/>
 				<text name="pivot_label" tool_tip="バウンディングボックス内での、オブジェクトの原点（回転の中心）の位置です。パーセントでは-100と100が面、0が中心です。メートルでは中心からの距離です。">
 					ピボット：
 				</text>
@@ -502,7 +502,7 @@
 				ご注意：
 			</text>
 			<text name="warning_message">
-				メッシュモデルをアップロードする権利がありません。権利の取得方法については[[VURL]]こちらを参照してください。
+				メッシュモデルをアップロードする権利がありません。権利の取得方法については[[VURL] こちら]を参照してください。
 			</text>
 			<text name="status">
 				[STATUS]
@@ -532,10 +532,10 @@
 		</text>
 		<check_box label="エッジ" name="show_edges"/>
 		<check_box label="物理効果" name="show_physics"/>
-		<check_box label="テクスチャ数" name="show_textures"/>
+		<check_box label="テクスチャ" name="show_textures"/>
 		<check_box label="スキンのウエイト" name="show_skin_weight"/>
 		<check_box label="ジョイント位置のオーバーライド" name="show_joint_overrides"/>
-		<check_box label="ジョイント数" name="show_joint_positions"/>
+		<check_box label="ジョイント" name="show_joint_positions"/>
 		<check_box name="show_origin" label="原点"/>
 		<text name="physics_explode_label">
 			プレビュー：

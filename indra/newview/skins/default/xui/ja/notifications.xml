@@ -212,7 +212,7 @@
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="FavoritesOnLogin">
-		注意：このオプションを有効にすると、このパソコンを使うユーザーは誰でも、あなたのお気に入りの場所を見ることができるようになります。
+		注意：このオプションを有効にすると、このパソコンを使うユーザは誰でも、あなたのお気に入りの場所を見ることができるようになります。
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="AllowMultipleViewers">
@@ -349,7 +349,7 @@ L$が不足しているので、このグループに参加することができ
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="JoinGroupTrialUser">
-		申し訳ありませんが、トライアルユーザーはグループに参加できません。
+		申し訳ありませんが、トライアルユーザはグループに参加できません。
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="JoinGroupMaxGroups">
@@ -510,17 +510,17 @@ L$が不足しているので、このグループに参加することができ
 	</notification>
 	<notification name="MustHaveAccountToLogIn">
 		おっと、記入漏れがあります。
-アバターのユーザー名を入力してください。
+アバターのユーザ名を入力してください。
 
 Second Lifeに入るにはアカウントが必要です。今すぐアカウントを作成しますか？
 		<url name="url">[create_account_url]</url>
 		<usetemplate name="okcancelbuttons" notext="もう一度試す" yestext="新しいアカウントを作成"/>
 	</notification>
 	<notification name="InvalidCredentialFormat">
-		ユーザー名のフィールドにアバターのユーザー名もしくは氏名を入力してから、再度ログインする必要があります。
+		ユーザ名のフィールドにアバターのユーザ名もしくは氏名を入力してから、再度ログインする必要があります。
 	</notification>
 	<notification name="InvalidGrid">
-		「[GRID]」は、有効なグリッドIDではありません。
+		「[GRID]」は、有効なグリッドＩＤではありません。
 	</notification>
 	<notification name="InvalidLocationSLURL">
 		ログイン位置で有効なグリッドが指定されませんでした。
@@ -851,11 +851,11 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 [FILE]
 	</notification>
 	<notification name="SoundFileNotRIFF">
-		RIFF WAVEファイルとして認識されません：
+		ＲＩＦＦ ＷＡＶＥファイルとして認識されません：
 [FILE]
 	</notification>
 	<notification name="SoundFileNotPCM">
-		PCM WAVEオーディオファイルとして認識されません：
+		ＰＣＭ ＷＡＶＥオーディオファイルとして認識されません：
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidChannelCount">
@@ -871,11 +871,11 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidHeader">
-		WAVヘッダーにデータチャンクが見つかりません：
+		ＷＡＶヘッダーにデータチャンクが見つかりません：
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidChunkSize">
-		WAVファイルのチャンクサイズが間違っています：
+		ＷＡＶファイルのチャンクサイズが間違っています：
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidTooLong">
@@ -900,7 +900,7 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 [FILE]
 	</notification>
 	<notification name="CorruptedProtectedDataStore">
-		ユーザー名とパスワードを自動入力できません。これはネットワーク設定が変更された場合に起こります。
+		ユーザ名とパスワードを自動入力できません。これはネットワーク設定が変更された場合に起こります。
 
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
@@ -917,7 +917,7 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 [FILE]
 	</notification>
 	<notification name="DoNotSupportBulkAnimationUpload">
-		現在[APP_NAME]では、BVH形式のアニメーションファイルの一括アップロードはサポートされていません。
+		現在[APP_NAME]では、ＢＶＨ形式のアニメーションファイルの一括アップロードはサポートされていません。
 	</notification>
 	<notification name="RejectFriendshipRequestsModeSet">
 		受信したフレンドシップリクエストをすべて拒否するモードがオンになっています。
@@ -1058,7 +1058,7 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 	</notification>
 	<notification name="no_host">
 		テレポート目的地を見つけられません。目的地が一時的に利用できない状態か、すでに消滅している可能性があります。
-  数分後にやり直してください。
+		数分後にやり直してください。
 	</notification>
 	<notification name="no_inventory_host">
 		インベントリシステムは現在利用できません。
@@ -1207,7 +1207,7 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 	</notification>
 	<notification name="CannotJoinLandSelection">
 		土地を結合できません：
-区画を１つ以上選択する必要があります。
+区画を２つ以上選択する必要があります。
 
 両方の区画をまたいで土地を選択してください。
 	</notification>
@@ -1538,10 +1538,10 @@ Second Lifeを使ったことがない場合は、ログインする前にアカ
 		<usetemplate name="okcancelbuttons" notext="続行" yestext="アカウントを作成…"/>
 	</notification>
 	<notification name="LoginCantRemoveUsername">
-		すでに記憶されているユーザーは「私」メニューの「初期設定」＞「高度な設定」＞「記憶されたユーザー名」から削除することができます。
+		すでに記憶されているユーザは「私」メニューの「初期設定」＞「高度な設定」＞「記憶されたユーザ名」から削除することができます。
 	</notification>
 	<notification name="LoginCantRemoveCurUsername">
-		ログインしているユーザーを忘れた場合は、ログアウトする必要があります。
+		ログインしているユーザを忘れた場合は、ログアウトする必要があります。
 		<usetemplate name="okcancelbuttons" notext="キャンセル" yestext="確認しログアウト"/>
 	</notification>
 	<notification name="LoginPacketNeverReceived">
@@ -1632,7 +1632,7 @@ Second Lifeを使ったことがない場合は、ログインする前にアカ
 		<usetemplate name="okcancelbuttons" notext="キャンセル" yestext="ＯＫ"/>
 	</notification>
 	<notification name="BuyOneObjectOnly">
-		一度に１つ以上のオブジェクトを買うことはできません。オブジェクトを１つだけ選んでもう一度お試しください。
+		一度に複数のオブジェクトを買うことはできません。オブジェクトを１つだけ選んでもう一度お試しください。
 	</notification>
 	<notification name="OnlyCopyContentsOfSingleItem">
 		一度に複数のアイテムの中身をコピーできません。
@@ -1721,7 +1721,7 @@ Second Lifeを使ったことがない場合は、ログインする前にアカ
 		[AGENT]が、[ESTATE]の[LIST_TYPE]リストから削除されました。
 	</notification>
 	<notification name="CanNotChangeAppearanceUntilLoaded">
-		衣装およびシェイプが読み込まれるまでは、容姿の変更はできません。
+		衣装およびシェイプが読み込まれるまでは、外観の変更はできません。
 	</notification>
 	<notification name="UsavedWearableChanges">
 		保存されていない変更があります。
@@ -1788,8 +1788,8 @@ https://www.alchemyviewer.org/downloads
 		<usetemplate ignoretext="ブラウザを起動して、セキュリティ問題の報告方法を確認するとき" name="okcancelignore" notext="キャンセル" yestext="ＯＫ"/>
 	</notification>
 	<notification name="WebLaunchQAWiki">
-		Second Life QA（品質保証）Wikiをご覧ください。
-		<usetemplate ignoretext="ブラウザを起動して、QA Wikiを閲覧するとき" name="okcancelignore" notext="キャンセル" yestext="ＯＫ"/>
+		Second Life ＱＡ（品質保証）Wikiをご覧ください。
+		<usetemplate ignoretext="ブラウザを起動して、ＱＡ Wikiを閲覧するとき" name="okcancelignore" notext="キャンセル" yestext="ＯＫ"/>
 	</notification>
 	<notification name="WebLaunchPublicIssue">
 		Second Life Public Issue Trackerにアクセスして、バグやその他の問題を報告できます。
@@ -1921,7 +1921,7 @@ https://www.alchemyviewer.org/downloads
 		[DISPLAY_NAME]さん、
 
 現実の世界と同じく、Second Lifeでも新しい名前が浸透するには時間がかかります。
-[https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8%E3%83%99%E3%83%BC%E3%82%B9/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%8D%E3%81%A8%E8%A1%A8%E7%A4%BA%E5%90%8D-r1333/ ユーザー名と表示名]が、オブジェクトやスクリプト、検索結果などに更新されるまで、数日かかりますのでご了承ください。
+[https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8%E3%83%99%E3%83%BC%E3%82%B9/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%8D%E3%81%A8%E8%A1%A8%E7%A4%BA%E5%90%8D-r1333/ ユーザ名と表示名]が、オブジェクトやスクリプト、検索結果などに更新されるまで、数日かかりますのでご了承ください。
 	</notification>
 	<notification name="SetDisplayNameBlocked">
 		申し訳ありませんが、現在表示名は変更できません。システムエラーと思われる場合は、サポートにお問い合わせください。
@@ -2095,7 +2095,7 @@ https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83
 		<usetemplate name="okcancelbuttons" notext="キャンセル" yestext="ＯＫ"/>
 	</notification>
 	<notification name="EstateParcelAccessOverride">
-		このオプションのチェックを外すと、グリーティングの防止、プライバシーの維持、成人向けコンテンツから未成年の居住者を保護するために区画所有者が追加した制限が削除される場合があります。必要に応じて土地所有者と相談してください。
+		このオプションのチェックを外すと、グリーティングの防止、プライバシーの維持、Adult向けコンテンツから未成年の居住者を保護するために区画所有者が追加した制限が削除される場合があります。必要に応じて土地所有者と相談してください。
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="EstateParcelEnvironmentOverride">
@@ -2511,7 +2511,7 @@ https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83
 
 ⑴嫌がらせの報告の手順。居住者が、Second Life権限システムを悪用していると思われる場合（たとえば、CopyBotまたは同様のコピーツールを使用して、知的財産権を侵害していると思われる場合）は、不正使用報告を提出することができます。不正行為チームは、[SECOND_LIFE][http://secondlife.com/corporate/tos.php 利用規約]や、[http://jp.secondlife.com/corporate/cs.php コミュニティ・スタンダード]に違反する行為を調査し、適切な処罰を下します。ただし、担当チームは[SECOND_LIFE]の世界からコンテンツを削除して欲しいというリクエストには応じません。
 
-⑵ＤＣＭＡまたはコンテンツ削除プロセス。Second Lifeからコンテンツの削除をリクエストするには、[https://www.lindenlab.com/legal/intellectual-property-infringement-notification-policy ＤＣＭＡポリシー]に規定されている有効な権利侵害通知を提出する必要があります。
+⑵ＤＭＣＡまたはコンテンツ削除プロセス。Second Lifeからコンテンツの削除をリクエストするには、[https://www.lindenlab.com/legal/intellectual-property-infringement-notification-policy ＤＭＣＡポリシー]に規定されている有効な権利侵害通知を提出する必要があります。
 
 このまま嫌がらせの報告を続けたい場合は、このウィンドウを閉じて報告の送信を完了してください。特定のカテゴリ「コピーＢｏｔ及び権限の悪用」を選択する必要がある場合があります。
 
@@ -2671,7 +2671,7 @@ Webページにリンクすると、他人がこの場所に簡単にアクセ�
 	</notification>
 	<notification name="AutoWearNewClothing">
 		作成する衣装を自動的に装着しますか？
-		<usetemplate ignoretext="「容姿」を編集中に、作成する衣装を装着するとき" name="okcancelignore" notext="いいえ" yestext="はい"/>
+		<usetemplate ignoretext="「外観」を編集中に、作成する衣装を装着するとき" name="okcancelignore" notext="いいえ" yestext="はい"/>
 	</notification>
 	<notification name="NotAgeVerified">
 		訪問しようとしている場所は、１８歳以上の住人に制限されています。
@@ -3326,7 +3326,7 @@ Your L$ balance is shown in the upper-right.
 	</notification>
 	-->
 	<notification name="BuyLindenDollarSuccess">
-		お支払いただき、ありがとうございます。
+		お支払いいただき、ありがとうございます。
 
 あなたのL$残高は、処理が完了するとアップデートされます。処理に２０分以上かかった場合、お取り引きがキャンセルされることがあります。その場合は、購入金額はあなたの US$残高に追加されます。 [https://secondlife.com/my/account/?lang=ja-JP マイアカウント]の取引履歴ページで、支払状況を確認できます。
 	</notification>
@@ -3362,7 +3362,7 @@ Your L$ balance is shown in the upper-right.
 		[NAME]はインベントリを受け取り、自動的にブロックが解除されました。
 	</notification>
 	<notification name="VoiceInviteGroup">
-		[NAME]は、&lt;nolink&gt;[GROUP]&lt;/nolink&gt;のボイスチャットコールに参加しようとしています。
+		[NAME]は、&lt;nolink&gt;[GROUP]&lt;/nolink&gt;のボイスチャットコールに参加しました。
 「受け入れる」をクリックするか、断る場合は「辞退する」をクリックしてください。「ブロック」をクリックすると、この発信者をブロックします。
 		<form name="form">
 			<button name="Accept" text="受け入れる"/>
@@ -3371,7 +3371,7 @@ Your L$ balance is shown in the upper-right.
 		</form>
 	</notification>
 	<notification name="VoiceInviteAdHoc">
-		[NAME]は、会話チャットでのボイスチャットコールへ参加しようとしています。
+		[NAME]は、会話チャットでのボイスチャットコールに参加しました。
 「受け入れる」をクリックするか、断る場合は「辞退する」をクリックしてください。「ブロック」をクリックすると、この発信者をブロックします。
 		<form name="form">
 			<button name="Accept" text="受け入れる"/>
@@ -3479,10 +3479,10 @@ Your L$ balance is shown in the upper-right.
 		添付アイテムが保存されました。
 	</notification>
 	<notification name="AppearanceToXMLSaved">
-		容姿をＸＭＬ[PATH]に保存しました。
+		外観をＸＭＬ[PATH]に保存しました。
 	</notification>
 	<notification name="AppearanceToXMLFailed">
-		容姿をＸＭＬに保存できませんでした。
+		外観をＸＭＬに保存できませんでした。
 	</notification>
 	<notification name="SnapshotToComputerFailed">
 		スナップショットを[PATH]に保存できませんでした：ディスクの空き容量が不足しています。
@@ -3611,7 +3611,7 @@ Your L$ balance is shown in the upper-right.
 	</notification>
 	<notification name="AvatarRezSelfBakedUpdateNotification">
 		（作成後[EXISTENCE]秒経過）
-容姿の更新は、[TIME]秒後に送信されます。
+外観の更新は、[TIME]秒後に送信されます。
 [STATUS]
 	</notification>
 	<notification name="AvatarRezCloudNotification">
@@ -3628,11 +3628,11 @@ Your L$ balance is shown in the upper-right.
 	</notification>
 	<notification name="AvatarRezEnteredAppearanceNotification">
 		（[EXISTENCE]秒）
-アバター「[NAME]」は、容姿編集モードに入りました。
+アバター「[NAME]」は、外観編集モードに入りました。
 	</notification>
 	<notification name="AvatarRezLeftAppearanceNotification">
 		（[EXISTENCE]秒）
-アバター「[NAME]」は、容姿編集モードを解除しました。
+アバター「[NAME]」は、外観編集モードを解除しました。
 	</notification>
 	<notification name="NoConnect">
 		[PROTOCOL] [HOSTID]を使って接続できません。
@@ -3645,11 +3645,11 @@ Your L$ balance is shown in the upper-right.
 [HOSTID]
 
 音声に対して許可する必要があるポートは次のとおりです。
-TCP：80, 443
-UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
+ＴＣＰ：80, 443
+ＵＤＰ：3478, 3479, 5060, 5062, 6250, 12000-32000
 
 ネットワークとファイアウォールの設定を確認してください。
-ルーターのSIP ALG機能を無効にしてください。
+ルーターのＳＩＰ ＡＬＧ機能を無効にしてください。
 
 音声通話は利用できなくなります。
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
@@ -3772,7 +3772,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 任意の場所をクリックしてドラッグすると視界を回転させることができます。
 	</notification>
 	<notification label="表示名" name="HintDisplayName">
-		表示名（カスタマイズ可能）を設定します。ユーザー名は固有で変更できませんが、ここで追加する表示名は変更可能です。他の住人の名前の表示方法は初期設定で変更してください。
+		表示名（カスタマイズ可能）を設定します。ユーザ名は固有で変更できませんが、ここで追加する表示名は変更可能です。他の住人の名前の表示方法は初期設定で変更してください。
 	</notification>
 	<notification label="表示" name="HintView">
 		カメラの視点を変更するには、水平・垂直コントロールを使います。Escキーを押すか、移動キーを押すると、視点がリセットされます。
@@ -3822,7 +3822,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="SOCKS_BAD_CREDS">
-		ＳＯＣＫＳ　５ のユーザー名またはパスワードが正しくありません。
+		ＳＯＣＫＳ　５ のユーザ名またはパスワードが正しくありません。
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="PROXY_INVALID_HTTP_HOST">
@@ -3838,9 +3838,9 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
 	<notification name="AuthRequest">
-		「[REALM]」にある「&lt;nolink&gt;[HOST_NAME]&lt;/nolink&gt;」のサイトには、ユーザー名とパスワードが必要です。
+		「[REALM]」にある「&lt;nolink&gt;[HOST_NAME]&lt;/nolink&gt;」のサイトには、ユーザ名とパスワードが必要です。
 		<form name="form">
-			<input name="username" text="ユーザー名"/>
+			<input name="username" text="ユーザ名"/>
 			<input name="password" text="パスワード"/>
 			<button name="ok" text="送信"/>
 			<button name="cancel" text="キャンセル"/>
@@ -3883,7 +3883,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		<usetemplate name="okcancelbuttons" notext="終了しない" yestext="終了"/>
 	</notification>
 	<notification  name="NoAppearance">
-		容姿エディタは高度な操作モードでのみ利用できます。ログアウトしてモードを変更しますか？
+		外観エディタは高度な操作モードでのみ利用できます。ログアウトしてモードを変更しますか？
 		<usetemplate name="okcancelbuttons" notext="終了しない" yestext="終了"/>
 	</notification>
 	<notification  name="NoSearch">
@@ -4018,7 +4018,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		フリーズ期間が切れました。仕事に戻ってください。
 	</notification>
 	<notification name="AvatarCantFreeze">残
-		念ながら、そのユーザーをフリーズできません。
+		念ながら、そのユーザをフリーズできません。
 	</notification>
 	<notification name="NowOwnObject">
 		これで、オブジェクト[OBJECT_NAME]の所有者になりました。
@@ -4138,7 +4138,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		そのオブジェクトは、見つからないため削除できませんでした。
 	</notification>
 	<notification name="SorryCantEjectUser">
-		残念ながら、そのユーザーを追放することはできません。
+		残念ながら、そのユーザを追放することはできません。
 	</notification>
 	<notification name="RegionSezNotAHome">
 		このリージョンでは、ここにホームの位置を設定できません。
@@ -4322,7 +4322,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		[OWNER_ID]が所有しているオブジェクト「[OBJECT_NAME]」によって、あなたはテレポートされています。
 	</notification>
 	<notification name="TeleportedByObjectUnknownUser">
-		不明なユーザーが所有しているオブジェクト「[OBJECT_NAME]」によって、あなたはテレポートされています。
+		不明なユーザが所有しているオブジェクト「[OBJECT_NAME]」によって、あなたはテレポートされています。
 	</notification>
 	<notification name="StandDeniedByObject">
 		「[OBJECT_NAME]」は、この時点であなたが立つことを許可しません。
@@ -4457,7 +4457,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		アセットをアップロードできません。
 	</notification>
 	<notification name="CantTeleportCouldNotFindUser">
-		ホームをテレポートするユーザーが見つかりませんでした。
+		ホームをテレポートするユーザが見つかりませんでした。
 	</notification>
 	<notification name="GodlikeRequestFailed">
 		過剰なリクエストで失敗しました。
@@ -4511,7 +4511,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		すでに購入の認証を待機しているため、この区画を購入できません。
 	</notification>
 	<notification name="CantBuildOverflowParcel">
-		区画をオーバーフローするため、ここでオブジェクトを構築することはできません。
+		区画をオーバーフローするため、ここでオブジェクトをビルドすることはできません。
 	</notification>
 	<notification name="SelectedMultipleOwnedLand">
 		所有者の違う土地を選びました。選択する面積を小さくして、もう一度試してください。
@@ -4594,7 +4594,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		システムは、あなたのリクエストを処理できません。
 	</notification>
 	<notification name="AddPrimitiveFailure">
-		プリミティブ広告を出すには、資金が足りません。
+		プリミティブを作成するための資金が不足しています。
 	</notification>
 	<notification name="RezObjectFailure">
 		資金が足りないため、オブジェクトを作成できません。
@@ -4876,7 +4876,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 	</notification>
 	<!-- ALCHEMY BELOW THIS LINE -->
 	<notification name="DumpArchetypeSuccess">
-		容姿は、[FILE_PATH]に正常に保存されました。
+		外観は、[FILE_PATH]に正常に保存されました。
 	</notification>
 	<notification name="ConfirmRemoveSkin">
 		[SKIN]を削除してもよろしいですか？これにより、ハードディスクから完全に消去されます。
@@ -5187,7 +5187,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		保存できる自分のスニペットがありません。先に「新規」で作成するか、組み込みのスニペットを「コピー」してください。
 	</notification>
 	<notification name="ScriptStudioSnippetsTooLarge">
-		スニペットは[SIZE]バイトありますが、ノートカードに保持できるのは[LIMIT]バイトです。一部を削除するか、代わりに「XMLとして編集」で保管してください。
+		スニペットは[SIZE]バイトありますが、ノートカードに保持できるのは[LIMIT]バイトです。一部を削除するか、代わりに「ＸＭＬとして編集」で保管してください。
 	</notification>
 	<notification name="ScriptStudioSnippetsNotSaved">
 		スニペットをノートカード「[NAME]」に保存できませんでした：[REASON]。
@@ -5316,13 +5316,13 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		<usetemplate name="okcancelbuttons" yestext="ファイルを更新" notext="キャンセル"/>
 	</notification>
 	<notification name="SoftwareRenderer">
-		[APP_NAME]は[RENDERER]で描画しています。これはグラフィックカードではなくCPUで描画するため、非常に遅くなります。
+		[APP_NAME]は[RENDERER]で描画しています。これはグラフィックカードではなくＣＰＵで描画するため、非常に遅くなります。
 
 通常、これはグラフィックドライバーが読み込まれなかったことを意味します。よくある原因：
 - NVIDIAのドライバーにEGLプラットフォームライブラリがない（Waylandではegl-wayland、X11ではegl-x11）。
 - グラフィックカード用のMesaドライバーがインストールされていないか、/dev/driを開く権限がない。
-- GPUにアクセスできない仮想マシンやコンテナ、またはd3d12ドライバーのないWSL。
-		<usetemplate name="okignore" ignoretext="グラフィックがCPUで描画されているとき" yestext="ＯＫ"/>
+- ＧＰＵにアクセスできない仮想マシンやコンテナ、またはd3d12ドライバーのないWSL。
+		<usetemplate name="okignore" ignoretext="グラフィックがＣＰＵで描画されているとき" yestext="ＯＫ"/>
 	</notification>
 	<notification name="CannotDeleteSelectObjectsNoPermission">
 		「削除」を実行できません。
@@ -5344,7 +5344,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 		リージョンのテクスチャを設定できませんでした：
 地形テクスチャ[TEXTURE_NUM]に透明部分が含まれています。現在、地形テクスチャでは透明はサポートされていません。
 
-テクスチャ[TEXTURE_NUM]を不透明なRGB画像に置き換えてから、もう一度「適用」をクリックしてください。
+テクスチャ[TEXTURE_NUM]を不透明なＲＧＢ画像に置き換えてから、もう一度「適用」をクリックしてください。
 
 アルファは、alphaMode="MASK"かつdoubleSided=falseの地形マテリアル（PBR Metallic Roughness）でのみサポートされています。
 	</notification>
@@ -5362,7 +5362,7 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 	</notification>
 	<notification name="InvalidTerrainMaterialDoubleSided">
 		リージョンのマテリアルを設定できませんでした：
-地形マテリアル[MATERIAL_NUM]は両面です。現在、PBR地形では両面マテリアルはサポートされていません。
+地形マテリアル[MATERIAL_NUM]は両面です。現在、ＰＢＲ地形では両面マテリアルはサポートされていません。
 
 マテリアル[MATERIAL_NUM]をdoubleSided=falseのマテリアルに置き換えてください。
 	</notification>

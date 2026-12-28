@@ -36,7 +36,7 @@
 			<text name="media_firstinteract_label">
 				メディアの開始インタラクト：
 			</text>
-			<combo_box name="media_first_interact_combo" tool_tip="の設定は、読み込まれたメディアのうち、対象をクリックせずにインタラクションを開始できるメディアを制御します。これにより、対象をクリックする必要がなくなり、メディアに直接クリック情報が渡されるようになります。">
+			<combo_box name="media_first_interact_combo" tool_tip="この設定は、読み込まれたメディアのうち、対象をクリックせずにインタラクションを開始できるメディアを制御します。これにより、対象をクリックする必要がなくなり、メディアに直接クリック情報が渡されるようになります。">
 				<item label="無効" name="media_first_click_none"/>
 				<item label="装着しているＨＵＤのみ" name="media_first_click_hud"/>
 				<item label="自身のオブジェクト" name="media_first_click_own"/>

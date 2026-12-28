@@ -844,7 +844,7 @@ Script Studioの初期設定（「エディター」タブ）のvimrc欄にノ�
 	<floater.string name="WeightsHeadSent">プリプロセッサーのオプティマイザー適用前の計測値です。保存時は[SENT,number,1]㎅です。</floater.string>
 	<floater.string name="WeightsHeadTip">コードサイズのみで、スクリプトが実行中に作成するリストや文字列は含みません。</floater.string>
 	<floater.string name="WeightsHeadRegion">リージョン内で、このオブジェクトはすべてのスクリプト用に[RESERVED,number,0]㎅を確保しています（[WHEN]時点）。</floater.string>
-	<floater.string name="WeightsHeadRegionUrls">リージョン内で、このオブジェクトはすべてのスクリプト用に[RESERVED,number,0]㎅と[URLS]個のURLを確保しています（[WHEN]時点）。</floater.string>
+	<floater.string name="WeightsHeadRegionUrls">リージョン内で、このオブジェクトはすべてのスクリプト用に[RESERVED,number,0]㎅と[URLS]個のＵＲＬを確保しています（[WHEN]時点）。</floater.string>
 	<floater.string name="WeightsHeadRegionTip">リージョンは、オブジェクト内のすべてのスクリプトのメモリを、実際の使用量ではなく各上限値（llSetMemoryLimitで下げない限りMonoは64㎅）で数えます。</floater.string>
 	<floater.string name="ExplorerReserved">[RESERVED,number,0]㎅確保</floater.string>
 	<floater.string name="ExplorerTime">1フレームあたり[TIME] ms</floater.string>

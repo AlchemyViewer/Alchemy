@@ -83,7 +83,7 @@ Ctrlキーを押しながら、メンバー名をクリックすることで複�
 	</tab_container>
 	<panel name="members_footer">
 		<text name="static">
-			割当られた役割
+			割り当てられた役割
 		</text>
 		<text name="static2">
 			許可されたアクション
@@ -106,7 +106,7 @@ Ctrlキーを押しながら、メンバー名をクリックすることで複�
 			説明
 		</text>
 		<text name="static4">
-			割当られたメンバー
+			割り当てられたメンバー
 		</text>
 		<check_box label="明らかなメンバー" name="role_visible_in_list" tool_tip="グループ外の人が一般タブを見たときに、この役割のメンバーが表示されるかどうかを設定します。"/>
 		<text name="static5">
