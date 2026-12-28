@@ -80,9 +80,6 @@
 			<text name="ContentRating">
 				区分：
 			</text>
-			<text name="ContentRatingText">
-				Adult
-			</text>
 			<text name="Owner:">
 				所有者：
 			</text>
@@ -176,9 +173,6 @@
 			<text name="region_section_lbl">
 				リージョン名：
 			</text>
-			<text name="region_name_text">
-				EricaVille
-			</text>
 			<text name="region_landtype_lbl">
 				種類：
 			</text>
@@ -187,9 +181,6 @@
 			</text>
 			<text name="region_maturity_lbl">
 				レーティング区分：
-			</text>
-			<text name="region_maturity_text">
-				Adult
 			</text>
 			<text name="resellable_lbl">
 				再販：

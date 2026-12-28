@@ -18,7 +18,6 @@
 		<menu_item_check label="取引ログ…" name="transaction_log"/>
 		<menu_item_call label="マーケットプレイスの出品リスト…" name="MarketplaceListings"/>
 		<menu_item_call label="アカウントのダッシュボード…" name="Manage My Account"/>
-		<menu_item_call label="[Membership]" name="Membership"/>
 		<menu_item_call label="初期設定…" name="Preferences"/>
 		<menu_item_call label="ツールバーのボタン…" name="Toolbars"/>
 		<menu_item_call label="全てのコントロールを隠す" name="Hide UI" shortcut="control|shift|U"/>
@@ -546,8 +545,6 @@
 			<menu_item_check label="WindowProcのデバッグ" name="Debug WindowProc"/>
 		</menu>
 		<menu label="ＸＵＩ／色" name="XUI">
-			<menu_item_call name="XUI Studio" label="XUI Studio"/>
-			<menu_item_call name="Script Studio" label="Script Studio"/>
 			<menu_item_call label="色の設定" name="Color Settings"/>
 			<menu_item_call label="色の設定をリロード" name="Reload Color Settings"/>
 			<menu_item_call label="フォントテストを表示" name="Show Font Test"/>

@@ -21,9 +21,6 @@
 		<combo_box.item label="ローカル" name="local"/>
 		<combo_box.item label="ベイク" name="bake"/>
 	</combo_box>
-	<text name="size_lbl">
-		[DIMENSIONS]
-	</text>
 	<text name="over_limit_lbl">
 		選択されているテクスチャは[TEXDIM]です。インベントリ画像は[MINTEXDIM]以上の正方形である必要があります。
 	</text>
@@ -46,17 +43,6 @@
 	<!-- middle: bake mode -->
 	<combo_box name="l_bake_use_texture_combo_box" tool_tip="構築（ベーク）するテクスチャを選択">
 		<combo_box.item label="なし" name="None"/>
-		<combo_box.item label="BAKED_HEAD" name="BAKED_HEAD"/>
-		<combo_box.item label="BAKED_UPPER" name="BAKED_UPPER"/>
-		<combo_box.item label="BAKED_LOWER" name="BAKED_LOWER"/>
-		<combo_box.item label="BAKED_EYES" name="BAKED_EYES"/>
-		<combo_box.item label="BAKED_SKIRT" name="BAKED_SKIRT"/>
-		<combo_box.item label="BAKED_HAIR" name="BAKED_HAIR"/>
-		<combo_box.item label="BAKED_LEFTARM" name="BAKED_LEFTARM"/>
-		<combo_box.item label="BAKED_LEFTLEG" name="BAKED_LEFTLEG"/>
-		<combo_box.item label="BAKED_AUX1" name="BAKED_AUX1"/>
-		<combo_box.item label="BAKED_AUX2" name="BAKED_AUX2"/>
-		<combo_box.item label="BAKED_AUX3" name="BAKED_AUX3"/>
 	</combo_box>
 	<!-- bottom static -->
 	<button label="ＯＫ" label_selected="ＯＫ" name="Select"/>

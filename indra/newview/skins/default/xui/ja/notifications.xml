@@ -30,9 +30,6 @@
 		現在利用可能なチュートリアルはありません。
 		<usetemplate name="okbutton" yestext="ＯＫ"/>
 	</notification>
-	<notification name="GenericAlert">
-		[MESSAGE]
-	</notification>
 	<notification name="GenericAlertYesCancel">
 		[MESSAGE]
 		<usetemplate name="okcancelbuttons" notext="キャンセル" yestext="はい"/>
@@ -513,7 +510,6 @@ L$が不足しているので、このグループに参加することができ
 アバターのユーザ名を入力してください。
 
 Second Lifeに入るにはアカウントが必要です。今すぐアカウントを作成しますか？
-		<url name="url">[create_account_url]</url>
 		<usetemplate name="okcancelbuttons" notext="もう一度試す" yestext="新しいアカウントを作成"/>
 	</notification>
 	<notification name="InvalidCredentialFormat">
@@ -963,7 +959,6 @@ Second Lifeに入るにはアカウントが必要です。今すぐアカウン
 
 		フォルダ名を入力してください：
 		<form name="form">
-			<input name="message" type="text"/>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -1326,7 +1321,6 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 	<notification label="アウトフィットの名前変更" name="RenameOutfit">
 		新しいアウトフィット名：
 		<form name="form">
-			<input name="new_name">[NAME]</input>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -1334,7 +1328,6 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 	<notification label="ジェスチャーの名前変更" name="RenameGesture">
 		新しいジェスチャー名：
 		<form name="form">
-			<input name="new_name">[NAME]</input>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -1342,7 +1335,6 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 	<notification label="ランドマークの名前変更" name="RenameLandmark">
 		[NAME]の新しい名前を入力してください。
 		<form name="form">
-			<input name="new_name">[NAME]</input>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -1351,7 +1343,6 @@ https://wiki.secondlife.com/wiki/Adding_Spelling_Dictionaries
 		以下の新しい名前を入力してください：
 [NAME]
 		<form name="form">
-			<input name="new_name">[NAME]</input>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -1548,7 +1539,6 @@ Second Lifeを使ったことがない場合は、ログインする前にアカ
 		接続に時間がかかっております。お使いのインターネット接続か、[SECOND_LIFE_GRID]の問題と考えられます。
 
 インターネット接続を確認してから数分後に再接続するか、ヘルプをクリックして [SUPPORT_SITE]をご覧になるか、テレポートをクリックしてホームに移動してみてください。
-		<url name="url">https://github.com/AlchemyViewer/Alchemy/issues</url>
 		<form name="form">
 			<button name="OK" text="ＯＫ"/>
 			<button name="Help" text="ヘルプ"/>
@@ -2113,9 +2103,6 @@ https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83
 		訪問しようとしているリージョンには、成人のみアクセスできる[REGIONMATURITY]コンテンツが含まれています。
 		<url name="url">https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8%E3%83%99%E3%83%BC%E3%82%B9/%E3%83%AC%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E5%8C%BA%E5%88%86-r323/</url>
 		<usetemplate ignoretext="リージョンの横断：成人のみアクセスできるコンテンツが含まれているときの警告" name="okcancelignore" notext="閉じる" yestext="ナレッジベースを開く"/>
-	</notification>
-	<notification name="SLM_UPDATE_FOLDER">
-		[MESSAGE]
 	</notification>
 	<notification name="RegionEntryAccessBlocked_Notify">
 		訪問しようとしているリージョンには、[REGIONMATURITY]コンテンツが含まれていますが、現在の初期設定は、[REGIONMATURITY]コンテンツ除外するように設定されています。
@@ -2690,15 +2677,6 @@ Webページにリンクすると、他人がこの場所に簡単にアクセ�
 	<notification name="MissingString">
 		文字列[STRING_NAME]がstrings.xmlに含まれていません。
 	</notification>
-	<notification name="SystemMessageTip">
-		[MESSAGE]
-	</notification>
-	<notification name="ChatSystemMessageTip">
-		[MESSAGE]
-	</notification>
-	<notification name="IMSystemMessageTip">
-		[MESSAGE]
-	</notification>
 	<notification name="Cancelled">
 		取り消されました。
 	</notification>
@@ -2861,18 +2839,6 @@ Webページにリンクすると、他人がこの場所に簡単にアクセ�
 	</notification>
 	<notification name="NoContentToSearch">
 		少なくともどれか一つコンテンツの種類を選択して検索を行ってください。（General、Moderate、Adult）
-	</notification>
-	<notification name="SystemMessage">
-		[MESSAGE]
-	</notification>
-	<notification name="PaymentReceived">
-		[MESSAGE]
-	</notification>
-	<notification name="PaymentSent">
-		[MESSAGE]
-	</notification>
-	<notification name="PaymentFailure">
-		[MESSAGE]
 	</notification>
 	<!-- EventNotification couldn't be persist since server decide is it necessary to notify user about subscribed event via LLEventNotifier-->
 	<notification name="EventNotification">
@@ -3082,11 +3048,6 @@ Webページにリンクすると、他人がこの場所に簡単にアクセ�
 			<button name="Discard" text="破棄"/>
 			<button name="Mute" text="ブロック"/>
 		</form>
-	</notification>
-	<notification name="GodMessage">
-		[NAME]
-
-[MESSAGE]
 	</notification>
 	<notification name="JoinGroup">
 		[MESSAGE]
@@ -3688,10 +3649,6 @@ Your L$ balance is shown in the upper-right.
 	<notification label="マテリアルの保存" name="SaveMaterialAs">
 		このマテリアルに名前をつけてください：
 		<form name="form">
-			<input name="message" type="text">
-				[DESC]
-			</input>
-			<button name="OK" text="OK"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
 	</notification>
@@ -3952,12 +3909,6 @@ Your L$ balance is shown in the upper-right.
 		選択されたオブジェクトはナビメッシュに影響を与えます。オブジェクトをフレキシブルパスに変更すると、ナビメッシュから削除されます。
 		<usetemplate ignoretext="選択したオブジェクトをフレキシブルパスに変更する際にナビメッシュから削除されることの確認" name="okcancelignore" notext="キャンセル" yestext="ＯＫ"/>
 	</notification>
-	<global name="UnsupportedCPUAmount">
-		796
-	</global>
-	<global name="UnsupportedRAMAmount">
-		510
-	</global>
 	<global name="UnsupportedRAM">
 		－あなたのシステムメモリは、必須動作環境の条件を満たしていません。
 	</global>
@@ -4810,7 +4761,6 @@ Your L$ balance is shown in the upper-right.
 	<notification label="サブフォルダの作成" name="CreateSubfolder">
 		新しいフォルダ名：
 		<form name="form">
-			<input name="message">[DESC]</input>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -4903,7 +4853,6 @@ Your L$ balance is shown in the upper-right.
 	<notification name="RegionTrackerAdd">
 		リージョン「[REGION]」にどのラベルを使用しますか?
 		<form name="form">
-			<input name="label">[LABEL]</input>
 			<button name="OK" text="ＯＫ"/>
 			<button name="Cancel" text="キャンセル"/>
 		</form>
@@ -4913,11 +4862,6 @@ Your L$ balance is shown in the upper-right.
 	</notification>
 	<notification name="RadarAlertLeave">
 		[REGION]から[AGENT]が去りました。
-	</notification>
-	<notification name="StreamInfo">
-		[STATION]
-
-[INFO]
 	</notification>
 	<notification name="ParticleSaveChanges">
 		閉じる前にパーティクルスクリプトを注入しますか？

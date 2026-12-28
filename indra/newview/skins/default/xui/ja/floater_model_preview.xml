@@ -493,19 +493,12 @@
 					基準の殻：
 メッシュ：
 分析済み：</text>
-				<text name="physics_breakdown">
-					[PCH]
-[PM]
-[PHU]</text>
 			</panel>
 			<text name="warning_title">
 				ご注意：
 			</text>
 			<text name="warning_message">
 				メッシュモデルをアップロードする権利がありません。権利の取得方法については[[VURL] こちら]を参照してください。
-			</text>
-			<text name="status">
-				[STATUS]
 			</text>
 		</panel>
 	</panel>

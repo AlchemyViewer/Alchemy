@@ -1947,12 +1947,6 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 		ライト
 	</string>
 	<!-- keyboard -->
-	<string name="KBShift">
-		Shift
-	</string>
-	<string name="KBCtrl">
-		Ctrl
-	</string>
 	<!-- Avatar Skeleton -->
 	<string name="Chest">
 		胸部
@@ -2853,19 +2847,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	<string name="EditLandmarkNavBarMenu">
 		ランドマークを編集…
 	</string>
-	<string name="accel-mac-control">
-		⌃
-	</string>
 	<!-- menu accelerators -->
-	<string name="accel-mac-command">
-		⌘
-	</string>
-	<string name="accel-mac-option">
-		⌥
-	</string>
-	<string name="accel-mac-shift">
-		⇧
-	</string>
 	<string name="accel-win-control">
 		Ctrl＋
 	</string>
@@ -3021,9 +3003,6 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	<string name="...">
 		…
 	</string>
-	<string name="***">
-		***
-	</string>
 	<string name="(">
 		（
 	</string>
@@ -3032,9 +3011,6 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	</string>
 	<string name=".">
 		。
-	</string>
-	<string name="'">
-		'
 	</string>
 	<string name="---">
 		─
@@ -5923,9 +5899,6 @@ www.secondlife.com のウェブサイトに接続できるかご確認くださ�
 	<string name="NowPlaying">再生中：</string>
 	<string name="SimulatorFeaturesTitle">シミュレーターの機能</string>
 	<!--Minimap-->
-	<string name="MinimapToolTipMsg">
-		[AGENT][PARCEL_NAME_MSG][PARCEL_SALE_PRICE_MSG][PARCEL_SALE_AREA_MSG][PARCEL_OWNER_MSG][REGION_NAME_MSG][TOOL_TIP_HINT_MSG]
-	</string>
 	<string name="MinimapParcelSalePriceMsg">
 		価格：L$ [PRICE]（L$ [PRICE_PER_SQM]／㎡）
 	</string>

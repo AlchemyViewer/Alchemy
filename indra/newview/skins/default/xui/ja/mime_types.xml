@@ -132,11 +132,6 @@
 			Webページ（ＸＨＴＭＬ）
 		</label>
 	</mimetype>
-	<mimetype name="application/x-director">
-		<label name="application/x-director_label">
-			Macromedia Director
-		</label>
-	</mimetype>
 	<mimetype name="application/octet-stream">
 		<label name="application/octet-stream_label">
 			ストリーム
