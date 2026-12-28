@@ -19,11 +19,11 @@
 		インベントリのリンクの置換えが完了しました。
 	</string>
 	<text name="source_label">
-		置換元：
+		旧：
 	</text>
 	<inventory_link_replace_drop_target name="source_uuid_editor" tool_tip="置換えたいインベントリ内のアイテムを、ここへドラッグ・アンド・ドロップしてください。"/>
 	<text name="target_label">
-		置換先：
+		新：
 	</text>
 	<inventory_link_replace_drop_target name="target_uuid_editor" tool_tip="新しいインベントリ内のアイテムを、ここへドラッグ・アンド・ドロップしてください。"/>
 	<text name="status_text">

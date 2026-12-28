@@ -59,7 +59,7 @@
 	</text>
 	<!--rezplat-->
 	<text name="AlchemyChatCommandRezPlat_txt">
-		プラットフォームにRez（使用法：cmd size）
+		プラットフォームにRez（例：cmd size）
 	</text>
 	<slider name="AlchemyChatCommandRezPlatSize" label="幅" tool_tip="コマンドでサイズが指定されていない場合、Rezされたプラットフォームのデフォルトのサイズを指定します。"/>
 </panel>

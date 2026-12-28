@@ -34,7 +34,7 @@
 	<name_list name="banned_agent_list" tool_tip="Ctrlキーを押しながらクリックすることで複数の住人を選択できます。"/>
 	<button label="選択した住人をリストから削除" name="remove_button" tool_tip="バンリストから、選択した住人を削除します。"/>
 	<button label="住人をバン" name="ban_button"/>
-	<button label="キャンセル" name="cancel_button"/>
+	<button label="キャンセル" name="cancel_button" width="69"/>
 	<string name="GroupBulkBan">
 		グループから一括バン
 	</string>

@@ -67,7 +67,7 @@
 	<text name="time_format_textbox">
 		時刻フォーマット：
 	</text>
-	<combo_box name="time_format_combobox">
+	<combo_box name="time_format_combobox" width="95">
 		<combo_box.item name="12H" label="午後1：00"/>
 		<combo_box.item name="24H" label="13：00"/>
 	</combo_box>

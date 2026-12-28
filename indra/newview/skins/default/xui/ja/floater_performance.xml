@@ -8,10 +8,10 @@
 				フレーム／秒
 			</text>
 			<text name="fps_desc1_lbl">
-				変更が完全に反映されるまで
+				変更が反映されるまでに
 			</text>
 			<text name="fps_desc2_lbl">
-				５～１０秒程度かかります。
+				５～１０秒ほどかかります
 			</text>
 		</panel>
 	</panel>
@@ -37,7 +37,7 @@
 				近くのアバター
 			</text>
 			<text name="avatars_nearby_desc">
-				近くにいるアバターのうち、どのタイプのアバターを完全に表示するかを管理します。
+				近くのアバターをどの範囲まで完全に表示するかを管理します。
 			</text>
 		</panel>
 		<panel name="complexity_subpanel">

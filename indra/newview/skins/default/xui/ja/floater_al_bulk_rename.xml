@@ -49,7 +49,7 @@
 			</combo_box>
 		</panel>
 		<text name="format_label">
-			フォーマット：
+			書式：
 		</text>
 		<panel name="format_date_panel">
 			<text name="date_format_label">

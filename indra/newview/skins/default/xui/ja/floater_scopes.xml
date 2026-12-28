@@ -17,7 +17,7 @@
 	<floater.string name="mode_wave_luma">波形</floater.string>
 	<floater.string name="mode_wave_rgb">波形（ＲＧＢ）</floater.string>
 	<floater.string name="mode_parade">パレード</floater.string>
-	<text name="scope_layout_label" value="レイアウト"/>
+	<text name="scope_layout_label" value="配置"/>
 	<combo_box name="scope_layout" tool_tip="同時に表示するスコープの数です。各ペインを右クリックすると、表示するスコープを選択できます。ヒストグラムはフレームの各明るさにどれだけの量があるかを、波形やパレードはそれがフレームのどこにあるかを、ベクトルスコープはどんな色かを、カラーホイールで編集するのと同じ平面上に示します。複数表示しても計測のコストは増えません。すべてのスコープは、画面に表示されているかどうかにかかわらず、同じサンプルから計算されます。">
 		<combo_box.item name="single" label="1つ"/>
 		<combo_box.item name="columns" label="横に並べる"/>

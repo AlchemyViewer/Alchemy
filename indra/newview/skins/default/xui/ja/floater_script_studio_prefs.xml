@@ -114,7 +114,7 @@
 				テーマ
 			</text>
 			<combo_box name="theme" tool_tip="エディターの配色。「カスタム」では色見本で設定した色を使います"/>
-			<button name="save_theme" label="名前を付けて保存…" tool_tip="現在の色を自分のテーマとして保存します"/>
+			<button name="save_theme" label="別名保存…" tool_tip="現在の色を自分のテーマとして保存します"/>
 			<button name="restore_skin" label="スキンの色" tool_tip="すべての色をスキンの色にリセットします"/>
 			<text name="font_label">
 				フォント
@@ -248,7 +248,7 @@
 			<check_box name="preproc_addstrings" label="文字列定数を結合する" tool_tip="ＬＳＬ自体は行わない、隣接する文字列定数の結合を行います。"/>
 			<check_box name="preproc_inline" label="一度だけ呼ばれる関数をインライン展開する" tool_tip="１箇所からしか呼ばれない関数をその本体で置き換え、関数を削除します。"/>
 			<text name="defines_label">
-				すべてのスクリプト用のマクロ（1行に1つ、NAMEまたはNAME=value）：
+				全スクリプト用のマクロ（1行に1つ、NAMEまたはNAME=value）：
 			</text>
 			<text_editor name="preproc_defines" tool_tip="すべてのスクリプトの前に定義されるマクロ：DEBUGは１、VERSION=2は２になります。スクリプト内の#defineや#undefが優先されます。"/>
 		</panel>
@@ -303,7 +303,7 @@
 			<button name="snippet_delete" label="削除" tool_tip="選択したスニペットを削除します（自分のもののみ）"/>
 			<button name="snippet_to_inventory" label="インベントリに保存" tool_tip="自分のスニペット（ＬＳＬとSLua）を「ノートカード」フォルダーの新しいノートカードに保存し、保管や譲渡に使えるようにします。そのノートカードをここにドロップするとスニペットが追加されます。"/>
 			<text name="snippet_notecard_label">
-				フォローするノートカード：
+				ノートカード：
 			</text>
 			<line_editor name="snippet_notecard" label="ここにノートカードをドロップ" tool_tip="スニペットのノートカードをここにドロップしてフォローします。"/>
 			<button name="snippet_notecard_clear" label="クリア" tool_tip="ノートカードのフォローをやめます：そのスニペットは提示されなくなります。"/>
@@ -312,7 +312,7 @@
 			</text>
 			<line_editor name="snippet_name" tool_tip="「挿入」メニューと補完リストに表示される名前"/>
 			<text name="snippet_prefix_label">
-				プレフィックス：
+				接頭辞：
 			</text>
 			<line_editor name="snippet_prefix" tool_tip="このスニペットを補完候補に出すために入力する文字列"/>
 			<text name="snippet_detail_label">
@@ -323,7 +323,7 @@
 			<text name="snippet_help">
 				${1:text}、${2}、$1は順番に移動するタブストップ、$0は最後にキャレットが置かれる位置です。
 			</text>
-			<button name="snippet_xml" label="ＸＭＬとして編集…" tool_tip="スニペットのファイルをScript StudioでＸＭＬとして開きます。"/>
+			<button name="snippet_xml" label="ＸＭＬで編集…" tool_tip="スニペットのファイルをScript StudioでＸＭＬとして開きます。"/>
 		</panel>
 		<panel name="templates_tab" label="テンプレート">
 			<text name="templates_note">
@@ -337,7 +337,7 @@
 				「コード」＞「SLuaに変換」でＬＳＬスクリプトをどのように書き出すか。各選択肢は、ＬＳＬの動作とまったく同じ意味になる部分だけを変更します。ＬＳＬのまま残した部分には、SLuaでの書き方を注記します。
 			</text>
 			<text name="convert_preset_label">
-				書き出し方：
+				書き出し：
 			</text>
 			<combo_box name="convert_preset" tool_tip="ＬＳＬと同じ意味になる範囲でSLua本来の書き方にするか、llcompatとtimerイベントを使ってSLuaで可能な限りＬＳＬに近づけるか">
 				<combo_box.item name="convert_modern" label="SLua本来の書き方"/>

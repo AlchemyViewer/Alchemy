@@ -28,5 +28,5 @@ Single instance - only have one at a time, recycle it each spawn
 	</text>
 	<button label="参加" name="join_btn"/>
 	<button label="脱退" name="leave_btn"/>
-	<button label="プロフィールの表示" name="view_profile_btn"/>
+	<button label="プロフィール" name="view_profile_btn"/>
 </floater>

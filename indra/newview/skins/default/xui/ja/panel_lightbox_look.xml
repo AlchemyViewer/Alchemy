@@ -50,7 +50,7 @@
 		<accordion_tab name="atab_sec_grading" title="カラーグレーディング">
 			<accordion_tab.header_check_box name="grading_enable" tool_tip="すべてのカラーグレーディングの主スイッチ：３Ｄ ＬＵＴと、基本、ホワイトバランス、スプリットトーン、リフト／ガンマ／ゲイン、トーンカーブのすべてのコントロール。セクションごとのスイッチとは異なり、これは設定の1つで、ルックと一緒に保存されます。"/>
 			<panel name="sec_grading">
-				<text name="grading_compare_note" value="セクションの見出しのチェックボックスを外すと、確認中だけそのセクションをオフにできます。" tool_tip="セクションをオフにしても何も保存されず、ルックも変更済みになりません。Lightboxを閉じるとすべてのセクションが元に戻ります。"/>
+				<text name="grading_compare_note" value="見出しのチェックを外すと、確認中だけそのセクションをオフにできます" tool_tip="セクションをオフにしても何も保存されず、ルックも変更済みになりません。Lightboxを閉じるとすべてのセクションが元に戻ります。"/>
 				<text name="reference_label" value="参照用静止画：フレームを固定して比較します"/>
 				<button name="reference_grab" label="取得" tool_tip="現在のフレームを固定し、グレーディングを続けながら比較します。静止画はスコープが計測するのと同じ位置（すべてのポストパスの後、周辺減光と粒子の前）で取得され、周辺減光と粒子は両側に適用されるため、比較はグレードだけを対象にできます。Lightboxを閉じるかウィンドウのサイズを変えるとクリアされます。"/>
 				<button name="reference_clear" label="クリア" tool_tip="参照用静止画を破棄し、ライブ画像に戻ります"/>

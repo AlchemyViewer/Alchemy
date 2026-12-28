@@ -18,7 +18,7 @@
 			</text>
 			<check_box label="視線のターゲットを表示する" name="showlookat" tool_tip="人が見ている場所を示すクロスヘアーを有効にします。"/>
 			<text name="lookatnames" tool_tip="視線のクロスヘアにアバター名を表示するかどうかを選択します。">
-				名前のスタイル：
+				名前表示：
 			</text>
 			<combo_box name="lookatshownames_combobox">
 				<combo_box.item label="表示しない" name="None"/>
@@ -52,7 +52,7 @@
 			<check_box label="アバター名を表示" name="show_name"/>
 			<check_box label="場所を表示" name="show_location" tool_tip="リージョン名と自分の位置（下のレーティング以下のリージョンのみ）。ＲＬＶで現在地が非表示の間は送信されません。"/>
 			<text name="discord_max_maturity_label">
-				表示するリージョンのレーティング：
+				表示するレーティング：
 			</text>
 			<combo_box name="discord_max_maturity">
 				<combo_box.item name="discord_maturity_moderate" label="GeneralとModerate"/>

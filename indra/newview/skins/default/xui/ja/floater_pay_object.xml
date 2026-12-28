@@ -13,7 +13,7 @@
 		エリカシタ・モストポリゾン
 	</text>
 	<text name="object_name_label">
-		以下のオブジェクトを介して支払う：
+		経由するオブジェクト：
 	</text>
 	<icon name="icon_object" tool_tip="オブジェクト"/>
 	<text name="object_name_text">…</text>

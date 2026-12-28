@@ -23,15 +23,15 @@
 		カスタムＵＩフォント
 	</text>
 	<text name="ui_font_sansserif_label">
-		ＵＩフォント：
+		ＵＩ：
 	</text>
 	<combo_box name="ui_font_sansserif" tool_tip="ほとんどのＵＩテキストで使うSansSerifファミリーを上書きします。fonts.xmlのフォントファミリーを選ぶか、右のボックスにファイル名を入力してください。"/>
 	<text name="ui_font_monospace_label">
-		等幅フォント：
+		等幅：
 	</text>
 	<combo_box name="ui_font_monospace" tool_tip="コード／スクリプトエディターや行内の等幅テキストで使うMonospaceファミリーを上書きします。fonts.xmlのファミリーから選ぶか、ファイル名を指定してください。"/>
 	<text name="ui_font_emoji_label">
-		絵文字フォント：
+		絵文字：
 	</text>
 	<combo_box name="ui_font_emoji" tool_tip="絵文字が表示されるすべての場所（チャット、名前、ＵＩ）で使うカラー絵文字フォントを上書きします。EmojiBaseを経由するため、各チェーンのフィルターを保ったまま、絵文字を使うすべてのチェーンに反映されます。"/>
 </panel>

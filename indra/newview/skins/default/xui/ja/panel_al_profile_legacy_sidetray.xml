@@ -27,7 +27,7 @@
 			<button name="btn_chat" label="チャット" tool_tip="ＩＭを送ります"/>
 		</layout_panel>
 		<layout_panel name="btn_friend_lp">
-			<button name="btn_friend" label="フレンドに追加"/>
+			<button name="btn_friend" label="フレンド追加"/>
 		</layout_panel>
 		<layout_panel name="btn_block_lp">
 			<button name="btn_block" label="ブロック" tool_tip="このアバターをブロックします"/>

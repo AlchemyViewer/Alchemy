@@ -83,7 +83,7 @@
 		</combo_box>
 		<panel name="perms_inv">
 			<text name="perm_modify">
-				このオブジェクトは以下の条件で修正することができます。
+				このオブジェクトを以下の条件で修正できます。
 			</text>
 			<text name="Anyone can:">
 				全員：

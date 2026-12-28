@@ -1167,7 +1167,7 @@ Script Studioの初期設定（「エディター」タブ）のvimrc欄にノ�
 				<button name="explorer_open" label="開く" tool_tip="選択したスクリプトとノートカードを開きます"/>
 				<button name="explorer_start" label="開始" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトを開始します。"/>
 				<button name="explorer_stop" label="停止" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトを停止します。"/>
-				<button name="explorer_reset" label="リセット" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトをリセットします。"/>
+				<button name="explorer_reset" label="初期化" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトをリセットします。"/>
 				<button name="explorer_refresh" tool_tip="更新：オブジェクトの中身をリージョンに再度問い合わせます"/>
 			</panel>
 		</layout_panel>
@@ -1247,7 +1247,7 @@ Script Studioの初期設定（「エディター」タブ）のvimrc欄にノ�
 							</combo_box>
 							<filter_editor name="output_find" label="フィルター" tool_tip="このテキストを含むメッセージ、またはこのテキストを含む名前からのメッセージのみを表示します"/>
 							<button name="output_clear" label="クリア" tool_tip="これまでのメッセージをクリアします。フィルターはそのままです"/>
-							<button name="output_copy" label="すべてコピー" tool_tip="ペインに表示されている内容をフィルター適用後の状態でクリップボードにコピーします"/>
+							<button name="output_copy" label="全部コピー" tool_tip="ペインに表示されている内容をフィルター適用後の状態でクリップボードにコピーします"/>
 							<output_view name="output" placeholder="スクリプトがデバッグチャンネルや所有者に送ったメッセージがここに表示されます。スクリプトの名前をクリックすると開き、実行時エラーは該当行で開きます。"/>
 						</panel>
 						<panel name="search_tab" label="検索">
@@ -1303,7 +1303,7 @@ Script Studioの初期設定（「エディター」タブ）のvimrc欄にノ�
 				<layout_panel name="outline_panel">
 					<panel name="outline_pane">
 						<text name="outline_head">
-							アウトライン
+							構成
 						</text>
 						<combo_box name="outline_sort" tool_tip="シンボルをスクリプト内の順序、名前、種類で並べ替えます">
 							<combo_box.item name="outline_sort_order" label="順序"/>

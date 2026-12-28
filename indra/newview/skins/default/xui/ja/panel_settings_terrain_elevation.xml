@@ -50,7 +50,7 @@
 	<!-- southeast high-->
 	<spinner label="最高" name="height_range_spin_2"/>
 	<!-- Terrain Download/Upload/Bake buttons -->
-	<button label="ＲＡＷ地形のダウンロード…" name="download_raw_btn" tool_tip="不動産所有者のみが利用可能であり、マネージャーは利用できません。"/>
-	<button label="ＲＡＷ地形のアップロード…" name="upload_raw_btn" tool_tip="不動産所有者のみが利用可能であり、マネージャーは利用できません。"/>
+	<button label="ＲＡＷ地形ダウンロード…" name="download_raw_btn" tool_tip="不動産所有者のみが利用可能であり、マネージャーは利用できません。"/>
+	<button label="ＲＡＷ地形アップロード…" name="upload_raw_btn" tool_tip="不動産所有者のみが利用可能であり、マネージャーは利用できません。"/>
 	<button label="地形のベイク" name="bake_terrain_btn" tool_tip="現在の地形を上限／下限の中間点として設定します。"/>
 </panel>

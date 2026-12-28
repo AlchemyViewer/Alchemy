@@ -60,7 +60,7 @@
 	</text>
 	<line_editor name="estate_id" initial_value="不明"/>
 	<text name="grid_position_lbl">
-		グリッドの位置：
+		グリッド位置
 	</text>
 	<line_editor name="grid_position_x" default_text="なし"/>
 	<line_editor name="grid_position_y" default_text="なし"/>

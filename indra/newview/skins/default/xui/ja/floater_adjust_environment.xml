@@ -51,7 +51,7 @@
 						雲のスケール：
 					</text>
 					<text name="probe_ambiance_label" tool_tip="放射照度制御。0以外の場合、ＨＤＲ光源モデルが有効になります。">
-						周辺環境の反射プローブ（ＨＤＲ）：
+						環境の反射プローブ（ＨＤＲ）：
 					</text>
 					<slider name="probe_ambiance" tool_tip="環境ベースの間接照明の強度を指定します。 0の場合、ＨＤＲスケールは輝度パラメータになります。"/>
 					<text name="scene_gamma_label">
@@ -72,7 +72,7 @@
 						スケール：
 					</text>
 					<text name="glow_focus_label">
-						フォーカスのグローレベル：
+						グローの焦点：
 					</text>
 					<text name="glow_size_label">
 						グローサイズ：

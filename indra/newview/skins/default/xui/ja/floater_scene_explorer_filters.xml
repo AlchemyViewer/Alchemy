@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <floater name="scene_explorer_filters" title="シーンエクスプローラーのフィルター">
-	<text name="match_note">チェックしたすべてのフィルターに一致するオブジェクトのみを表示：</text>
+	<text name="match_note">チェックしたすべての条件に一致するものだけを表示：</text>
 	<text name="label_type">種類</text>
 	<check_box name="check_type_prim" label="プリム" tool_tip="通常のプリムのみ表示します"/>
 	<check_box name="check_type_mesh" label="メッシュ" tool_tip="メッシュオブジェクトのみ表示します"/>
@@ -35,5 +35,5 @@
 	<text name="label_heaviness">重さ</text>
 	<spinner name="min_li_spinner" label="最小ランドインパクト" tool_tip="ランドインパクトがこの値以上のリンクセットのみ表示します（0＝オフ）"/>
 	<spinner name="min_tris_spinner" label="最小三角形数" tool_tip="三角形がこの数以上のオブジェクトのみ表示します（0＝オフ）"/>
-	<button name="reset_btn" label="すべてのフィルターをリセット" tool_tip="エクスプローラーのクイックバーを含め、すべてのフィルターをクリアします"/>
+	<button name="reset_btn" label="すべてリセット" tool_tip="エクスプローラーのクイックバーを含め、すべてのフィルターをクリアします"/>
 </floater>

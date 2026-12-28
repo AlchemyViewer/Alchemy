@@ -23,11 +23,11 @@
 		位置：
 	</text>
 	<text name="select_object_label">
-		ボタンをクリックしてから、悪意のあるオブジェクトをクリック：
+		ボタンを押してから、問題のオブジェクトをクリック：
 	</text>
 	<button name="pick_btn" tool_tip="オブジェクトピッカー－報告対象のオブジェクトを選択してください。"/>
 	<text name="object_name_label">
-		オブジェクト：
+		オブジェクト
 	</text>
 	<text name="object_name">
 		うゐのおくやま　けふこえて　あさきゆめみし　ゑひもせす

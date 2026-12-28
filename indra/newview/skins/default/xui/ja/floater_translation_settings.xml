@@ -53,7 +53,7 @@
 		[https://learn.microsoft.com/ja-jp/azure/cognitive-services/translator/create-translator-resource セットアップ]
 	</text>
 	<text name="azure_api_endoint_label">
-		エンドポイント：
+		エンドポイント
 	</text>
 	<text name="azure_api_key_label">
 		Azureキー：
@@ -73,7 +73,7 @@
 		[https://cloud.google.com/translate/pricing?csw=1&amp;hl=ja 価格]｜[https://code.google.com/apis/console 統計]
 	</text>
 	<text name="deepl_api_domain_label">
-		エンドポイント：
+		エンドポイント
 	</text>
 	<combo_box name="deepl_api_domain_combo">
 		<combo_box.item label="DeepL無料版" name="global"/>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <floater name="floaterpreferencesviewadvanced" title="カメラ位置">
 	<text name="camera_offset_lbl" width="130">
-		カメラのオフセット値：
+		カメラオフセット値：
 	</text>
 	<spinner label="Ｘ" name="camera_x"/>
 	<spinner label="Ｙ" name="camera_y"/>
@@ -15,7 +15,7 @@
 	<spinner label="Ｙ" name="focus_y"/>
 	<spinner label="Ｚ" name="focus_z"/>
 	<text name="offset_scale_lbl">
-		カメラのオフセット倍率：
+		カメラオフセット倍率：
 	</text>
 	<button name="reset_offset_scale" tool_tip="カメラのオフセット倍率をデフォルトの値にリセットします。"/>
 	<text name="camera_angle_lbl">

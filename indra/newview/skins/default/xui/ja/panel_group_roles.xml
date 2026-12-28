@@ -33,7 +33,7 @@ Ctrlキーを押しながら、メンバー名をクリックすることで複�
 					<button name="member_ban" label="バン"/>
 				</layout_panel>
 				<layout_panel name="export_btn_lp">
-					<button name="export_list" label="エクスポート"/>
+					<button name="export_list" label="書き出し"/>
 				</layout_panel>
 			</layout_stack>
 		</panel>

@@ -63,7 +63,7 @@
 				区画が選択されていません。
 			</panel.string>
 			<panel.string name="time_stamp_template">
-				[year,datetime,local]年[mth,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）　[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
+				[year,datetime,local]年[month,datetime,local]月[day,datetime,local]日 [hour,datetime,local]:[min,datetime,local]:[second,datetime,local]
 			</panel.string>
 			<text name="Name:">
 				名前：
@@ -114,7 +114,7 @@
 				取得日時：
 			</text>
 			<text name="DateClaimText">
-				2006年8月15日（火曜日）　13：47：25
+				2006年12月15日 午後12:47:25
 			</text>
 			<text name="PriceLabel">
 				面積：
@@ -136,7 +136,7 @@
 			<button label="土地の放棄" name="Abandon Land..."/>
 			<button label="土地を取り戻す" name="Reclaim Land..."/>
 			<panel.string name="time_stamp_template_ampm">
-				[year,datetime,slt]年[mth,datetime,slt]月[day,datetime,slt]日（[wkday,datetime,slt]）　[ampm,datetime,slt][hour12,datetime,slt]：[min,datetime,slt]：[second,datetime,slt]
+				[year,datetime,slt]年[month,datetime,slt]月[day,datetime,slt]日 [ampm,datetime,slt][hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt]
 			</panel.string>
 		</panel>
 		<panel label="約款" name="land_covenant_panel">
@@ -180,7 +180,7 @@
 				メインランド／入植地
 			</text>
 			<text name="region_maturity_lbl">
-				レーティング区分：
+				レーティング：
 			</text>
 			<text name="resellable_lbl">
 				再販：

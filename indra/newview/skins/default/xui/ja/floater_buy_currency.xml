@@ -49,7 +49,7 @@
 				[https://accounts.secondlife.com/billing_information/?lang=ja-JP 支払い情報]｜[https://www.secondlife.com/my/lindex/buy.php?lang=ja-JP L$の購入]
 			</text>
 			<text name="exchange_rate_note">
-				金額を再入力して、最新の為替レートを確認してください。
+				再入力すると最新の為替レートを確認できます。
 			</text>
 			<text name="purchase_warning_repurchase">
 				L$を受け取ったら、

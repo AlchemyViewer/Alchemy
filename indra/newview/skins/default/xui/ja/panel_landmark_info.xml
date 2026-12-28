@@ -16,7 +16,7 @@
 		この位置の情報は、アクセス制限のためご利用いただけません。許可については区画所有者にお問い合わせください。
 	</string>
 	<string name="acquired_date">
-		[year,datetime,local]年[mth,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
+		[year,datetime,local]年[month,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
 	</string>
 	<button name="back_btn" tool_tip="戻る"/>
 	<text name="title" value="場所のプロフィール"/>
@@ -48,6 +48,6 @@
 		</panel>
 	</scroll_container>
 	<string name="acquired_date_ampm">
-		[year,datetime,slt]年[mth,datetime,slt]月[day,datetime,slt]日（[wkday,datetime,slt]）　[ampm,datetime,slt][hour12,datetime,slt]：[min,datetime,slt]：[second,datetime,slt]
+		[year,datetime,slt]年[month,datetime,slt]月[day,datetime,slt]日（[wkday,datetime,slt]）　[ampm,datetime,slt][hour12,datetime,slt]：[min,datetime,slt]：[second,datetime,slt]
 	</string>
 </panel>

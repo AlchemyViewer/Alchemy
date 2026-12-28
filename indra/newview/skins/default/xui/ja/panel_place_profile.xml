@@ -38,7 +38,7 @@
 		この場所の情報は、アクセス制限のためご利用いただけません。許可については区画所有者にお問い合わせください。
 	</string>
 	<string name="acquired_date">
-		[year,datetime,local]年[mth,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）　[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
+		[year,datetime,local]年[month,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）　[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
 	</string>
 	<button name="back_btn" tool_tip="戻る"/>
 	<text name="title" value="場所のプロフィール"/>
@@ -66,11 +66,11 @@
 						<text name="push_value" value="オフ"/>
 						<text name="build_label" value="ビルド："/>
 						<text name="build_value" value="オン"/>
-						<text name="scripts_label" value="スクリプト実行："/>
+						<text name="scripts_label" value="スクリプト："/>
 						<text name="scripts_value" value="オン"/>
 						<text name="damage_label" value="ダメージ："/>
 						<text name="damage_value" value="オフ"/>
-						<text name="see_avatars_label" value="アバターの表示："/>
+						<text name="see_avatars_label" value="アバター表示："/>
 						<text name="see_avatars_value" value="オフ"/>
 						<button label="土地情報" name="about_land_btn"/>
 					</panel>
@@ -94,7 +94,7 @@
 				<accordion_tab name="estate_information_tab" title="不動産">
 					<panel name="estate_information_panel">
 						<text name="estate_name_label" value="不動産名："/>
-						<text name="estate_rating_label" value="レーティング："/>
+						<text name="estate_rating_label" value="レーティング"/>
 						<text name="estate_owner_label" value="所有者："/>
 						<text name="estate_owner" value="長い所有者の名前をテスト"/>
 						<text name="covenant_label" value="約款："/>
@@ -117,6 +117,6 @@
 		</panel>
 	</scroll_container>
 	<string name="acquired_date_ampm">
-		[year,datetime,local]年[mth,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）[ampm,datetime,local][hour12,datetime,local]：[min,datetime,local]：[second,datetime,local]
+		[year,datetime,local]年[month,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）[ampm,datetime,local][hour12,datetime,local]：[min,datetime,local]：[second,datetime,local]
 	</string>
 </panel>

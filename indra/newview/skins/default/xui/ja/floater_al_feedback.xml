@@ -83,7 +83,7 @@
 	<button name="retake_btn" label="撮り直す" tool_tip="このウィンドウをどけて、スクリーンショットを撮り直します"/>
 	<button name="view_screenshot_btn" label="表示" tool_tip="スクリーンショット全体を表示します"/>
 	<text name="screenshot_shows">
-		開いているウィンドウ（ＩＭを含む）も写ります。
+		ＩＭなどの開いているウィンドウも写ります。
 	</text>
 	<check_box name="session_log_check" label="今回のセッションのログ"/>
 	<button name="view_session_log_btn" label="表示" tool_tip="今回のセッションのログで送られる内容を表示します"/>

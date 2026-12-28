@@ -23,5 +23,5 @@
 	</scroll_list>
 	<button label="追加…" name="btn_add"/>
 	<button label="削除" name="btn_remove"/>
-	<button label="プロフィール…" name="btn_profile"/>
+	<button label="詳細…" name="btn_profile"/>
 </panel>

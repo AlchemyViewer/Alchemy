@@ -36,7 +36,7 @@
 			<text name="media_firstinteract_label">
 				メディアの開始インタラクト：
 			</text>
-			<combo_box name="media_first_interact_combo" tool_tip="この設定は、読み込まれたメディアのうち、対象をクリックせずにインタラクションを開始できるメディアを制御します。これにより、対象をクリックする必要がなくなり、メディアに直接クリック情報が渡されるようになります。">
+			<combo_box name="media_first_interact_combo" tool_tip="この設定は、読み込まれたメディアのうち、対象をクリックせずにインタラクションを開始できるメディアを制御します。これにより、対象をクリックする必要がなくなり、メディアに直接クリック情報が渡されるようになります。" width="190">
 				<item label="無効" name="media_first_click_none"/>
 				<item label="装着しているＨＵＤのみ" name="media_first_click_hud"/>
 				<item label="自身のオブジェクト" name="media_first_click_own"/>
@@ -47,7 +47,7 @@
 				<item label="すべてのＭＯＡＰ" name="media_first_click_all"/>
 			</combo_box>
 			<check_box name="media_show_on_others_btn" tool_tip="ここのチェックを外すと、近くにいる他のアバターに取り付けられたメディアを非表示にします。" label="近くのアバターのメディアを自動再生"/>
-			<check_box name="media_huds_autoplay" tool_tip="チェックを外すと、ＨＵＤは標準のメディア自動再生設定に従います。" label="ＨＵＤに装着されたメディアを自動再生する"/>
+			<check_box name="media_huds_autoplay" tool_tip="チェックを外すと、ＨＵＤは標準のメディア自動再生設定に従います。" label="ＨＵＤのメディアを自動再生"/>
 			<check_box name="gesture_audio_play_btn" tool_tip="ジェスチャーからのサウンドを聞くにはこれを選択します。" label="ジェスチャーのサウンドを再生する"/>
 			<combo_box name="media_ear_location_combo">
 				<item label="アバターの位置" name="avatar_position"/>
@@ -58,7 +58,7 @@
 			</text>
 			<combo_box name="audio_output_device_combo" tool_tip="特定のオーディオ出力デバイスを選択します。すぐに適用され（オーディオの再起動中は一瞬無音になります）、次回の起動用にも保存されます。"/>
 			<text name="audio_reverb_label">
-				リバーブのプリセット：
+				リバーブの種類：
 			</text>
 			<combo_box name="audio_reverb_combo" tool_tip="使用中のオーディオバックエンドが適用するI3DL2リバーブのプリセット。すぐに適用されます。">
 				<item name="reverb_default" label="デフォルト"/>

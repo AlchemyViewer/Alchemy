@@ -21,7 +21,7 @@
 				１．価格の設定：
 			</text>
 			<text name="price_text">
-				適正と思われる価格を入力してください。
+				適正な価格を入力してください
 			</text>
 			<text name="price_per_m">
 				（1㎡あたりL$ [PER_METER]）

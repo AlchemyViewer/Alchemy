@@ -5,7 +5,7 @@
 	</text>
 	<check_box label="L$使用時" name="notify_money_spend_checkbox"/>
 	<check_box label="フレンドのログイン状態変化時" name="friends_online_notify_checkbox"/>
-	<check_box label="近くのチャットで" name="friends_online_notify_checkbox_chat"/>
+	<check_box label="チャットに表示" name="friends_online_notify_checkbox_chat"/>
 	<check_box label="L$入手時" name="notify_money_received_checkbox"/>
 	<text name="show_label">
 		常に表示するメッセージ：
@@ -13,6 +13,6 @@
 	<text name="dont_show_label">
 		表示しないメッセージ：
 	</text>
-	<check_box name="music_stream_title" label="音楽ストリームのタイトルが変わったとき"/>
-	<check_box name="music_stream_title_checkbox_chat" label="近くのチャットに表示"/>
+	<check_box name="music_stream_title" label="音楽ストリームの曲名変更時"/>
+	<check_box name="music_stream_title_checkbox_chat" label="チャットに表示"/>
 </panel>

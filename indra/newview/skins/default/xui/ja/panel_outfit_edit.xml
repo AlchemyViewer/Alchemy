@@ -17,7 +17,7 @@
 	<string name="Filter.Clothing" value="衣装"/>
 	<string name="Filter.Bodyparts" value="身体部位"/>
 	<string name="replace_body_part" value="クリックして既存のシェイプと置き換える"/>
-	<text name="title" value="アウトフィットのパーツを編集"/>
+	<text name="title" value="アウトフィットパーツ編集"/>
 	<!-- "HEADER WITH ICON, STATUS TEXT AND OUTFIT NAME" -->
 	<panel name="header_panel">
 		<panel name="outfit_name_and_status">

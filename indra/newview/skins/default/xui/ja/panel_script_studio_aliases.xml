@@ -14,7 +14,7 @@
 	<panel.string name="NameTaken">「[NAME]」はすでにエイリアスです。</panel.string>
 	<panel.string name="NameBad">エイリアスの名前には英字、数字、- _ . を使えます。selfや、sl-で始まる名前は使えません。</panel.string>
 	<text name="aliases_label" tool_tip="SLuaスクリプトは、エイリアスを通じてディスク上のライブラリにアクセスします：.luaurcがエイリアスを指定していない場合、require(&quot;@name/module&quot;)はエイリアスのフォルダーからmoduleを読み込みます。オブジェクト内のスクリプトがディスク上のライブラリにアクセスできるのはこの方法だけです。">
-		SLuaのエイリアス：require("@name/x")はフォルダーからxを読み込みます
+		SLuaエイリアス：require("@name/x")でフォルダーのxを読む
 	</text>
 	<pane_list name="aliases" tool_tip="各エイリアスの名前とそのフォルダー：ディスク上のもの、またはここにドロップしたインベントリのもの"/>
 	<button name="add_alias" label="追加…" tool_tip="フォルダー自身の名前でフォルダーをエイリアスにします"/>

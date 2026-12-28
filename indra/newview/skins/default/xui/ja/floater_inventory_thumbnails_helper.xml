@@ -9,5 +9,5 @@
 	<button label="インベントリからテクスチャをペースト" name="paste_textures_btn"/>
 	<button label="サムネイルを書く" name="write_thumbnails_btn"/>
 	<button label="サムネイルがないアイテムをログに出力" name="log_missing_thumbnails_btn"/>
-	<button label="ペースとしたアイテムのサムネイルをクリア" name="clear_thumbnails_btn"/>
+	<button label="貼り付けたアイテムのサムネイルを消去" name="clear_thumbnails_btn"/>
 </floater>

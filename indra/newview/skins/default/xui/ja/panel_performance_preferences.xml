@@ -12,7 +12,7 @@
 		品質と速度
 	</text>
 	<text name="fastest_lbl">
-		距離と速度
+		最速
 	</text>
 	<text name="best_quality_lbl">
 		最高品位
@@ -53,14 +53,14 @@
 		水面
 	</text>
 	<text name="water_desc" width="440">
-		水面の透明効果を減らしたり切ると、フレームレートが向上するかもしれません。
+		水面の透明効果を減らしたり切ると、フレームレートが向上するかもしれません
 	</text>
 	<check_box label="透明な水" name="TransparentWater"/>
 	<text name="photo_lbl">
 		写真
 	</text>
 	<text name="photo_desc" width="460">
-		詳細度を最大にすると撮影に適した画像になりますが、フレームレートが下がります。
+		詳細度を最大にすると撮影に適した画像になりますが、フレームレートが下がります
 	</text>
 	<spinner label="距離の詳細：" name="render_volume_lod"/>
 	<text name="photo_dist_det_desc">

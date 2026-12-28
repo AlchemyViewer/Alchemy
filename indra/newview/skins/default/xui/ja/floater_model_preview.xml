@@ -300,13 +300,10 @@
 						解像度：
 					</text>
 					<text name="hulls_label">
-						メッシュごとの凸包数：
-					</text>
-					<text name="quality_label">
-						殻あたりのメッシュ：
+						凸包数：
 					</text>
 					<text name="smooth_method_label">
-						殻あたりの頂点数：
+						殻の頂点数：
 					</text>
 					<text name="tolerance_label">
 						許容誤差：
@@ -370,7 +367,7 @@
 			<!-- MODIFIERS PANEL -->
 			<panel label="アップロードオプション" name="modifiers_panel">
 				<text name="scale_label" width="160">
-					スケール（1＝拡大縮小なし）：
+					スケール（1＝等倍）：
 				</text>
 				<text name="dimensions_label">
 					サイズ：
@@ -390,7 +387,7 @@
 				</combo_box>
 				<check_box name="upload_round_weights" label="スキンのウエイトを8ビットに丸める" tool_tip="スキンのウエイトを8ビットに丸めて、リグ付きの詳細度（ＬｏＤ）のデータを小さくします。頂点のずれは、影響するジョイントがそれぞれ頂点を動かす先の距離の最大0.5%です（10cm離れる場合で0.5mm）。別のメッシュに密着した衣類では、ジョイントを大きく曲げた箇所でずれが見えることがあります。「標準」以外の格納方式が必要です。"/>
 				<text name="pivot_label" tool_tip="バウンディングボックス内での、オブジェクトの原点（回転の中心）の位置です。パーセントでは-100と100が面、0が中心です。メートルでは中心からの距離です。">
-					ピボット：
+					ピボット
 				</text>
 				<radio_group name="pivot_mode">
 					<radio_item name="pivot_mode_file" label="ファイルの設定" tool_tip="Blenderのオブジェクトの原点など、ファイルに記録された各モデルの原点を使用します。原点がボックスの外にあるモデルは、中心のままになります。"/>
@@ -403,7 +400,7 @@
 				<check_box label="ジョイント位置を含める" name="upload_joints"/>
 				<check_box label="スケールをロック" name="lock_scale_if_joint_position"/>
 				<text name="pelvis_offset_label">
-					Ｚオフセット（アバターの上下調整）：
+					Ｚオフセット（上下調整）：
 				</text>
 				<text name="skin_too_many_joints">
 					スキンされたジョイントが多すぎます。
@@ -495,7 +492,7 @@
 分析済み：</text>
 			</panel>
 			<text name="warning_title">
-				ご注意：
+				注意：
 			</text>
 			<text name="warning_message">
 				メッシュモデルをアップロードする権利がありません。権利の取得方法については[[VURL] こちら]を参照してください。

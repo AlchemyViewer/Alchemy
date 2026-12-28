@@ -99,7 +99,7 @@
 	<panel.string name="cmd_column_select_down">矩形選択を下に広げる</panel.string>
 	<panel.string name="cmd_previous_misspelling">前のスペルミス</panel.string>
 	<text name="preset_label">
-		キー割り当て：
+		割り当て：
 	</text>
 	<combo_box name="preset" tool_tip="他のエディターの標準のキー割り当てを使います。自分で変更したキーはその上に引き続き適用されます。"/>
 	<line_editor name="filter" label="コマンドまたはキーで絞り込む" tool_tip="名前またはキーにこのテキストを含むコマンドのみを表示します"/>
