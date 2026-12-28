@@ -7,7 +7,6 @@
 最高金額を支払った広告がリストのトップに掲載され、検索で上位に表示されます。
 	</text>
 	<text name="price_text">広告掲載料：</text>
-	<text name="price_symbol">L$ </text>
 	<button label="ＯＫ" name="set_price_btn"/>
 	<button label="キャンセル" name="cancel_btn"/>
 </floater>

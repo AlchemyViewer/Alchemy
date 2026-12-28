@@ -4,15 +4,15 @@
 		カメラのプリセット
 	</text>
 	<text name="camera_offset_lbl">
-		カメラのオフセット：
+		カメラオフセット
 	</text>
 	<button name="reset_offset_rear" tool_tip="カメラのオフセットをデフォルト値にリセットします"/>
 	<text name="focus_offset_lbl">
-		焦点のオフセット：
+		焦点オフセット
 	</text>
 	<button name="reset_focus_offset" tool_tip="焦点のオフセットをデフォルト値にリセットします"/>
 	<text name="offset_scale_lbl">
-		カメラのオフセットの倍率：
+		カメラオフセット倍率：
 	</text>
 	<button name="reset_offset_scale" tool_tip="オフセットの倍率をデフォルト値にリセットします"/>
 	<text name="camera_angle_lbl">

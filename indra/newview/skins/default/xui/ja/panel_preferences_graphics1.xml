@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <panel label="グラフィック" name="Display panel">
 	<text name="preset_label">
-		使用中のプリセット：
+		プリセット：
 	</text>
 	<text name="preset_text">
 		（なし）
@@ -33,9 +33,6 @@
 		ｍ
 	</text>
 	<slider name="IndirectMaxNonImpostors" label="アニメーションさせる最大アバター数："/>
-	<text name="IndirectMaxNonImpostorsText">
-		0
-	</text>
 	<button label="自動調整設定" name="AutoAdjustmentsButton"/>
 	<text name="AvatarComplexityModeLabel">
 		アバターの描画設定：
@@ -46,9 +43,6 @@
 		<combo_box.item label="フレンドのみ描画" name="2"/>
 	</combo_box>
 	<slider label="アバターの最大複雑度：" name="IndirectMaxComplexity" tool_tip="どの程度の複雑度で他のアバターをJellyDollとして描画するを設定します。"/>
-	<text name="IndirectMaxComplexityText">
-		0
-	</text>
 	<button label="例外…" name="RenderExceptionsButton"/>
 	<slider label="ブライトネス（露光）:" name="RenderExposure"/>
 	<!-- End of Basic Settings block -->

@@ -16,14 +16,14 @@
 	<check_box name="DoubleClickAttachmentAddCheck" label="ダブルクリックでアタッチメントを追加する"/>
 	<check_box name="DoubleClickWearableAddCheck" label="ダブルクリックで着用物を追加する"/>
 	<text name="Appearance Editor">
-		容姿の編集：
+		外観の編集：
 	</text>
 	<check_box name="AlchemyAppearanceShowHints" label="着用物の編集画面に視覚的なヒントを表示する" tool_tip="変更中のアバターの部位を示す視覚的なヒントの表示を切り替えます。"/>
 	<text name="SecurityText">
 		セキュリティ：
 	</text>
 	<check_box name="AlchemyDisableClickToSit" label="左クリックでオブジェクトに座れないようにする"/>
-	<check_box name="ScriptsCanShowUI" label="スクリプトによるマップUIの表示を許可（llMapDestination）"/>
+	<check_box name="ScriptsCanShowUI" label="スクリプトによるマップＵＩの表示を許可（llMapDestination）"/>
 	<text name="inworld_typing_rg_label" value="オブジェクトの権限を取り消すタイミング："/>
 	<radio_group name="revoke_perms_radio">
 		<radio_item name="None" label="しない"/>

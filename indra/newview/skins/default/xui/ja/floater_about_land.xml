@@ -63,7 +63,7 @@
 				区画が選択されていません。
 			</panel.string>
 			<panel.string name="time_stamp_template">
-				[year,datetime,local]年[mth,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）　[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
+				[year,datetime,local]年[month,datetime,local]月[day,datetime,local]日 [hour,datetime,local]:[min,datetime,local]:[second,datetime,local]
 			</panel.string>
 			<text name="Name:">
 				名前：
@@ -79,9 +79,6 @@
 			</text>
 			<text name="ContentRating">
 				区分：
-			</text>
-			<text name="ContentRatingText">
-				Adult
 			</text>
 			<text name="Owner:">
 				所有者：
@@ -117,7 +114,7 @@
 				取得日時：
 			</text>
 			<text name="DateClaimText">
-				2006年8月15日（火曜日）　13：47：25
+				2006年12月15日 午後12:47:25
 			</text>
 			<text name="PriceLabel">
 				面積：
@@ -139,7 +136,7 @@
 			<button label="土地の放棄" name="Abandon Land..."/>
 			<button label="土地を取り戻す" name="Reclaim Land..."/>
 			<panel.string name="time_stamp_template_ampm">
-				[year,datetime,slt]年[mth,datetime,slt]月[day,datetime,slt]日（[wkday,datetime,slt]）　[ampm,datetime,slt][hour12,datetime,slt]：[min,datetime,slt]：[second,datetime,slt]
+				[year,datetime,slt]年[month,datetime,slt]月[day,datetime,slt]日 [ampm,datetime,slt][hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt]
 			</panel.string>
 		</panel>
 		<panel label="約款" name="land_covenant_panel">
@@ -176,9 +173,6 @@
 			<text name="region_section_lbl">
 				リージョン名：
 			</text>
-			<text name="region_name_text">
-				EricaVille
-			</text>
 			<text name="region_landtype_lbl">
 				種類：
 			</text>
@@ -186,10 +180,7 @@
 				メインランド／入植地
 			</text>
 			<text name="region_maturity_lbl">
-				レーティング区分：
-			</text>
-			<text name="region_maturity_text">
-				Adult
+				レーティング：
 			</text>
 			<text name="resellable_lbl">
 				再販：
@@ -257,7 +248,7 @@
 			<button label="表示" label_selected="表示" name="ShowOther"/>
 			<button label="返却" name="ReturnOther..." tool_tip="オブジェクトを所有者に返却します。"/>
 			<text name="Selected / sat upon:">
-				選択済み／決定済み：
+				選択済み／座っている：
 			</text>
 			<text name="selected_objects_text" width="64">
 				[COUNT]個
@@ -456,7 +447,7 @@
 					<text label="常に許可" name="AllowedText">
 						常に許可（全[MAX]人中[COUNT]人）
 					</text>
-					<name_list name="AccessList" tool_tip="（全[MAX]人中[COUNT]人）"/>
+					<name_list name="AccessList" tool_tip="（全[MAX]人中[LISTED]人）"/>
 					<button label="追加" name="add_allowed"/>
 					<button label="削除" label_selected="削除" name="remove_allowed"/>
 				</layout_panel>
@@ -464,7 +455,7 @@
 					<text label="バン" name="BanCheck">
 						バンした人物（全[MAX]人中[COUNT]人）
 					</text>
-					<name_list name="BannedList" tool_tip="（全[MAX]人中[COUNT]人）">
+					<name_list name="BannedList" tool_tip="（全[MAX]人中[LISTED]人）">
 						<columns label="名前" name="name"/>
 						<columns label="期間" name="duration"/>
 					</name_list>

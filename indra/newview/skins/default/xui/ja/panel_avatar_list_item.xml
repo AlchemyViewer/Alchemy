@@ -34,9 +34,9 @@
 	<icon name="permission_online_theirs_icon" tool_tip="あなたは、このフレンドがオンラインになったことを知ることができます。"/>
 	<icon name="permission_map_theirs_icon" tool_tip="あなたは、このフレンドのいる場所をマップから確認することができます。"/>
 	<icon name="permission_edit_theirs_icon" tool_tip="あなたは、このフレンドのオブジェクトを編集することができます。"/>
-	<button name="permission_edit_mine_icon" tool_tip="このフレンドに、あなたのオブジェクトを編集・削除・取得することができるようにします。"/>
-	<button name="permission_map_icon" tool_tip="このフレンドに、あなたのいる場所をマップから確認することができるようにします。"/>
-	<button name="permission_online_icon" tool_tip="このフレンドに、あなたがオンラインになったことを知ることができるようにします。"/>
+	<button name="permission_edit_mine_icon" tool_tip="このフレンドは、あなたのオブジェクトを編集・削除・取得することができます。"/>
+	<button name="permission_map_icon" tool_tip="このフレンドは、あなたのいる場所をマップから確認することができます。"/>
+	<button name="permission_online_icon" tool_tip="このフレンドは、あなたがオンラインかどうかを確認することができます。"/>
 	<button name="info_btn" tool_tip="詳細を表示します。"/>
 	<button name="profile_btn" tool_tip="プロフィールを閲覧します。"/>
 	<text name="text_field" value="0秒"/>

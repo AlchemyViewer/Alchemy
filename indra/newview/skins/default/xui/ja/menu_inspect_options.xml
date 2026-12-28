@@ -16,5 +16,5 @@
 	<menu_item_check name="scripts" label="スクリプト"/>
 	<menu_item_check name="lightglow" label="ライト／グロー"/>
 	<menu_item_check name="media" label="メディア"/>
-	<menu_item_check name="alphapbr" label="アルファ／PBR"/>
+	<menu_item_check name="alphapbr" label="アルファ／ＰＢＲ"/>
 </toggleable_menu>

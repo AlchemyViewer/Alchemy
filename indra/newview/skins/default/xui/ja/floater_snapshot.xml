@@ -43,7 +43,7 @@
 	<button label="リフレッシュ" name="new_snapshot_btn"/>
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
-			キャプチャーオプション：
+			キャプチャー：
 		</text>
 		<combo_box label="画像レイヤー" name="layer_types">
 			<combo_box.item label="カラー" name="Colors"/>
@@ -57,16 +57,16 @@
 		<check_box label="自動リフレッシュ" name="auto_snapshot_check"/>
 		<check_box label="ポストプロセッシングなし" name="no_post_check"/>
 		<text name="filter_list_label">
-			フィルタ：
+			フィルタ
 		</text>
 		<combo_box name="filters_combobox" tool_tip="画像フィルタ">
 			<combo_box.item label="フィルタなし" name="NoFilter"/>
 		</combo_box>
 		<check_box name="cutout_check" label="切り抜き" tool_tip="選択したアバターまたはオブジェクトだけを描画します。それ以外はピッカーの横の色で塗りつぶされます（アルファが0なら透明）。これがオンの間は「スナップショットをディスクに保存」も切り抜きになります。"/>
 		<button name="cutout_pick_btn" tool_tip="切り抜く対象を選択します：これをクリックしてから、アバターまたはオブジェクトをクリックしてください。装着物をクリックすると、それを身に着けている人が選択されます。Escでキャンセルします。"/>
-		<color_swatch name="cutout_fill_swatch" tool_tip="被写体以外を塗りつぶす色。アルファ0では透明になります。JPEG、BMP、ポストカードは透明に対応していないため、単色で塗りつぶされます。"/>
+		<color_swatch name="cutout_fill_swatch" tool_tip="被写体以外を塗りつぶす色。アルファ0では透明になります。ＪＰＥＧ、ＢＭＰ、ポストカードは透明に対応していないため、単色で塗りつぶされます。"/>
 		<text name="cutout_target_text">
-			何も選択されていません
+			選択なし
 		</text>
 		<check_box name="cutout_seated_check" label="座っているアバターを含める" tool_tip="オブジェクトを切り抜くとき、その上に座っているアバターと、その装着物も含めます。"/>
 	</panel>

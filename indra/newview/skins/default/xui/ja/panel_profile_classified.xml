@@ -34,7 +34,7 @@
 		<layout_panel name="scroll_layout_panel">
 			<scroll_container name="profile_scroll">
 				<panel name="info_scroll_content_panel">
-					<icon name="edit_icon" tool_tip="クリックして画像を選択"/>
+					<icon name="edit_icon" tool_tip="クリックして画像を選択します。"/>
 					<layout_stack name="info_panel">
 						<layout_panel name="main_info_panel">
 							<text_editor name="classified_name">
@@ -50,7 +50,7 @@
 							<text_editor name="creation_date" tool_tip="制作日" value="［日付］"/>
 							<text name="price_for_listing_label" value="掲載料："/>
 							<text_editor name="price_for_listing" tool_tip="掲載料を入力します。">
-								［価格］
+								[PRICE]
 							</text_editor>
 						</layout_panel>
 						<layout_panel name="clickthrough_layout_panel">
@@ -106,9 +106,6 @@
 		</layout_panel>
 		<layout_panel name="publish_layout_panel">
 			<layout_stack name="publish_stack">
-				<layout_panel name="save_btn_lp">
-					<button name="save_changes_btn" label="[LABEL]"/>
-				</layout_panel>
 				<layout_panel name="cancel_btn_lp">
 					<button label="キャンセル" name="cancel_btn"/>
 				</layout_panel>

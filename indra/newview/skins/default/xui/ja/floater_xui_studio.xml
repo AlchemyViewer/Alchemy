@@ -319,7 +319,7 @@
 		</menu>
 	</menu_bar>
 	<text name="skin_label">スキン</text>
-	<combo_box name="skin_combo" tool_tip="プレビューを構築するスキン。スキン独自のファイルはデフォルトのファイルに重ねられるため、キャンバスに表示されるのはそのスキンのユーザーが見るものです。"/>
+	<combo_box name="skin_combo" tool_tip="プレビューを構築するスキン。スキン独自のファイルはデフォルトのファイルに重ねられるため、キャンバスに表示されるのはそのスキンのユーザが見るものです。"/>
 	<text name="language_label">言語</text>
 	<combo_box name="language_combo" tool_tip="プレビューを構築する言語。言語のファイルはベースのファイルに重ねられるため、キャンバスに表示されるのはその言語の利用者が見るものです。"/>
 	<button name="library_btn" label="ライブラリ" tool_tip="ファイルに書けるすべてのタグと、それぞれについてスキーマが把握していること、そして確認用に構築した見本（Ctrl+Shift+L）"/>
@@ -534,7 +534,7 @@
 								<layout_panel name="channel_head">
 									<text name="channel_label">応答</text>
 									<combo_box name="channel_response" tool_tip="選択した通知のフォームが宣言するボタン"/>
-									<button name="channel_respond" label="応答" tool_tip="ユーザーと同じように通知に応答します（実際の応答になります）"/>
+									<button name="channel_respond" label="応答" tool_tip="ユーザと同じように通知に応答します（実際の応答になります）"/>
 									<button name="channel_clear" label="クリア" tool_tip="一覧を空にします。すでにチャンネルを通過したものはそのままです"/>
 								</layout_panel>
 								<layout_panel name="channels_area">

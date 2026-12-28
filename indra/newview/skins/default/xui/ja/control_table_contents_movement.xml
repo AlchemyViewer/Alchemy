@@ -54,6 +54,9 @@
 	<rows name="toggle_fly">
 		<columns name="lst_action" value="飛ぶ／停止切り替え"/>
 	</rows>
+	<rows name="toggle_flycam">
+		<columns name="lst_action" value="フライカムの切り替え" tool_tip="フライカムのオン／オフを切り替えます。"/>
+	</rows>
 	<rows name="toggle_sit">
 		<columns name="lst_action" value="座る／立つ"/>
 	</rows>

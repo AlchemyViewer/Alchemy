@@ -71,7 +71,7 @@
 	<floater.string name="LintLuauTableLiteral">テーブルリテラル内で２回指定されたキー</floater.string>
 	<floater.string name="LintLuauUninitializedLocal">値が与えられる前に読まれるローカル</floater.string>
 	<floater.string name="LintLuauDuplicateFunction">2回定義された同じ関数</floater.string>
-	<floater.string name="LintLuauDeprecatedApi">非推奨のAPI</floater.string>
+	<floater.string name="LintLuauDeprecatedApi">非推奨のＡＰＩ</floater.string>
 	<floater.string name="LintLuauTableOperations">正しく動作しない使い方をされたテーブル関数</floater.string>
 	<floater.string name="LintLuauDuplicateCondition">ifの連鎖内で２回現れる同じ条件</floater.string>
 	<floater.string name="LintLuauMisleadingAndOr">a and b or c（bがfalseまたはnilになりうる場合）</floater.string>
@@ -114,7 +114,7 @@
 				テーマ
 			</text>
 			<combo_box name="theme" tool_tip="エディターの配色。「カスタム」では色見本で設定した色を使います"/>
-			<button name="save_theme" label="名前を付けて保存…" tool_tip="現在の色を自分のテーマとして保存します"/>
+			<button name="save_theme" label="別名保存…" tool_tip="現在の色を自分のテーマとして保存します"/>
 			<button name="restore_skin" label="スキンの色" tool_tip="すべての色をスキンの色にリセットします"/>
 			<text name="font_label">
 				フォント
@@ -145,7 +145,7 @@
 			<text name="completion_heading">
 				補完
 			</text>
-			<check_box name="auto_complete" label="名前の入力中に補完候補を表示する" tool_tip="入力中に補完リストを開きます。オフにするとCtrl+Spaceを押したときだけ開きます。「LSLからSLua」のLuau型オプションがオンの間、SLuaのハンドラーはLuauの型付きで補完されます"/>
+			<check_box name="auto_complete" label="名前の入力中に補完候補を表示する" tool_tip="入力中に補完リストを開きます。オフにするとCtrl+Spaceを押したときだけ開きます。「ＬＳＬからSLua」のLuau型オプションがオンの間、SLuaのハンドラーはLuauの型付きで補完されます"/>
 			<text name="complete_after_label">
 				補完を開くまでの文字数：
 			</text>
@@ -197,6 +197,12 @@
 			<line_editor name="vimrc_notecard" label="ここにノートカードをドロップ" tool_tip="インベントリのノートカードをここにドロップすると、どこでログインしてもvimrcとして使います。変更されるまでキャッシュされます"/>
 			<button name="vimrc_edit" label="編集" tool_tip="vimrcをScript Studioで開きます：ノートカード、なければファイル（存在しない場合は作成）"/>
 			<button name="vimrc_clear" label="クリア" tool_tip="ノートカードの使用をやめ、設定フォルダー内のvimrcファイルを再度読み込みます"/>
+			<text name="definitions_heading">
+				言語の定義
+			</text>
+			<line_editor name="definitions_folder" label="リージョンの定義" tool_tip="リージョンの定義より新しい定義を入れたフォルダーです。フォルダー内の各ファイル（secondlife.d.luau、secondlife.docs.json、builtins.txt、lsl_keywords.xml、lua_keywords.xml）は、チェック、ホバー表示、補完、色分けで、リージョンの同名ファイルの代わりに読み込まれます。リージョンでのコンパイルには、リージョン自身の定義が使われます。空欄にすると、リージョンの定義だけを使用します。"/>
+			<button name="definitions_browse" label="参照…" tool_tip="定義のフォルダーを選択します"/>
+			<button name="definitions_clear" label="クリア" tool_tip="リージョンの定義だけを使用します"/>
 		</panel>
 		<panel name="build_tab" label="ビルド">
 			<text name="saving_heading">
@@ -242,7 +248,7 @@
 			<check_box name="preproc_addstrings" label="文字列定数を結合する" tool_tip="ＬＳＬ自体は行わない、隣接する文字列定数の結合を行います。"/>
 			<check_box name="preproc_inline" label="一度だけ呼ばれる関数をインライン展開する" tool_tip="１箇所からしか呼ばれない関数をその本体で置き換え、関数を削除します。"/>
 			<text name="defines_label">
-				すべてのスクリプト用のマクロ（1行に1つ、NAMEまたはNAME=value）：
+				全スクリプト用のマクロ（1行に1つ、NAMEまたはNAME=value）：
 			</text>
 			<text_editor name="preproc_defines" tool_tip="すべてのスクリプトの前に定義されるマクロ：DEBUGは１、VERSION=2は２になります。スクリプト内の#defineや#undefが優先されます。"/>
 		</panel>
@@ -295,9 +301,9 @@
 			<button name="snippet_new" label="新規" tool_tip="新しいスニペットを作成します"/>
 			<button name="snippet_copy" label="コピー" tool_tip="選択したスニペット（組み込みまたは自分のもの）を、変更できるよう自分のスニペットにコピーします"/>
 			<button name="snippet_delete" label="削除" tool_tip="選択したスニペットを削除します（自分のもののみ）"/>
-			<button name="snippet_to_inventory" label="インベントリに保存" tool_tip="自分のスニペット（LSLとSLua）を「ノートカード」フォルダーの新しいノートカードに保存し、保管や譲渡に使えるようにします。そのノートカードをここにドロップするとスニペットが追加されます。"/>
+			<button name="snippet_to_inventory" label="インベントリに保存" tool_tip="自分のスニペット（ＬＳＬとSLua）を「ノートカード」フォルダーの新しいノートカードに保存し、保管や譲渡に使えるようにします。そのノートカードをここにドロップするとスニペットが追加されます。"/>
 			<text name="snippet_notecard_label">
-				フォローするノートカード：
+				ノートカード：
 			</text>
 			<line_editor name="snippet_notecard" label="ここにノートカードをドロップ" tool_tip="スニペットのノートカードをここにドロップしてフォローします。"/>
 			<button name="snippet_notecard_clear" label="クリア" tool_tip="ノートカードのフォローをやめます：そのスニペットは提示されなくなります。"/>
@@ -306,7 +312,7 @@
 			</text>
 			<line_editor name="snippet_name" tool_tip="「挿入」メニューと補完リストに表示される名前"/>
 			<text name="snippet_prefix_label">
-				プレフィックス：
+				接頭辞：
 			</text>
 			<line_editor name="snippet_prefix" tool_tip="このスニペットを補完候補に出すために入力する文字列"/>
 			<text name="snippet_detail_label">
@@ -317,7 +323,7 @@
 			<text name="snippet_help">
 				${1:text}、${2}、$1は順番に移動するタブストップ、$0は最後にキャレットが置かれる位置です。
 			</text>
-			<button name="snippet_xml" label="XMLとして編集…" tool_tip="スニペットのファイルをScript StudioでXMLとして開きます。"/>
+			<button name="snippet_xml" label="ＸＭＬで編集…" tool_tip="スニペットのファイルをScript StudioでＸＭＬとして開きます。"/>
 		</panel>
 		<panel name="templates_tab" label="テンプレート">
 			<text name="templates_note">
@@ -331,7 +337,7 @@
 				「コード」＞「SLuaに変換」でＬＳＬスクリプトをどのように書き出すか。各選択肢は、ＬＳＬの動作とまったく同じ意味になる部分だけを変更します。ＬＳＬのまま残した部分には、SLuaでの書き方を注記します。
 			</text>
 			<text name="convert_preset_label">
-				書き出し方：
+				書き出し：
 			</text>
 			<combo_box name="convert_preset" tool_tip="ＬＳＬと同じ意味になる範囲でSLua本来の書き方にするか、llcompatとtimerイベントを使ってSLuaで可能な限りＬＳＬに近づけるか">
 				<combo_box.item name="convert_modern" label="SLua本来の書き方"/>
@@ -345,9 +351,10 @@
 			<check_box name="convert_uuid_keys" label="スクリプトのキーをSLuaのuuidにする" tool_tip="local owner: uuid = ll.GetOwner()。オフにすると、ＬＳＬと同様にスクリプトが保持するすべてのキーをテキストとして扱い（local owner: string = tostring(ll.GetOwner())）、&quot;&quot;やその他のテキストを与えられたキーがそれを保持・比較・送信できるようにします。"/>
 			<check_box name="convert_fields" label="ハンドラーをLLEventsのフィールドに代入する" tool_tip="SLua本来のスクリプトと同様に、function LLEvents.touch_start(detected) ... end と書きます。SLuaは代入されたハンドラーをLLEvents:onと同様に他のハンドラーと並べて登録しますが、LLEvents:offのために再取得できるのはLLEvents:handlersだけです。オフにするとLLEvents:on。"/>
 			<check_box name="convert_types" label="ローカル変数、パラメーター、戻り値にLuauの型を付ける" tool_tip="ＬＳＬの型から、local count: number = 0 や function names(who: string): string のように書きます。エディターが補完するハンドラーも同様に型付けされます：function LLEvents.on_rez(start_param: number)。"/>
-			<check_box name="convert_key_text_any" label="キーとして渡すテキストに型チェッカー用の:: anyを付ける" tool_tip="ll.Key2Name(name :: any)：SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取りますが、型チェッカーはuuidを要求します。オフにするとテキストをそのまま書き、型チェッカーが確認箇所として示します。uuid(x)はUUIDでないテキストでスクリプトを停止し、touuid(x)はnilを返します。"/>
+			<check_box name="convert_key_text_any" label="キーとして渡すテキストに型チェッカー用の:: anyを付ける" tool_tip="ll.Key2Name(name :: any)：SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取りますが、型チェッカーはuuidを要求します。オフにするとテキストをそのまま書き、型チェッカーが確認箇所として示します。uuid(x)はＵＵＩＤでないテキストでスクリプトを停止し、touuid(x)はnilを返します。"/>
 			<check_box name="convert_comments" label="2つの言語で異なる箇所ごとに -- LSL: コメントを付ける" tool_tip="SLuaでＬＳＬと意味が異なる箇所や、SLua独自の書き方がある箇所を、その行の上に記載します。オフにすると「出力」にのみ記載します。"/>
 			<check_box name="convert_keep_comments" label="スクリプト自身のコメントを、それぞれ元の位置に残す" tool_tip="//を--に、/* */を--[[ ]]にして、元のグローバル、関数、ハンドラー、文の上（行内で後ろにあった場合はその後、またはそれを含むものの末尾）に置きます。アスタリスクやスラッシュの罫線はダッシュに、//* ... //*/ は ---[[ ... --]] にします。オフにすると、SLuaにはコメントを残しません。"/>
+			<check_box name="convert_comment_code" label="コメント内のコードもSLuaにする（コメントのまま）" tool_tip="//llOwnerSay((string)n); を、その場所で --print(tostring(n)) に書き換えます。対象は、コメントを外しても構文が正しく、スクリプトの他の部分の書き方が変わらないコメントで、スクリプトの名前、型、detectedテーブルに合わせます。ブロックはブロックのまま残り、/* ... //*/ はダッシュ1つで有効にできる --[[ ... --]] になります。正しく変換できないコメントは、ＬＳＬのまま残します。オフにすると、すべてのコメントをＬＳＬのまま残します。"/>
 		</panel>
 		<panel name="keys_tab" label="キー"/>
 	</tab_container>

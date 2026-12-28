@@ -19,7 +19,7 @@
 		所有者ができること：
 	</panel.string>
 	<panel.string name="acquiredDate">
-		[year,datetime,local]年[mth,datetime,local]月[day,datetime,local]日（[wkday,datetime,local]）　[hour,datetime,local]：[min,datetime,local]：[second,datetime,local]
+		[year,datetime,local]年[month,datetime,local]月[day,datetime,local]日 [hour,datetime,local]:[min,datetime,local]:[second,datetime,local]
 	</panel.string>
 	<panel.string name="origin_inventory">
 		（インベントリ）
@@ -48,7 +48,7 @@
 				入手日：
 			</text>
 			<text name="LabelAcquiredDate">
-				00年00月00日（月）　12：00：00
+				2006年12月15日 午後12:47:25
 			</text>
 			<button label="画像…" name="change_thumbnail_btn"/>
 		</layout_panel>
@@ -113,6 +113,6 @@
 		</layout_panel>
 	</layout_stack>
 	<panel.string name="acquiredDateAMPM">
-		[year,datetime,slt]年[mth,datetime,slt]月[day,datetime,slt]日（[wkday,datetime,slt]）[ampm,datetime,slt][hour12,datetime,slt]：[min,datetime,slt]：[second,datetime,slt]
+		[year,datetime,slt]年[month,datetime,slt]月[day,datetime,slt]日 [ampm,datetime,slt][hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt]
 	</panel.string>
 </panel>

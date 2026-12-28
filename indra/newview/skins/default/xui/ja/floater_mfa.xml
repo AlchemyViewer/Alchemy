@@ -4,5 +4,5 @@
 		トークンのプロンプト
 	</text>
 	<button label="続ける" name="continue_btn"/>
-	<button label="キャンセル" name="cancel_btn"/>
+	<button label="キャンセル" name="cancel_btn" width="68"/>
 </floater>

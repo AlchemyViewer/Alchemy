@@ -3,7 +3,7 @@
 	<panel.string name="aspect_ratio_text">
 		[NUM]：[DEN]
 	</panel.string>
-	<spinner label="キャッシュサイズ（896～32768㎆）" name="cachesizespinner"/>
+	<spinner label="キャッシュ（896～32768㎆）" name="cachesizespinner"/>
 	<text name="text_box5">
 		㎆
 	</text>

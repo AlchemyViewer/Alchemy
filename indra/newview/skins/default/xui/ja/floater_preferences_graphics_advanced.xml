@@ -43,11 +43,11 @@
 	<text name="HardwareText">
 		ハードウェア
 	</text>
-	<check_box label="HiDPIディスプレイのサポートを有効にする（再起動後に反映）" name="use HiDPI" tool_tip="ＯｐｅｎＧＬの高解像描画を有効化します。"/>
+	<check_box label="ＨｉＤＰＩディスプレイのサポートを有効にする（再起動後に反映）" name="use HiDPI" tool_tip="ＯｐｅｎＧＬの高解像描画を有効化します。"/>
 	<text name="af strength label">
-		異方向性フィルタリング
+		異方性フィルター：
 	</text>
-	<combo_box label="異方向性フィルタリング" name="anisotropic_filter">
+	<combo_box label="異方性フィルタリング" name="anisotropic_filter">
 		<combo_box.item label="無効" name="disabled"/>
 		<combo_box.item label="２倍" name="2x"/>
 		<combo_box.item label="４倍" name="4x"/>
@@ -63,7 +63,7 @@
 		<combo_box.item label="ＳＭＡＡ" name="SMAA"/>
 	</combo_box>
 	<text name="antialiasing quality label">
-		アンチエイリアスの品質：
+		アンチエイリアス品質
 	</text>
 	<combo_box label="アンチエイリアス" name="fsaa quality">
 		<combo_box.item label="低" name="Low"/>

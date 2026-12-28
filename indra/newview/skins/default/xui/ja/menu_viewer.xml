@@ -16,9 +16,8 @@
 		<menu_item_call label="リンデンドルの購入…" name="Buy and Sell L$"/>
 		<menu_item_call label="マーケットプレイス…" name="Marketplace"/>
 		<menu_item_check label="取引ログ…" name="transaction_log"/>
-		<menu_item_call label="マーケットプレイスに出品…" name="MarketplaceListings"/>
+		<menu_item_call label="マーケットプレイスの出品リスト…" name="MarketplaceListings"/>
 		<menu_item_call label="アカウントのダッシュボード…" name="Manage My Account"/>
-		<menu_item_call label="[Membership]" name="Membership"/>
 		<menu_item_call label="初期設定…" name="Preferences"/>
 		<menu_item_call label="ツールバーのボタン…" name="Toolbars"/>
 		<menu_item_call label="全てのコントロールを隠す" name="Hide UI" shortcut="control|shift|U"/>
@@ -32,7 +31,7 @@
 		<menu_item_call label="アウトフィット…" name="ChangeOutfit"/>
 		<menu_item_call label="ホバーする高さ…" name="Hover Height"/>
 		<menu_item_call label="シェイプの編集…" name="Edit My Shape"/>
-		<menu_item_call label="アウトフィットパーツの編集…" name="Edit Outfit"/>
+		<menu_item_call label="アウトフィットのパーツを編集…" name="Edit Outfit"/>
 		<menu label="脱ぐ" name="Take Off &gt;">
 			<menu label="衣装" name="Clothes &gt;">
 				<menu_item_call label="シャツ" name="Shirt"/>
@@ -56,7 +55,7 @@
 		<menu_item_call label="選択した装着物を削除" name="Remove Selected Attachments"/>
 		<menu_item_call label="アバターウェルカムパック…" name="Avatar Welcome Pack"/>
 		<menu_item_call label="座る／立つ" name="Sit stand"/>
-		<menu_item_call label="飛ぶ／歩く" name="Fly land" shortcut="HOME"/>
+		<menu_item_call label="飛ぶ／降りる" name="Fly land" shortcut="HOME"/>
 		<menu_item_call label="アニメーション停止" name="Stop Animating My Avatar"/>
 		<menu_item_check label="歩く／走る／飛ぶ…" name="WalkRunFly"/>
 		<menu_item_check label="常に走る" name="Always Run"/>
@@ -98,6 +97,7 @@
 		<menu_item_call label="現在地をホームとして設定" name="Set Home to Here"/>
 		<menu_item_call label="スナップショット" name="Take Snapshot"/>
 		<menu_item_call label="３６０度スナップショット" name="Capture 360"/>
+		<menu_item_check name="Lightbox" label="ライトボックス"/>
 		<menu label="ズームレベル" name="Zoom menu">
 			<menu_item_call label="ズームアウト" name="Zoom Out"/>
 			<menu_item_call label="デフォルト" name="Zoom Default"/>
@@ -197,7 +197,6 @@
 			<menu_item_check label="反射プローブを選択する" name="Select Reflection Probes"/>
 			<menu_item_check label="範囲内を選択する" name="Select By Surrounding"/>
 			<menu_item_check label="選択のアウトラインを表示する" name="Show Selection Outlines"/>
-			<menu_item_check label="隠れた部分を表示" name="Show Hidden Selection"/>
 			<menu_item_check label="選択した光の効果範囲を表示する" name="Show Light Radius for Selection"/>
 			<menu_item_check label="反射プローブの影響範囲を表示する" name="Show Reflection Probe Volumes"/>
 			<menu_item_check label="選択ビームを表示する" name="Show Selection Beam"/>
@@ -219,6 +218,7 @@
 			<menu_item_call label="デフォルトの権限設定…" name="Set default permissions"/>
 			<menu_item_check name="Show Selection Wireframe" label="選択範囲のワイヤーフレームを表示"/>
 			<menu name="Selection Outline Options" label="選択範囲の輪郭のオプション">
+				<menu_item_check name="Show Hidden Selection" label="隠れた部分を表示"/>
 				<menu_item_check name="Outline Whole Faces" label="面全体の輪郭を表示（アルファを無視）"/>
 				<menu_item_check name="Outline Thin" label="細い輪郭"/>
 				<menu_item_check name="Outline Normal" label="標準の輪郭"/>
@@ -232,10 +232,10 @@
 				<menu_item_check name="Wireframe Width 3" label="ワイヤーフレームの線：3 px"/>
 			</menu>
 			<menu_item_check name="RenderParcelSelection" label="区画の境界線を表示"/>
-			<menu_item_check name="RenderParcelSelectionToMaxHeight" label="最大建築高度まで境界を表示"/>
+			<menu_item_check name="RenderParcelSelectionToMaxHeight" label="最大ビルド高度まで境界を表示"/>
 		</menu>
 		<menu label="アップロード" name="Upload">
-			<menu_item_call label="画像（L$ [COST]）…" name="Upload Image"/>
+			<menu_item_call label="画像…" name="Upload Image"/>
 			<menu_item_call label="サウンド（L$ [COST]）…" name="Upload Sound"/>
 			<menu_item_call label="アニメーション（L$ [COST]）…" name="Upload Animation"/>
 			<menu_item_call label="モデル…" name="Upload Model"/>
@@ -276,7 +276,7 @@
 		<menu_item_check label="リダイレクトされた長文チャット分割" name="Split Long Redirected Chat"/>
 		<menu_item_check label="一時的な装着物を許可" name="Allow Temporary Attachments"/>
 		<menu_item_check label="#RLVへの受け渡しを禁止" name="Forbid Give to #RLV"/>
-		<menu_item_check label="着用物の交換をアンロック" name="Wear Replaces Unlocked"/>
+		<menu_item_check label="着用時にロックされていないものと交換" name="Wear Replaces Unlocked"/>
 		<menu_item_check label="コンソール…" name="Console"/>
 		<menu_item_check label="制限…" name="Restrictions"/>
 		<menu_item_check label="文章…" name="Strings"/>
@@ -291,7 +291,7 @@
 		<menu_item_check label="カメラの距離制限を解除" name="Disable Camera Distance"/>
 		<menu_item_check label="アバターを身軽に" name="Avatar Ignore Prejump"/>
 		<menu_item_check label="高解像度スナップショット" name="HighResSnapshot"/>
-		<menu_item_check label="スナップショットをディスクに保存" name="QuietSnapshotsToDisk"/>
+		<menu_item_check label="シャッター音を出さずにスナップショットをディスクに保存" name="QuietSnapshotsToDisk"/>
 		<menu label="パフォーマンスツール" name="Performance Tools">
 			<menu_item_call label="遅延メーター" name="Lag Meter"/>
 			<menu_item_check label="統計バー" name="Statistics Bar"/>
@@ -378,13 +378,14 @@
 		</menu>
 		<menu label="情報を表示" name="Display Info">
 			<menu_item_check label="時間を表示する" name="Show Time"/>
-			<menu_item_check label="アップロードコストを表示" name="Show Upload Cost"/>
+			<menu_item_check label="アップロード費用を表示" name="Show Upload Cost"/>
 			<menu_item_check label="描画情報を表示する" name="Show Render Info"/>
 			<menu_item_check label="アバターの描画情報を表示" name="Show Avatar Render Info"/>
 			<menu_item_check label="テクスチャ情報を表示" name="Show Texture Info"/>
 			<menu_item_check label="マトリックスを表示する" name="Show Matrices"/>
 			<menu_item_check label="カーソルを乗せた場所の色を表示する" name="Show Color Under Cursor"/>
 			<menu_item_check label="メモリを表示" name="Show Memory"/>
+			<menu_item_check name="Show Game Controller State" label="ゲームコントローラーの状態を表示"/>
 			<menu_item_check label="オブジェクトの更新を表示する" name="Show Updates"/>
 		</menu>
 		<menu label="エラー実行" name="Force Errors">
@@ -396,7 +397,7 @@
 			<menu_item_call label="ドライバのクラッシュを発生させる" name="Force Driver Carsh"/>
 			<menu_item_call label="ソフトウェア例外エラーの発生させる" name="Force Software Exception"/>
 			<menu_item_call label="ＯＳの例外を発生させる" name="Force OS Exception"/>
-			<menu_item_call label="コルーチンでソフトウェア例外を強制する" name="Force a Crash in a Coroutine"/>
+			<menu_item_call label="コルーチン内でクラッシュを発生させる" name="Force a Crash in a Coroutine"/>
 			<menu_item_call label="並列処理でクラッシュを発生させる" name="Force a Crash in a Coroprocedure"/>
 			<menu_item_call label="ワークキューでクラッシュを発生させる" name="Force a Crash in a Work Queue"/>
 			<menu_item_call label="スレッド内でLLErrorクラッシュを発生させる" name="Force an LLError Crash in a Thread"/>
@@ -477,7 +478,7 @@
 			<menu_item_call label="シェーダーキャッシュをクリア" name="Shader Cache Clear"/>
 			<menu_item_call label="キャッシュを直ちにクリア" name="Cache Clear"/>
 			<menu_item_check name="Render Avatar Cloth" label="アバターの衣服を描画"/>
-			<menu_item_check name="Collect UI Image Vertex Buffers" label="UI画像の頂点バッファを収集"/>
+			<menu_item_check name="Collect UI Image Vertex Buffers" label="ＵＩ画像の頂点バッファを収集"/>
 			<menu name="Far Plane" label="ファークリップ面">
 				<menu_item_check name="Projection Overlay" label="投影オーバーレイ"/>
 				<menu_item_check name="Projection Automatic" label="投影：自動"/>
@@ -561,7 +562,7 @@
 				<menu_item_call label="スカート" name="Grab Skirt"/>
 			</menu>
 			<menu label="キャラクターテスト" name="Character Tests">
-				<menu_item_call label="容姿をＸＭＬとして保存する" name="Appearance To XML"/>
+				<menu_item_call label="外観をＸＭＬとして保存する" name="Appearance To XML"/>
 				<menu_item_call label="キャラクタージオメトリの切り替え" name="Toggle Character Geometry"/>
 				<menu_item_call label="男性アバターのテスト" name="Test Male"/>
 				<menu_item_call label="女性アバターのテスト" name="Test Female"/>

@@ -40,7 +40,7 @@
 		<scroll_list.columns label="メモリ（㎅）" name="memory"/>
 	</scroll_list>
 	<text name="id_text">
-		オブジェクトＩＤ：
+		オブジェクトＩＤ
 	</text>
 	<button label="標識を表示" name="show_beacon_btn"/>
 	<text name="obj_name_text">
@@ -60,6 +60,6 @@
 	<button label="すべて返却" name="return_all_btn"/>
 	<button label="テレポート先" name="teleport_to_btn"/>
 	<button label="プロフィール" name="profile_btn"/>
-	<button label="不動産からキック" name="estate_kick_btn"/>
+	<button label="不動産でキック" name="estate_kick_btn"/>
 	<button label="不動産からバン" name="estate_ban_btn"/>
 </floater>

@@ -15,7 +15,7 @@
 	<menu_item_call label="アウトフィット…" name="Change Outfit"/>
 	<menu_item_call label="ホバーする高さ…" name="Hover Height"/>
 	<menu_item_call label="シェイプ…" name="Edit Shape"/>
-	<menu_item_call label="アウトフィットパーツを編集…" name="Edit Outfit"/>
+	<menu_item_call label="アウトフィットのパーツを編集…" name="Edit Outfit"/>
 	<context_menu label="脱ぐ" name="Take Off &gt;">
 		<context_menu label="衣装" name="Clothes &gt;">
 			<menu_item_call label="シャツ" name="Shirt"/>

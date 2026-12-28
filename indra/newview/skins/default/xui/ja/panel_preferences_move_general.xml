@@ -7,7 +7,7 @@
 		自動で位置を調整：
 	</text>
 	<check_box name="edit_camera_movement" label="ビルド／編集" tool_tip="編集モードの開始時と終了時に、カメラの位置を自動的に調整します"/>
-	<check_box name="appearance_camera_movement" label="容姿" tool_tip="編集モード中に、カメラの位置を自動的に調整します"/>
+	<check_box name="appearance_camera_movement" label="外観" tool_tip="編集モード中に、カメラの位置を自動的に調整します"/>
 	<text name="keyboard_lbl">
 		キーボード：
 	</text>
@@ -39,5 +39,5 @@
 		<combo_box.item name="1" label="クリックした場所へ移動"/>
 		<combo_box.item name="2" label="クリックした場所へテレポート"/>
 	</combo_box>
-	<button name="joystick_setup_button" label="その他のデバイス"/>
+	<button name="joystick_setup_button" label="3Dconnexionデバイス"/>
 </panel>

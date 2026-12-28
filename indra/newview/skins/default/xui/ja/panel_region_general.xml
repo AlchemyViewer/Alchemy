@@ -30,8 +30,6 @@
 	<text label="レーティング" name="access_text">
 		区分：
 	</text>
-	<icons_combo_box label="Moderate" name="access_combo">
-	</icons_combo_box>
 	<button label="適用" name="apply_btn"/>
 	<button label="住人１名をホームにテレポート…" name="kick_btn"/>
 	<button label="住人全員をホームにテレポート…" name="kick_all_btn"/>
@@ -62,7 +60,7 @@
 	</text>
 	<line_editor name="estate_id" initial_value="不明"/>
 	<text name="grid_position_lbl">
-		グリッドの位置：
+		グリッド位置
 	</text>
 	<line_editor name="grid_position_x" default_text="なし"/>
 	<line_editor name="grid_position_y" default_text="なし"/>

@@ -6,9 +6,6 @@
 	<text name="Maximum bandwidth">
 		最大帯域幅
 	</text>
-	<text name="text_box2">
-		kbps
-	</text>
 	<check_box label="カスタムポート" name="connection_port_enabled"/>
 	<spinner label="ポート番号：" name="connection_port"/>
 	<text name="Web:">Web：</text>

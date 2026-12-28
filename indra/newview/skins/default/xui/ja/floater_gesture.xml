@@ -9,7 +9,6 @@
 	<floater.string name="copy_name">
 		[COPY_NAME]のコピー
 	</floater.string>
-	<floater.string name="never_used">---</floater.string>
 	<floater.string name="last_used_seconds">[COUNT]秒</floater.string>
 	<floater.string name="last_used_minutes">[COUNT]分</floater.string>
 	<floater.string name="last_used_hours">[COUNT]時間</floater.string>
@@ -33,7 +32,7 @@
 		<button name="activate_btn" tool_tip="選択したジェスチャーの有効化／無効化します。"/>
 		<button name="del_btn" tool_tip="このジェスチャーを削除します。"/>
 	</panel>
-	<button label="開く" name="edit_btn" tool_tip="選択したジェスチャーの編集ウィンドウを開きます。"/>
+	<button label="開く" name="edit_btn" tool_tip="選択したジェスチャーを開きます。"/>
 	<button label="再生" name="play_btn" tool_tip="インワールドで選択したジェスチャーを実行します。"/>
 	<button label="停止" name="stop_btn"/>
 </floater>

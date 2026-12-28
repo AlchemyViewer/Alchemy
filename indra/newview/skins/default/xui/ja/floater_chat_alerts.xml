@@ -11,10 +11,10 @@
 	</text>
 	<check_box label="大文字小文字を区別" name="alerts_keyword_case"/>
 	<text name="alerts_color_label">
-		ハイライトカラー：
+		ハイライト色：
 	</text>
 	<text name="alerts_sound_label">
-		再生するサウンド：
+		サウンド：
 	</text>
 	<line_editor label="インベントリのアイテムをドラッグ＆ドロップ" name="alerts_sound_name"/>
 	<text name="alerts_trigger_label">

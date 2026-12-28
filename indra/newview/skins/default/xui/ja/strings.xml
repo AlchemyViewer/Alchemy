@@ -14,7 +14,7 @@ that are returned from one component and may appear in many places
 	</string>
 	<!-- starting up -->
 	<string name="StartupLoading">
-		[APP_NAME]をインストールしています…
+		[APP_NAME]を読み込んでいます…
 	</string>
 	<string name="StartupClearingCache">
 		キャッシュを消去しています…
@@ -34,7 +34,7 @@ that are returned from one component and may appear in many places
 	<string name="AboutPosition">
 		あなたは、現在[REGION]の[POSITION_LOCAL_0,number,1]，[POSITION_LOCAL_1,number,1]，[POSITION_LOCAL_2,number,1]にいます。
 位置は、&lt;nolink&gt;[HOSTNAME]&lt;/nolink&gt;です。
-SLURL：&lt;nolink&gt;[SLURL]&lt;/nolink&gt;
+ＳＬＵＲＬ：&lt;nolink&gt;[SLURL]&lt;/nolink&gt;
 （グローバル座標は、[POSITION_0,number,1]，[POSITION_1,number,1]，[POSITION_2,number,1]です。）
 [SERVER_VERSION]
 [SERVER_RELEASE_NOTES_URL]
@@ -67,7 +67,7 @@ SLURL：&lt;nolink&gt;[SLURL]&lt;/nolink&gt;
 	<string name="AboutLibs">
 		RestrainedLove API：[RLV_VERSION]
 libcurlのバージョン：[LIBCURL_VERSION]
-J2Cデコーダーのバージョン：[J2C_VERSION]
+Ｊ２Ｃデコーダーのバージョン：[J2C_VERSION]
 オーディオドライバのバージョン：[AUDIO_DRIVER_VERSION]
 [LIBCEF_VERSION]
 LibVLCのバージョン：[LIBVLC_VERSION]
@@ -174,7 +174,7 @@ LibVLCのバージョン：[LIBVLC_VERSION]
 		グリッドが返した証明書は、有効期限が過ぎていると考えられます。お使いのシステムクロックを確認するか、グリッドの管理者にお問い合わせください。
 	</string>
 	<string name="CertKeyUsage">
-		SSL証明書のエラーが発生しました。グリッド管理者にご連絡ください。
+		ＳＳＬ証明書のエラーが発生しました。グリッド管理者にご連絡ください。
 	</string>
 	<string name="CertBasicConstraints">
 		サーバーの証明書チェーンに証明書が多すぎます。グリッド管理者にご連絡ください。
@@ -229,7 +229,7 @@ https://secondlife.com/viewer-access-faq
 	<string name="LoginFailedAuthenticationFailed">
 		申し訳ありませんが、ログインできませんでした。
 以下の情報が正しく入力されたことを確認してください：
-・ユーザー名（bobsmith12またはsteller.sunshineなど）
+・ユーザ名（bobsmith12またはsteller.sunshineなど）
 ・パスワード
 ・２段階認証（使用している場合）
 また、Caps Lockが入っていないこともご確認ください。
@@ -422,7 +422,7 @@ Second Lifeのサポートまでお問い合わせください。
 		販売中：L$ [AMOUNT]
 	</string>
 	<string name="TooltipFlagGroupBuild">
-		グループ作成
+		グループのビルド
 	</string>
 	<string name="TooltipFlagNoBuild">
 		ビルド禁止
@@ -825,7 +825,7 @@ Second Lifeのサポートまでお問い合わせください。
 	</string>
 	<!-- llvoavatar. Displayed in the avatar chat bubble -->
 	<string name="AvatarEditingAppearance">
-		（容姿を編集中）
+		（外観を編集中）
 	</string>
 	<string name="AvatarAway">
 		一時退席中
@@ -1236,28 +1236,28 @@ Second Lifeのサポートまでお問い合わせください。
 		ビットマップ画像
 	</string>
 	<string name="png_image_files">
-		PNG画像
+		ＰＮＧ画像
 	</string>
 	<string name="webp_image_files">
 		WebP画像
 	</string>
 	<string name="save_texture_image_files">
-		TargaまたはPNG画像
+		TargaまたはＰＮＧ画像
 	</string>
 	<string name="avi_movie_file">
-		AVIムービーファイル
+		ＡＶＩムービーファイル
 	</string>
 	<string name="xaf_animation_file">
 		XAFアニメーションファイル
 	</string>
 	<string name="xml_file">
-		XMLファイル
+		ＸＭＬファイル
 	</string>
 	<string name="csv_files">
-		CSVファイル
+		ＣＳＶファイル
 	</string>
 	<string name="raw_file">
-		RAWファイル
+		ＲＡＷファイル
 	</string>
 	<string name="compressed_image_files">
 		圧縮画像
@@ -1709,7 +1709,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 		このアイテムをマーケットプレイスで販売することはできません。
 	</string>
 	<string name="MarketplaceNoID">
-		Mkt ID なし
+		Mkt ＩＤ なし
 	</string>
 	<string name="MarketplaceLive">
 		出品リスト掲載済み
@@ -1900,6 +1900,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	<string name="InvFolder Materials">
 		マテリアル
 	</string>
+	<string name="InvFolder Animation Overrides">アニメーションオーバーライド</string>
 	<!-- are used for Friends and Friends/All folders in Inventory "Calling cards" folder. See EXT-694-->
 	<string name="InvFolder Friends">
 		フレンド
@@ -1946,12 +1947,6 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 		ライト
 	</string>
 	<!-- keyboard -->
-	<string name="KBShift">
-		Shift
-	</string>
-	<string name="KBCtrl">
-		Ctrl
-	</string>
 	<!-- Avatar Skeleton -->
 	<string name="Chest">
 		胸部
@@ -2778,7 +2773,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 		を所有する
 	</string>
 	<string name="InvOfferOwnedByUnknownUser">
-		不明なユーザーの所有する
+		不明なユーザの所有する
 	</string>
 	<string name="InvOfferGaveYou">
 		から以下のアイテムが渡されました：
@@ -2818,7 +2813,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 		支出
 	</string>
 	<string name="GroupMoneyStartDate">
-		[year,datetime,utc]年[mth,datetime,utc]月[day,datetime,utc]日　[weekday,datetime,utc]から取引開始
+		[year,datetime,utc]年[month,datetime,utc]月[day,datetime,utc]日　[weekday,datetime,utc]から取引開始
 	</string>
 	<!-- Viewer menu -->
 	<string name="AcquiredItems">
@@ -2832,7 +2827,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	</string>
 	<string name="UnknownFileExtension">
 		不明な拡張子：%s
-使用可能な拡張子：.wav，.tga，.bmp，.jpg，.jpeg，.bvh
+使用可能な拡張子：.wav，.tga，.bmp，.jpg，.jpeg，.anim
 	</string>
 	<string name="MuteObject2">
 		オブジェクトのブロック
@@ -2852,19 +2847,7 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	<string name="EditLandmarkNavBarMenu">
 		ランドマークを編集…
 	</string>
-	<string name="accel-mac-control">
-		⌃
-	</string>
 	<!-- menu accelerators -->
-	<string name="accel-mac-command">
-		⌘
-	</string>
-	<string name="accel-mac-option">
-		⌥
-	</string>
-	<string name="accel-mac-shift">
-		⇧
-	</string>
 	<string name="accel-win-control">
 		Ctrl＋
 	</string>
@@ -3020,9 +3003,6 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	<string name="...">
 		…
 	</string>
-	<string name="***">
-		***
-	</string>
 	<string name="(">
 		（
 	</string>
@@ -3031,9 +3011,6 @@ https://support.secondlife.com よりSecond Lifeのサポートまでお問い�
 	</string>
 	<string name=".">
 		。
-	</string>
-	<string name="'">
-		'
 	</string>
 	<string name="---">
 		─
@@ -3140,12 +3117,12 @@ https://www.alchemyviewer.org から最新バージョンをダウンロード�
 	<string name="MBOutOfMemoryErr">
 		[APP_NAME]は、メモリの確保に失敗しました。実行に必要なメモリを確保できないため終了します。
 
-コンピュータのＲＡＭが少ない場合は、Second Lifeを実行する前に重いアプリケーションを終了し、ページファイルを割り当てるか、描画距離などのグラフィック設定を軽くしてください。
+コンピュータのＲＡＭが少ない場合は、Alchemyを実行する前に重いアプリケーションを終了し、ページファイルを割り当てるか、描画距離などのグラフィック設定を軽くしてください。
 	</string>
 	<string name="MBMissingFile">
 		[APP_NAME]は、実行に必要なファイルの一部にアクセスできないか、ファイルが見つからなかったため閉じられます。
 
-https://alchemyviewer.org/downloads からビューアを再インストールてください。再インストール後も問題が解決しない場合はAlchemy Viewerチームに連絡してください。
+https://alchemyviewer.org/downloads からビューアを再インストールしてください。再インストール後も問題が解決しない場合はAlchemy Viewerチームに連絡してください。
 	</string>
 	<!-- Avatar Shape Information -->
 	<string name="5 O'Clock Shadow">
@@ -4703,10 +4680,10 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 		オフライン
 	</string>
 	<string name="not_online_msg">
-		ユーザーがオンラインでありません－メッセージは保存され、後で配信されます。
+		ユーザがオンラインでありません－メッセージは保存され、後で配信されます。
 	</string>
 	<string name="not_online_inventory">
-		ユーザーがオンラインでありません－インベントリに保存されました。
+		ユーザがオンラインでありません－インベントリに保存されました。
 	</string>
 	<!-- voice calls -->
 	<string name="answered_call">
@@ -4762,7 +4739,7 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 		（ＩＭセッションが存在しません）
 	</string>
 	<string name="only_user_message">
-		このセッションにいるユーザーはあなただけです。
+		このセッションにいるユーザはあなただけです。
 	</string>
 	<string name="offline_message">
 		[NAME]はオフラインです。
@@ -4805,7 +4782,7 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 		グループモデレータが、あなたのテキストチャットを無効化しました。
 	</string>
 	<string name="add_session_event">
-		[RECIPIENT]とのチャットセッションにユーザーを追加することができません。
+		[RECIPIENT]とのチャットセッションにユーザを追加することができません。
 	</string>
 	<!--Some times string name is getting from the body of server response.
 	For ex.: from gIMMgr::showSessionStartError in the LLViewerChatterBoxSessionStartReply::post.
@@ -5401,10 +5378,10 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 		右クリック
 	</string>
 	<string name="MB4">
-		進むボタン
+		戻るボタン
 	</string>
 	<string name="MB5">
-		戻るボタン
+		進むボタン
 	</string>
 	<string name="Double LMB">
 		左ダブルクリック
@@ -5482,6 +5459,7 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 	<string name="Command_Inventory_Label">
 		インベントリ
 	</string>
+	<string name="Command_Lightbox_Settings_Label">ライトボックス</string>
 	<string name="Command_Map_Label">
 		マップ
 	</string>
@@ -5562,7 +5540,7 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 		訪問先に関する情報を表示します。
 	</string>
 	<string name="Command_Appearance_Tooltip">
-		アバターの容姿を変更します。
+		アバターの外観を変更します。
 	</string>
 	<string name="Command_Avatar_Tooltip">
 		アバターウェルカムパックを開きます。
@@ -5755,7 +5733,7 @@ https://alchemyviewer.org/downloads からビューアを再インストール�
 		住人はこのリージョンを訪問できません。
 	</string>
 	<string name="UserDictionary">
-		［ユーザー］
+		［ユーザ］
 	</string>
 	<string name="experience_tools_experience">
 		体験
@@ -5921,9 +5899,6 @@ www.secondlife.com のウェブサイトに接続できるかご確認くださ�
 	<string name="NowPlaying">再生中：</string>
 	<string name="SimulatorFeaturesTitle">シミュレーターの機能</string>
 	<!--Minimap-->
-	<string name="MinimapToolTipMsg">
-		[AGENT][PARCEL_NAME_MSG][PARCEL_SALE_PRICE_MSG][PARCEL_SALE_AREA_MSG][PARCEL_OWNER_MSG][REGION_NAME_MSG][TOOL_TIP_HINT_MSG]
-	</string>
 	<string name="MinimapParcelSalePriceMsg">
 		価格：L$ [PRICE]（L$ [PRICE_PER_SQM]／㎡）
 	</string>
@@ -5970,10 +5945,10 @@ www.secondlife.com のウェブサイトに接続できるかご確認くださ�
 		あなたがメッセージを送った住人は、[APP_NAME]ビューアの「自動応答モード」を有効にしており、邪魔されないよう要求しています。あなたのメッセージは、後で閲覧できるように住人のＩＭパネルに表示されます。
 	</string>
 	<string name="AboutSystem">
-		CPU：[CPU]
+		ＣＰＵ：[CPU]
 メモリ：[MEMORY_MB] MB
 並列数：[CONCURRENCY]
-OSのバージョン：[OS_VERSION]
+ＯＳのバージョン：[OS_VERSION]
 グラフィックカードのメーカー：[GRAPHICS_CARD_VENDOR]
 グラフィックカード：[GRAPHICS_CARD]
 	</string>
@@ -5987,6 +5962,7 @@ OSのバージョン：[OS_VERSION]
 	<string name="PrivilegedLandAccessCaution">オブジェクト「&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;」は、あなたの土地への特権的なアクセスを要求しています。アクセスを許可すると、追加の警告なしにあなたの土地を売却される可能性があります。</string>
 	<string name="PrivilegedLandAccess">代理で土地を売却する</string>
 	<string name="Validator_ShouldBeNewLineOrASCIINoPipe">[NR]文字目の文字[CH]は、表示可能なASCII文字（パイプを除く）か改行である必要があります</string>
+	<string name="LSLTipSleepTime">スクリプトを[SLEEP_TIME]秒間スリープさせます。</string>
 	<string name="InventoryNoMaterial">インベントリ内にこのマテリアルのコピーがありません。</string>
 	<string name="MBFreezeDetected">
 		[APP_NAME]がフリーズしたようです。この問題が頻繁に発生する場合は、https://support.secondlife.com からサポートにお問い合わせください。
@@ -6293,7 +6269,7 @@ OSのバージョン：[OS_VERSION]
 	<string name="ScriptMasterUnreadable">ファイルを読み込めませんでした</string>
 	<string name="ScriptMasterOutOfReach">オブジェクトに手が届きません</string>
 	<string name="ScriptMasterNoContents">リージョンがオブジェクトの中身を時間内に報告しませんでした</string>
-	<string name="ScriptMasterRlvHeld">RLVaによって、オブジェクトの中身を見たり変更したりできません</string>
+	<string name="ScriptMasterRlvHeld">ＲＬＶａによって、オブジェクトの中身を見たり変更したりできません</string>
 	<string name="ScriptMasterItemGone">元の場所からなくなりました</string>
 	<string name="ScriptMasterNotSLua">ファイルはSLuaですが、スクリプトはもうSLuaではありません</string>
 	<string name="ScriptMasterNotLSL">ファイルはＬＳＬですが、スクリプトはもうＬＳＬではありません</string>
@@ -6756,15 +6732,15 @@ OSのバージョン：[OS_VERSION]
 	<string name="SluaSharedGiven">別の変数に渡す</string>
 	<string name="SluaSharedReturned">関数から返す</string>
 	<string name="SluaSharedKept">それを保持するスクリプトの関数に渡す</string>
-	<string name="SluaKeyText">ＬＳＬのキーは任意のテキストを保持できました。SLuaのuuid()はUUIDでないテキストでスクリプトを停止します（uuidしか受け付けないここでも同様です）。</string>
+	<string name="SluaKeyText">ＬＳＬのキーは任意のテキストを保持できました。SLuaのuuid()はＵＵＩＤでないテキストでスクリプトを停止します（uuidしか受け付けないここでも同様です）。</string>
 	<string name="SluaKeyEmpty">SLuaの空テキストのuuidはNULL_KEYです：NULL_KEYと等しく、NULL_KEYのテキストとして読まれますが、ＬＳＬの空テキストのキーはどちらでもありませんでした。</string>
 	<string name="SluaKeyDeclared">何も指定せずに宣言したキーは、ＬＳＬでは""でしたが、ここではNULL_KEYです：NULL_KEYと等しく、NULL_KEYのテキストとして読まれますが、ＬＳＬのものはどちらでもありませんでした。</string>
 	<string name="SluaKeyCase">SLuaのuuidはキーの英字を小文字で書き、小文字で書いたキーと同じキーとみなします。ＬＳＬのキーは大文字を保持し、テキストとして比較されました。</string>
 	<string name="SluaVectorText">ll.DumpList2Stringは、ＬＳＬと同様にvectorやrotationの各要素を小数点以下5桁で書きます。SLuaのtostringは必要な桁数だけで書き（&lt;1, 2, 3&gt;）、tovectorで同じ値に読み戻せます。</string>
-	<string name="SluaUuidText">ＬＳＬのキーは任意のテキストを保持できましたが、uuid()はUUIDでないテキストでスクリプトを停止します。touuid()は代わりにnilを返します。</string>
-	<string name="SluaKeyAsText">SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取るため、テキストはそのまま渡されます。uuidを要求する型チェッカーには`:: any`で伝えます。uuid()を使うと、UUIDでないテキストでスクリプトが停止します。</string>
-	<string name="SluaKeyAsTextBare">SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取るため、型チェッカーはuuidを要求しますが、テキストはそのまま渡されます：`:: any`で警告を抑制できます。uuid()はUUIDでないテキストでスクリプトを停止し、touuid()はnilを返します。</string>
-	<string name="SluaList2KeyText">キーはテキストにされるため、llList2Keyの要素はＬＳＬと同じくList2Stringと同様に読まれます。SLuaのList2KeyはUUIDでないテキストにNULL_KEYを返します。数値やvectorの場合、ＬＳＬは""を返しましたが、そのテキストが渡されます。</string>
+	<string name="SluaUuidText">ＬＳＬのキーは任意のテキストを保持できましたが、uuid()はＵＵＩＤでないテキストでスクリプトを停止します。touuid()は代わりにnilを返します。</string>
+	<string name="SluaKeyAsText">SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取るため、テキストはそのまま渡されます。uuidを要求する型チェッカーには`:: any`で伝えます。uuid()を使うと、ＵＵＩＤでないテキストでスクリプトが停止します。</string>
+	<string name="SluaKeyAsTextBare">SLuaのllはＬＳＬの関数と同様にキーをテキストとして受け取るため、型チェッカーはuuidを要求しますが、テキストはそのまま渡されます：`:: any`で警告を抑制できます。uuid()はＵＵＩＤでないテキストでスクリプトを停止し、touuid()はnilを返します。</string>
+	<string name="SluaList2KeyText">キーはテキストにされるため、llList2Keyの要素はＬＳＬと同じくList2Stringと同様に読まれます。SLuaのList2KeyはＵＵＩＤでないテキストにNULL_KEYを返します。数値やvectorの場合、ＬＳＬは""を返しましたが、そのテキストが渡されます。</string>
 	<string name="SluaDetectedTable">detected[n]は、ＬＳＬでllDetected*(n - 1)で読んでいたものです：SLuaは1から数え、末尾の1つ先はエラーになります（ＬＳＬは何も返しませんでした）。</string>
 	<string name="SluaMathDomain">math.sqrt、math.log、math.log10は範囲外でnanや-infを返します。ＬＳＬは0を返すか、数学エラーで停止しました。</string>
 	<string name="SluaBase64Decode">llbase64.decodeはNULやUTF-8でないものを含め、デコードしたすべてのバイトを保持します。ＬＳＬのllBase64ToStringはNULで文字列を切り、UTF-8でないものを'?'にしました。</string>
@@ -6866,7 +6842,7 @@ SLuaの数値は倍精度で、どちらも起こりません。
 	<string name="NotecardCopyFailed">[NAME]をコピーできませんでした：リージョンに接続されていません</string>
 	<string name="NotecardCopyRefused">[NAME]をコピーできませんでした：[ERROR]</string>
 	<string name="NotecardFull">[NAME]がいっぱいです：ノートカードに保持できるのは最大[LIMIT]バイトです</string>
-	<string name="avif_image_files">AVIF画像</string>
+	<string name="avif_image_files">ＡＶＩＦ画像</string>
 	<string name="ContentsUnavailable">中身を読み込めませんでした</string>
 	<string name="LocalAssetRezzed">Rez済み</string>
 	<string name="LocalAssetAttached">装着中：[POINT]</string>
@@ -6883,7 +6859,7 @@ SLuaの数値は倍精度で、どちらも起こりません。
 	<string name="Command_LocalAssets_Label">ローカルアセット</string>
 	<string name="Command_Quick_Settings_Label">クイック設定</string>
 	<string name="Command_SceneExplorer_Label">シーンエクスプローラー</string>
-	<string name="Command_ToggleHUD_Label">HUDの切り替え</string>
+	<string name="Command_ToggleHUD_Label">ＨＵＤの切り替え</string>
 	<string name="Command_AnimationOverride_Tooltip">アニメーションオーバーライド</string>
 	<string name="Command_Feedback_Tooltip">不具合や要望をAlchemyの開発者に伝えます</string>
 	<string name="Command_Lightbox_Settings_Tooltip">映像を調整します：露光とカラーグレーディング、レンズ効果、描画品質、空</string>
@@ -6891,7 +6867,7 @@ SLuaの数値は倍精度で、どちらも起こりません。
 	<string name="Command_Quick_Settings_Tooltip">クイック設定</string>
 	<string name="Command_SceneExplorer_Tooltip">リージョン内のすべてを閲覧・絞り込みます</string>
 	<string name="Command_ScriptStudio_Tooltip">スクリプトを書いて、チェックして、保存します</string>
-	<string name="Command_ToggleHUD_Tooltip">HUDアタッチメントの表示を切り替えます</string>
+	<string name="Command_ToggleHUD_Tooltip">ＨＵＤアタッチメントの表示を切り替えます</string>
 	<string name="NearbyChatTitleChannel">近くのチャット（チャンネル[CHANNEL]）</string>
 	<string name="DiscordViaViewer">[APP_NAME]経由</string>
 	<string name="DiscordHiddenRegion">非表示のリージョン</string>
@@ -6899,6 +6875,7 @@ SLuaの数値は倍精度で、どちらも起こりません。
 	<string name="AlchemyFeedbackFroze">前回の実行時にAlchemyが応答しなくなりました。</string>
 	<string name="AlchemyFeedbackCrashedQuitting">前回の実行時に、終了中にAlchemyがクラッシュしました。</string>
 	<string name="AlchemyFeedbackFrozeQuitting">前回の実行時に、終了中にAlchemyが応答しなくなりました。</string>
+	<string name="AlchemyFeedbackDate">[mthnum,datetime,local]月[day,datetime,local]日</string>
 	<string name="AlchemyFeedbackRateLimited">現在サーバーに届いているレポートが多すぎます。しばらくしてからもう一度お試しください。</string>
 	<string name="AlchemyFeedbackTooLarge">大きすぎて送信できません。添付ファイルなしなら送信できます。</string>
 	<string name="AlchemyFeedbackRejected">サーバーがこのレポートを拒否しました。代わりにGitHubで報告できます。</string>

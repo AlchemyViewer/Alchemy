@@ -39,14 +39,14 @@
 		土
 	</text>
 	<text name="at_label">
-		の
+		時刻
 	</text>
 	<text name="separator_label">
 		：
 	</text>
 	<button name="am_pm_btn" label="午前"/>
 	<text name="utc_label">
-		UTC
+		ＵＴＣ
 	</text>
 	<button name="save_btn" label="保存"/>
 	<button name="cancel_btn" label="キャンセル"/>

@@ -6,7 +6,7 @@
 			<text name="label">ベークド
 テクスチャ</text>
 			<text name="composite_label">合成テクスチャ</text>
-			<button label="ＩＤをコンソールにダンプ" label_selected="ダンプ" name="Dump"/>
+			<button label="ＩＤをコンソールに出力" label_selected="ダンプ" name="Dump"/>
 			<panel name="scroll_content_panel2">
 				<texture_picker label="予備３タトゥ" name="aux3_tattoo"/>
 				<texture_picker label="予備３" name="aux3-baked"/>

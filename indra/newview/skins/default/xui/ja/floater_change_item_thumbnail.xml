@@ -10,22 +10,22 @@
 		フォルダ画像の変更
 	</floater.string>
 	<floater.string name="tooltip_upload_local">
-		コンピュータからアップロード
+		コンピュータからアップロードします。
 	</floater.string>
 	<floater.string name="tooltip_upload_snapshot">
-		スナップショットツールを使用
+		スナップショットツールを使用します。
 	</floater.string>
 	<floater.string name="tooltip_use_texture">
-		テクスチャ選択
+		テクスチャを選択します。
 	</floater.string>
 	<floater.string name="tooltip_copy_to_clipboard">
-		クリップボードにコピー
+		クリップボードにコピーします。
 	</floater.string>
 	<floater.string name="tooltip_paste_from_clipboard">
-		クリップボードからペースト
+		クリップボードからペーストします。
 	</floater.string>
 	<floater.string name="tooltip_remove_image">
-		画像を削除
+		画像を削除します。
 	</floater.string>
 	<text name="multiple_lbl">
 		複数のサムネイル

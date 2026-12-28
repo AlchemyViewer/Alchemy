@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <panel label="アセット一覧">
+	<panel.string name="blockedDate">[year, datetime, slt]年[mthnum, datetime, slt]月[day, datetime, slt]日（[weekday, datetime, slt]）</panel.string>
 	<scroll_list name="asset_list" tool_tip="現在ブロックしているアセットの一覧です。">
 		<scroll_list.columns name="name" label="名前"/>
 		<scroll_list.columns name="location" label="場所"/>

@@ -14,7 +14,7 @@
 			<button label="閲覧" name="go"/>
 		</layout_panel>
 		<layout_panel name="time_controls">
-			<button label="巻き戻し" name="rewind"/>
+			<button label="巻戻し" name="rewind"/>
 			<button label="停止" name="stop"/>
 			<button label="早送り" name="seek"/>
 		</layout_panel>

@@ -18,7 +18,7 @@
 		<panel label="許可" name="allowed_panel">
 			<panel label="top_panel" name="allowed_search_panel">
 				<filter_editor label="許可されたエージェントを検索" name="allowed_search_input"/>
-				<button label="コピー" name="copy_allowed_list_btn"/>
+				<button label="コピー" name="copy_allowed_list_btn" width="44"/>
 			</panel>
 			<text name="allow_resident_label">
 				常に許可：
@@ -35,7 +35,7 @@
 		<panel label="許可するグループ" name="allowed_groups_panel">
 			<panel label="top_panel" name="allowed_group_search_panel">
 				<filter_editor label="許可するグループを検索" name="allowed_group_search_input"/>
-				<button label="コピー" name="copy_allowed_group_list_btn"/>
+				<button label="コピー" name="copy_allowed_group_list_btn" width="44"/>
 			</panel>
 			<text name="allow_group_label">
 				常に許可するグループ：
@@ -52,7 +52,7 @@
 		<panel label="バン" name="banned_panel">
 			<panel label="top_panel" name="banned_search_panel">
 				<filter_editor label="バンされたエージェントを検索" name="banned_search_input"/>
-				<button label="コピー" name="copy_banned_list_btn"/>
+				<button label="コピー" name="copy_banned_list_btn" width="44"/>
 			</panel>
 			<text name="ban_resident_label">
 				常にバン：

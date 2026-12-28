@@ -12,7 +12,7 @@
 	<check_box name="tight_integration" label="VS Codeとの密な連携"/>
 	<check_box name="websocket_sync_enable" label="WebSocket同期を有効にする"/>
 	<text name="websocket_tip">
-		WebSocketの待ち受けポート：
+		待ち受けポート：
 	</text>
 	<check_box name="websocket_forward_debug" label="スクリプトのエラーとデバッグ出力をWebSocketクライアントに転送する"/>
 	<button name="close_btn" label="閉じる"/>

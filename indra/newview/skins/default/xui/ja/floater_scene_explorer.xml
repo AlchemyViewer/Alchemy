@@ -38,11 +38,11 @@
 								<check_box name="check_transfer" label="譲渡" tool_tip="所有者がこのオブジェクトを譲渡できるかどうか（表示のみ）"/>
 								<text name="label_pos">位置</text>
 								<text name="label_size">サイズ</text>
-								<text name="label_geom">ジオメトリ</text>
+								<text name="label_geom">形状</text>
 								<text name="label_costs">コスト</text>
 								<text name="label_render">描画</text>
 								<text name="label_phys">物理</text>
-								<text name="label_stream">ストリーミング</text>
+								<text name="label_stream">転送</text>
 								<text name="label_flags">フラグ</text>
 								<check_box name="check_scripted" label="スクリプト付き" tool_tip="スクリプトを含む（表示のみ）"/>
 								<check_box name="check_light" label="ライト" tool_tip="光を放つ（表示のみ）"/>
@@ -53,13 +53,13 @@
 							<panel name="detail_panel_avatar">
 								<text name="label_av_distance">距離</text>
 								<text name="label_av_complexity">複雑度</text>
-								<text name="label_av_attachments">アタッチメント</text>
+								<text name="label_av_attachments">装着物</text>
 							</panel>
 						</panel>
 					</scroll_container>
 				</layout_panel>
 				<layout_panel name="detail_faces_layout">
-					<scroll_list name="detail_faces" tool_tip="選択したオブジェクトの面ごとのマテリアルとテクスチャ（アセットIDはフル権限のアセットのみ表示）">
+					<scroll_list name="detail_faces" tool_tip="選択したオブジェクトの面ごとのマテリアルとテクスチャ（アセットＩＤはフル権限のアセットのみ表示）">
 						<scroll_list.columns name="material" label="マテリアル／テクスチャ"/>
 						<scroll_list.columns name="alpha" label="アルファ"/>
 						<scroll_list.columns name="glow" label="グロー"/>

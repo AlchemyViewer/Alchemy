@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <menu name="Popup">
-	<menu_item_call label="リストを作成" name="Marketplace Create Listing"/>
-	<menu_item_call label="リストを関連付け" name="Marketplace Associate Listing"/>
-	<menu_item_call label="リストを取得 (更新)" name="Marketplace Get Listing"/>
+	<menu_item_call label="出品リストを作成" name="Marketplace Create Listing"/>
+	<menu_item_call label="出品リストを関連付け" name="Marketplace Associate Listing"/>
+	<menu_item_call label="出品リストを取得（更新）" name="Marketplace Get Listing"/>
 	<menu_item_call label="エラーを確認" name="Marketplace Check Listing"/>
-	<menu_item_call label="リストを編集" name="Marketplace Edit Listing"/>
-	<menu_item_call label="リスト" name="Marketplace List"/>
-	<menu_item_call label="リストから取り除く" name="Marketplace Unlist"/>
+	<menu_item_call label="出品リストを編集" name="Marketplace Edit Listing"/>
+	<menu_item_call label="出品リスト" name="Marketplace List"/>
+	<menu_item_call label="出品リストから取り除く" name="Marketplace Unlist"/>
 	<menu_item_call label="有効化" name="Marketplace Activate"/>
 	<menu_item_call label="無効化" name="Marketplace Deactivate"/>
 	<menu_item_call label="共有" name="Share"/>
@@ -14,11 +14,12 @@
 	<menu_item_call label="再生" name="Task Play"/>
 	<menu_item_call label="プロパティ" name="Task Properties"/>
 	<menu_item_call label="名前の変更" name="Task Rename"/>
+	<menu_item_call name="Task Bulk Rename" label="一括名前変更…"/>
 	<menu_item_call label="削除" name="Task Remove"/>
 	<menu_item_call label="ごみ箱を空に" name="Empty Trash"/>
 	<menu_item_call label="遺失物フォルダを空に" name="Empty Lost And Found"/>
 	<menu_item_call label="新しいフォルダ" name="New Listing Folder"/>
-	<menu_item_call label="新しいアウトフィットのフォルダ" name="New Outfit Folder"/>
+	<menu_item_call label="新しいフォルダ" name="New Outfit Folder"/>
 	<menu_item_call label="新しいアウトフィット" name="New Outfit"/>
 	<menu label="種類を変更" name="Change Type">
 		<menu_item_call label="デフォルト" name="Default"/>
@@ -47,6 +48,7 @@
 	<menu_item_call label="オリジナルを開く" name="Open Original"/>
 	<menu_item_call label="プロパティ" name="Properties"/>
 	<menu_item_call label="名前を変更" name="Rename"/>
+	<menu_item_call name="Bulk Rename" label="一括名前変更…"/>
 	<menu_item_call label="アセットのＵＵＩＤをコピー" name="Copy Asset UUID"/>
 	<menu_item_call label="ＵＵＩＤをコピー" name="Copy UUID"/>
 	<menu_item_call label="メインパネルで表示" name="Show in Main Panel"/>
@@ -141,7 +143,7 @@
 	<menu_item_call label="マーケットプレイスの出品リストにコピー" name="Marketplace Copy"/>
 	<menu_item_call label="マーケットプレイスの出品リストに移動" name="Marketplace Move"/>
 	<menu_item_call label="－オプションなし－" name="--no options--" />
-	<menu_item_call name="Copy Inventory UUID" label="インベントリのUUIDをコピー"/>
+	<menu_item_call name="Copy Inventory UUID" label="インベントリのＵＵＩＤをコピー"/>
 	<menu name="Extras Menu" label="その他">
 		<menu_item_call name="Edit Hex" label="16進数で編集"/>
 	</menu>

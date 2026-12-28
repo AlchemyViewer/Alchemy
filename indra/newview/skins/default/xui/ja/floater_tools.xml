@@ -72,7 +72,7 @@
 	</radio_group>
 	<check_box label="リンク部分を編集" name="checkbox edit linked parts"/>
 	<button label="リンク" name="link_btn"/>
-	<button label="リンク解除" name="unlink_btn"/>
+	<button label="解除" name="unlink_btn"/>
 	<combo_box name="combobox grid mode" tool_tip="オブジェクトを配置するグリッドルーラーを選択します。">
 		<combo_box.item label="ワールドグリッド" name="World"/>
 		<combo_box.item label="ローカルグリッド" name="Local"/>
@@ -123,6 +123,9 @@
 	<text name="selection_empty">
 		選択されていません。
 	</text>
+	<text name="remaining_capacity">
+		[CAPACITY_STRING] [secondlife:///app/openfloater/object_weights 詳細]
+	</text>
 	<tab_container name="Object Info Tabs">
 		<panel label="一般" name="General">
 			<panel.string name="text deed continued">
@@ -162,10 +165,10 @@
 				単価：L$
 			</panel.string>
 			<panel.string name="Cost Mixed">
-				総額
+				複数の価格
 			</panel.string>
 			<panel.string name="Sale Mixed">
-				販売価格
+				複数の販売設定
 			</panel.string>
 			<text name="Name:">
 				名前：
@@ -191,6 +194,9 @@
 			</text>
 			<text name="Group:">
 				グループ：
+			</text>
+			<text name="Group Name">
+				読み込んでいます…
 			</text>
 			<button name="button set group" tool_tip="このオブジェクトの権限を共有するグループを選択します。"/>
 			<check_box label="共有" name="checkbox share with group" tool_tip="設定したグループのメンバー全員に、このオブジェクトの修正権限を与えます。寄贈しない限り、役割による制限は有効にできません。"/>
@@ -276,13 +282,13 @@
 			<check_box label="一時的" name="Temporary Checkbox Ctrl" tool_tip="作成から１分後にオブジェクトを削除します。"/>
 			<check_box label="ファントム" name="Phantom Checkbox Ctrl" tool_tip="オブジェクトが他のオブジェクトやアバターと衝突しないようにします。"/>
 			<text name="label position" tool_tip="位置（メートル）">
-				位置（メートル）
+				位置（ｍ）
 			</text>
 			<spinner label="Ｘ" name="Pos X"/>
 			<spinner label="Ｙ" name="Pos Y"/>
 			<spinner label="Ｚ" name="Pos Z"/>
 			<text name="label size" tool_tip="サイズ（メートル）">
-				サイズ（メートル）
+				サイズ（ｍ）
 			</text>
 			<spinner label="Ｘ" name="Scale X"/>
 			<spinner label="Ｙ" name="Scale Y"/>
@@ -326,7 +332,7 @@
 			<spinner label="始" name="cut begin"/>
 			<spinner label="終" name="cut end"/>
 			<text name="text hollow">
-				中空（空洞）
+				中空
 			</text>
 			<text name="text skew">
 				傾斜
@@ -481,8 +487,8 @@
 			<spinner label="摩擦" name="Physics Friction"/>
 			<spinner label="密度（100㎏/㎥）" name="Physics Density"/>
 			<spinner label="復元" name="Physics Restitution"/>
-			<button name="copy_features_btn" tool_tip="機能パラメータをコピー"/>
-			<button name="paste_features_btn" tool_tip="機能パラメータをペースト"/>
+			<button name="copy_features_btn" tool_tip="機能パラメータをコピーします。"/>
+			<button name="paste_features_btn" tool_tip="機能パラメータをペーストします。"/>
 			<button name="pipette_features_btn" tool_tip="スポイトツールで機能パラメータをペースト"/>
 			<button name="copy_light_btn" tool_tip="ライトと反射プローブのパラメータをコピー"/>
 			<button name="paste_light_btn" tool_tip="ライトと反射プローブのパラメータをペースト"/>
@@ -500,7 +506,7 @@
 			<button name="button publish" label="Script Studioで開く" label_selected="編集を終了" tool_tip="このオブジェクトをScript Studioのエクスプローラーで開きます"/>
 			<panel.string name="studio_label">Script Studioで開く</panel.string>
 			<panel.string name="studio_tooltip">このオブジェクトをScript Studioのエクスプローラーで開きます</panel.string>
-			<panel.string name="ide_label">IDEで開く</panel.string>
+			<panel.string name="ide_label">ＩＤＥで開く</panel.string>
 			<panel.string name="ide_tooltip">WebSocket同期を通じて、このオブジェクトを外部エディターに公開します</panel.string>
 		</panel>
 	</tab_container>
@@ -519,7 +525,7 @@
 		<text name="label_parcel_modify">
 			区画の編集
 		</text>
-		<button label="分離" label_selected="分離" name="button subdivide land"/>
+		<button label="分割" label_selected="分割" name="button subdivide land"/>
 		<button label="結合" label_selected="結合" name="button join land"/>
 		<text name="label_parcel_trans">
 			土地の取引

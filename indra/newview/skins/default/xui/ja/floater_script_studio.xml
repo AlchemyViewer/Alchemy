@@ -127,6 +127,7 @@
 	<floater.string name="SearchReplacedOpened">[SCRIPTS]を未保存の変更付きで開きました</floater.string>
 	<floater.string name="SearchReplacedLeft">[SCRIPTS]をスキップしました（検索後に変更されたため）</floater.string>
 	<floater.string name="SearchReplaceNothing">置換するものはありません。</floater.string>
+	<floater.string name="SearchReplaceNonePicked">先にリストで置換する箇所を選択してください。Ctrl+クリックまたはShift+クリックで複数選択できます。</floater.string>
 	<floater.string name="SearchNoObject">オブジェクトが選択されていません</floater.string>
 	<floater.string name="SearchNoObjectTip">オブジェクトからスクリプトを開くか、エクスプローラーでオブジェクトを選択すると、その中身を検索できます</floater.string>
 	<floater.string name="SearchObjectTip">[OBJECT]：[FILES]で[HITS]</floater.string>
@@ -259,6 +260,12 @@
 	<floater.string name="VimNoFile">E484: ファイル [FILE] を開けません</floater.string>
 	<floater.string name="VimrcNotTaken">[WHENCE]：次のvimrcの行は無視されました</floater.string>
 	<floater.string name="VimrcNotMade">[FILE]にvimrcを作成できませんでした。</floater.string>
+	<floater.string name="VimrcNewFile">
+		Script Studioのvimrcです。vimをオンにしたときと、このファイルを保存するたびに読み込まれます。
+対応しているのは、:map系（nnoremap、inoremap jk &lt;Esc&gt;など）、let mapleader、
+Script Studioのvimが対応するオプションの:setです。それ以外は実行されません。
+Script Studioの初期設定（「エディター」タブ）のvimrc欄にノートカードをドロップすると、このファイルの代わりに使用されます。
+	</floater.string>
 	<floater.string name="VimNoFileName">E32: ファイル名がありません</floater.string>
 	<floater.string name="VimCannotChange">E21: 'modifiable' がオフなので、変更できません</floater.string>
 	<floater.string name="VimFileExists">E13: ファイルが存在します（! を追加で上書き）</floater.string>
@@ -349,9 +356,10 @@
 	<floater.string name="TrailerExpandedTip">サーバーがコンパイルするプリプロセス済みのコードを表示中（読み取り専用）。クリックするとソースに切り替えます（[KEYS]）</floater.string>
 	<floater.string name="TrailerExpandedTipNoKeys">サーバーがコンパイルするプリプロセス済みのコードを表示中（読み取り専用）。クリックするとソースに切り替えます</floater.string>
 	<floater.string name="TrailerPreprocessedDirectives">保存時にプリプロセスされます：サーバーが他の方法ではコンパイルできないディレクティブを含んでいるためです。</floater.string>
+	<floater.string name="TrailerPreprocessedRequires">保存時にプリプロセスされます：プリプロセッサーだけが処理できるrequireを呼び出しているためです。モジュールはスクリプトに組み込まれます。</floater.string>
 	<floater.string name="TrailerPreprocessedSetting">保存時にプリプロセスされます：「ビルド」＞「保存時にプリプロセス」がオンです。</floater.string>
 	<floater.string name="TrailerNotPreprocessed">保存時にプリプロセスしない</floater.string>
-	<floater.string name="TrailerNotPreprocessedTip">保存すると、このスクリプトはプリプロセッサーの外枠なしで書かれたとおりに送信されます：ディレクティブがなく、「ビルド」＞「保存時にプリプロセス」がオフのためです。「プリプロセス済み」表示は、プリプロセッサーが生成する内容を示すもので、実際に送信される内容ではありません。</floater.string>
+	<floater.string name="TrailerNotPreprocessedTip">保存すると、このスクリプトはプリプロセッサーの外枠なしで書かれたとおりに送信されます：ディレクティブもrequireもなく、「ビルド」＞「保存時にプリプロセス」がオフのためです。「プリプロセス済み」表示は、プリプロセッサーが生成する内容を示すもので、実際に送信される内容ではありません。</floater.string>
 	<floater.string name="ReferenceDeclaration">宣言</floater.string>
 	<floater.string name="ReferenceDeclarationTip">[NAME]が宣言されている場所</floater.string>
 	<floater.string name="OutlineNoMatch">入力した内容に一致するシンボル名はありません。</floater.string>
@@ -434,6 +442,11 @@
 	<floater.string name="ConvertSLuaTitle">SLuaで記述</floater.string>
 	<floater.string name="ConvertNotesA">注記1箇所</floater.string>
 	<floater.string name="ConvertNotesB">注記[COUNT]箇所</floater.string>
+	<floater.string name="ConvertCommentsA">コメント1件</floater.string>
+	<floater.string name="ConvertCommentsB">コメント[COUNT]件</floater.string>
+	<floater.string name="ConvertCommentCode">コメントアウトされたコード：[CONVERTED]をコメントのままSLuaに書き換え、正しく変換できない[LEFT]はＬＳＬのまま残しました。</floater.string>
+	<floater.string name="ConvertCommentCodeAll">コメントアウトされたコード：[CONVERTED]をコメントのままSLuaに書き換えました。</floater.string>
+	<floater.string name="ConvertCommentCodeNone">コメントアウトされたコード：正しく変換できない[LEFT]をＬＳＬのまま残しました。</floater.string>
 	<floater.string name="Converted">[NAME]をSLuaとして、ＬＳＬの隣の新しいスクリプト[NEW]（未保存）に書き出しました：「-- LSL:」コメント付きの[NOTES]。ＬＳＬスクリプトは元のままです。書き出し方法：初期設定の「ＬＳＬからSLua」。</floater.string>
 	<floater.string name="ConvertedExpanded">[NAME]をプリプロセッサーが生成した内容からSLuaとして、その隣の新しいスクリプト[NEW]（未保存）に書き出しました：「-- LSL:」コメント付きの[NOTES]。ＬＳＬスクリプトは元のままです。</floater.string>
 	<floater.string name="ConvertFailed">[NAME]をSLuaとして書き出せませんでした：[LINE]行目、[ERROR]。</floater.string>
@@ -635,7 +648,8 @@
 	<floater.string name="MasterExperienceCleared">[NAME]の次回の保存から、スクリプトは体験なしで実行されます。</floater.string>
 	<floater.string name="MasterNotRead">[NAME]と比較するために[FILE]を読み込めませんでした。</floater.string>
 	<floater.string name="MasterWorldNotRead">インワールドの[NAME]を読み込めませんでした：[WHY]</floater.string>
-	<floater.string name="MasterTookWorld">[FILE]にインワールドの[NAME]の内容を入れました（未保存）。「取り消し」で元に戻せます。</floater.string>
+	<floater.string name="MasterTookWorld">[FILE]にインワールドの[NAME]の内容を書き込みました。ファイルのタブで取り消すと、未保存の状態で元に戻ります。</floater.string>
+	<floater.string name="MasterTakeNotWritten">[FILE]に書き込めなかったため、インワールドの[NAME]の内容は反映されていません。</floater.string>
 	<floater.string name="MasterTookSame">[FILE]はすでにインワールドの[NAME]と同じ内容です。</floater.string>
 	<floater.string name="LinkHeadListing">[OBJECTS]の中身を問い合わせています…</floater.string>
 	<floater.string name="LinkHeadReading">[OBJECTS]のスクリプトを読み込んでいます：[COUNT]個中[DONE]個…</floater.string>
@@ -716,7 +730,7 @@
 	<floater.string name="NoticeMasterSend">ファイルを送信</floater.string>
 	<floater.string name="NoticeMasterSendTip">ディスク上のファイルを今すぐスクリプトに送信します。スクリプトの内容は履歴に残ります</floater.string>
 	<floater.string name="NoticeMasterTakeWorld">ファイルを更新</floater.string>
-	<floater.string name="NoticeMasterTakeWorldTip">インワールドのスクリプトの内容をファイルのタブに入れます（1回の取り消し操作）。保存するとファイルに書き込まれます</floater.string>
+	<floater.string name="NoticeMasterTakeWorldTip">インワールドのスクリプトの内容をディスク上のファイルに書き込み、タブにも反映します（1回の取り消し操作）。このスクリプトは変更されません。ファイルにリンクされている他のスクリプトには内容が送信されます</floater.string>
 	<floater.string name="NoticeMasterUnlink">リンクを解除</floater.string>
 	<floater.string name="NoticeMasterUnlinkTip">スクリプトとこのファイルのリンクを解除します。どちらも変更されません</floater.string>
 	<floater.string name="NoticeMasterGiveWay">ファイルに切り替え</floater.string>
@@ -732,7 +746,7 @@
 	<floater.string name="ActionMasterSend">ファイルを送信</floater.string>
 	<floater.string name="ActionMasterSendTip">ディスク上のファイルを今すぐスクリプトに送信します</floater.string>
 	<floater.string name="ActionMasterTakeWorld">ファイルを更新</floater.string>
-	<floater.string name="ActionMasterTakeWorldTip">インワールドのスクリプトの内容を[NAME]のタブに入れます</floater.string>
+	<floater.string name="ActionMasterTakeWorldTip">インワールドのスクリプトの内容をディスク上の[NAME]に書き込みます。リンクされている他のスクリプトには内容が送信されます</floater.string>
 	<floater.string name="ActionMasterCompare">比較</floater.string>
 	<floater.string name="ActionMasterCompareTip">[NAME]をインワールドのスクリプトの内容と比較します</floater.string>
 	<floater.string name="ActionMasterGiveWay">ファイルに切り替え</floater.string>
@@ -830,7 +844,7 @@
 	<floater.string name="WeightsHeadSent">プリプロセッサーのオプティマイザー適用前の計測値です。保存時は[SENT,number,1]㎅です。</floater.string>
 	<floater.string name="WeightsHeadTip">コードサイズのみで、スクリプトが実行中に作成するリストや文字列は含みません。</floater.string>
 	<floater.string name="WeightsHeadRegion">リージョン内で、このオブジェクトはすべてのスクリプト用に[RESERVED,number,0]㎅を確保しています（[WHEN]時点）。</floater.string>
-	<floater.string name="WeightsHeadRegionUrls">リージョン内で、このオブジェクトはすべてのスクリプト用に[RESERVED,number,0]㎅と[URLS]個のURLを確保しています（[WHEN]時点）。</floater.string>
+	<floater.string name="WeightsHeadRegionUrls">リージョン内で、このオブジェクトはすべてのスクリプト用に[RESERVED,number,0]㎅と[URLS]個のＵＲＬを確保しています（[WHEN]時点）。</floater.string>
 	<floater.string name="WeightsHeadRegionTip">リージョンは、オブジェクト内のすべてのスクリプトのメモリを、実際の使用量ではなく各上限値（llSetMemoryLimitで下げない限りMonoは64㎅）で数えます。</floater.string>
 	<floater.string name="ExplorerReserved">[RESERVED,number,0]㎅確保</floater.string>
 	<floater.string name="ExplorerTime">1フレームあたり[TIME] ms</floater.string>
@@ -1153,7 +1167,7 @@
 				<button name="explorer_open" label="開く" tool_tip="選択したスクリプトとノートカードを開きます"/>
 				<button name="explorer_start" label="開始" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトを開始します。"/>
 				<button name="explorer_stop" label="停止" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトを停止します。"/>
-				<button name="explorer_reset" label="リセット" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトをリセットします。"/>
+				<button name="explorer_reset" label="初期化" tool_tip="選択したスクリプトと、選択したオブジェクトやプリム内のすべてのスクリプトをリセットします。"/>
 				<button name="explorer_refresh" tool_tip="更新：オブジェクトの中身をリージョンに再度問い合わせます"/>
 			</panel>
 		</layout_panel>
@@ -1233,13 +1247,15 @@
 							</combo_box>
 							<filter_editor name="output_find" label="フィルター" tool_tip="このテキストを含むメッセージ、またはこのテキストを含む名前からのメッセージのみを表示します"/>
 							<button name="output_clear" label="クリア" tool_tip="これまでのメッセージをクリアします。フィルターはそのままです"/>
-							<button name="output_copy" label="すべてコピー" tool_tip="ペインに表示されている内容をフィルター適用後の状態でクリップボードにコピーします"/>
+							<button name="output_copy" label="全部コピー" tool_tip="ペインに表示されている内容をフィルター適用後の状態でクリップボードにコピーします"/>
+							<output_view name="output" placeholder="スクリプトがデバッグチャンネルや所有者に送ったメッセージがここに表示されます。スクリプトの名前をクリックすると開き、実行時エラーは該当行で開きます。"/>
 						</panel>
 						<panel name="search_tab" label="検索">
 							<scope_bar name="search_bar" tool_tip="検索する内容、一致方法、検索場所。Enterで検索を実行し、変更するたびに再検索します。"/>
 							<button name="search_replace" label="すべて置換" tool_tip="確認後、すべての一致を置換します。開いていないスクリプトは開かれ、変更は未保存になります。"/>
-							<line_editor name="search_replacement" label="置換後の文字列" tool_tip="置換後のテキスト。Enterまたは「すべて置換」で、置換前に確認します"/>
-							<pane_list name="search_results" tool_tip="一致した箇所。開いているスクリプトの変更に合わせて更新されます。Enterまたはダブルクリックでその場所へ移動します。">
+							<button name="search_replace_selected" label="置換" tool_tip="リストで選択した箇所だけを置換します。Ctrl+クリックまたはShift+クリックで複数選択できます。開いていないスクリプトを変更が未保存の状態で開くことになる場合は、先に確認します。"/>
+							<line_editor name="search_replacement" label="置換後の文字列" tool_tip="置換後のテキスト。Enterまたは「すべて置換」は確認後にすべての箇所を置換し、「置換」は選択した箇所を置換します"/>
+							<pane_list name="search_results" tool_tip="一致した箇所。開いているスクリプトの変更に合わせて更新されます。Enterまたはダブルクリックでその場所へ移動します。Ctrl+クリックまたはShift+クリックで、「置換」の対象を複数選択できます。">
 								<pane_list.columns name="where" label="場所"/>
 								<pane_list.columns name="line" label="行"/>
 								<pane_list.columns name="text" label="テキスト"/>
@@ -1287,7 +1303,7 @@
 				<layout_panel name="outline_panel">
 					<panel name="outline_pane">
 						<text name="outline_head">
-							アウトライン
+							構成
 						</text>
 						<combo_box name="outline_sort" tool_tip="シンボルをスクリプト内の順序、名前、種類で並べ替えます">
 							<combo_box.item name="outline_sort_order" label="順序"/>
@@ -1305,6 +1321,7 @@
 						<text name="symbol_head">
 							キャレット位置
 						</text>
+						<text_view name="symbol" placeholder="カーソル位置のシンボルの宣言、ドキュメント、Wikiページを表示します。F1でカーソル位置の単語を調べられます。リファレンス全体は「ヘルプ」メニューから参照できます。"/>
 					</panel>
 				</layout_panel>
 			</layout_stack>

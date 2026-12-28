@@ -29,9 +29,6 @@
 					<text name="ContentRating">
 						レーティング：
 					</text>
-					<text name="ContentRatingText">
-						Adult
-					</text>
 					<text name="Owner">
 						所有者：
 					</text>

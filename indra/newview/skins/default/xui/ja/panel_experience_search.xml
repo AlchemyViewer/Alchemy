@@ -26,7 +26,7 @@
 		</scroll_list>
 		<button label="ＯＫ" label_selected="ＯＫ" name="ok_btn"/>
 		<button label="キャンセル" name="cancel_btn"/>
-		<button label="プロフィール表示" name="profile_btn"/>
+		<button label="プロフィール" name="profile_btn"/>
 		<button label="⇦" name="left_btn"/>
 		<button label="⇨" name="right_btn"/>
 	</panel>

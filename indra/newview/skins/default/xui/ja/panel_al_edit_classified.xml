@@ -10,7 +10,7 @@
 		保存
 	</string>
 	<text name="title">
-		クラシファイド広告の編集
+		クラシファイドの編集
 	</text>
 	<scroll_container name="profile_scroll">
 		<panel name="scroll_content_panel">
