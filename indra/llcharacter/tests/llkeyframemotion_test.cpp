@@ -28,10 +28,12 @@
 
 #include "lldatapacker.h"
 #include "llquantize.h"
+#include "llkeyframemotion_upload_fixture.h"
 
 #include "altestcharacter.h"
 #include "llbvhconsts.h"
 
+#include <array>
 #include <cmath>
 #include <limits>
 #include <map>
@@ -818,6 +820,214 @@ namespace
                 }
             }
         }
+    }
+
+    // Inspect the serialized records themselves. The expected bytes must not
+    // be written with packToVector3(), since that is the function under test.
+    struct NativeRotationRecords
+    {
+        U32 mJointCount = 0;
+        U32 mInvalidVectors = 0;
+        std::vector<std::array<U16, 4>> mKeys; // time, x, y, z
+    };
+
+    NativeRotationRecords native_rotation_records(std::vector<U8>& bytes)
+    {
+        LLDataPackerBinaryBuffer reader(bytes.data(), (S32)bytes.size());
+        NativeRotationRecords records;
+        U16 version = 0;
+        U16 sub_version = 0;
+        S32 base_priority = 0;
+        F32 duration = 0.f;
+        std::string emote;
+        F32 loop_in = 0.f;
+        F32 loop_out = 0.f;
+        S32 loop = 0;
+        F32 ease_in = 0.f;
+        F32 ease_out = 0.f;
+        U32 hand_pose = 0;
+        REQUIRE(reader.unpackU16(version, "version"));
+        REQUIRE(reader.unpackU16(sub_version, "sub_version"));
+        REQUIRE(version == 1);
+        REQUIRE(sub_version == 0);
+        REQUIRE(reader.unpackS32(base_priority, "base_priority"));
+        REQUIRE(reader.unpackF32(duration, "duration"));
+        REQUIRE(reader.unpackString(emote, "emote_name"));
+        REQUIRE(reader.unpackF32(loop_in, "loop_in_point"));
+        REQUIRE(reader.unpackF32(loop_out, "loop_out_point"));
+        REQUIRE(reader.unpackS32(loop, "loop"));
+        REQUIRE(reader.unpackF32(ease_in, "ease_in_duration"));
+        REQUIRE(reader.unpackF32(ease_out, "ease_out_duration"));
+        REQUIRE(reader.unpackU32(hand_pose, "hand_pose"));
+        REQUIRE(reader.unpackU32(records.mJointCount, "num_joints"));
+
+        for (U32 joint = 0; joint < records.mJointCount; ++joint)
+        {
+            std::string name;
+            S32 priority = 0;
+            S32 rotation_count = 0;
+            REQUIRE(reader.unpackString(name, "joint_name"));
+            REQUIRE(reader.unpackS32(priority, "joint_priority"));
+            REQUIRE(reader.unpackS32(rotation_count, "num_rot_keys"));
+            REQUIRE(rotation_count >= 0);
+
+            for (S32 key = 0; key < rotation_count; ++key)
+            {
+                std::array<U16, 4> codes{};
+                REQUIRE(reader.unpackU16(codes[0], "time"));
+                REQUIRE(reader.unpackU16(codes[1], "rot_angle_x"));
+                REQUIRE(reader.unpackU16(codes[2], "rot_angle_y"));
+                REQUIRE(reader.unpackU16(codes[3], "rot_angle_z"));
+                records.mKeys.push_back(codes);
+
+                // Compare the encoded vector without calling a production
+                // quaternion norm or the possibly faulty packing operation.
+                const double x = 2.0 * codes[1] / 65535.0 - 1.0;
+                const double y = 2.0 * codes[2] / 65535.0 - 1.0;
+                const double z = 2.0 * codes[3] / 65535.0 - 1.0;
+                // Allow the small overshoot incurred rounding a unit vector
+                // to three 16-bit components.
+                constexpr double max_norm = 1.0001;
+                if (std::hypot(std::hypot(x, y), z) > max_norm)
+                {
+                    ++records.mInvalidVectors;
+                }
+            }
+
+            S32 position_count = 0;
+            REQUIRE(reader.unpackS32(position_count, "num_pos_keys"));
+            REQUIRE(position_count == 0);
+        }
+
+        S32 constraint_count = 0;
+        REQUIRE(reader.unpackS32(constraint_count, "num_constraints"));
+        REQUIRE(constraint_count == 0);
+        REQUIRE(reader.getCurrentSize() == (S32)bytes.size());
+        return records;
+    }
+
+    void require_native_rotation_roundtrip(ALTestCharacter& character,
+        std::vector<U8> input, U32 joint_count, U32 key_count, bool allow_invalid_joints)
+    {
+        const auto expected = native_rotation_records(input);
+        REQUIRE(expected.mJointCount == joint_count);
+        REQUIRE(expected.mKeys.size() == key_count);
+        REQUIRE(expected.mInvalidVectors == 0u);
+
+        LLKeyframeMotion motion(LLUUID::generateNewID());
+        motion.setCharacter(&character);
+        LLDataPackerBinaryBuffer reader(input.data(), (S32)input.size());
+        REQUIRE(motion.deserialize(reader, motion.getID(), allow_invalid_joints));
+
+        std::vector<U8> written(motion.getFileSize());
+        LLDataPackerBinaryBuffer writer(written.data(), (S32)written.size());
+        REQUIRE(motion.serialize(writer));
+        REQUIRE(writer.getCurrentSize() == (S32)written.size());
+
+        const auto actual = native_rotation_records(written);
+        REQUIRE(actual.mJointCount == joint_count);
+        REQUIRE(actual.mKeys.size() == key_count);
+        CHECK(actual.mInvalidVectors == 0u);
+
+        U32 changed_rotation_keys = 0;
+        U32 changed_times = 0;
+        for (size_t i = 0; i < expected.mKeys.size(); ++i)
+        {
+            const auto& before = expected.mKeys[i];
+            const auto& after = actual.mKeys[i];
+            if (before[0] != after[0])
+            {
+                ++changed_times;
+            }
+            if (before[1] != after[1] || before[2] != after[2] || before[3] != after[3])
+            {
+                ++changed_rotation_keys;
+            }
+        }
+        CHECK(changed_times == 0u);
+        CHECK(changed_rotation_keys == 0u);
+
+        // The three fixtures use exact canonical U16 codes and have no
+        // constraints or translations. A byte-for-byte check also covers
+        // the joint names, priorities, order, counts, and animation header.
+        REQUIRE(written.size() == input.size());
+        U32 changed_bytes = 0;
+        for (size_t i = 0; i < input.size(); ++i)
+        {
+            if (written[i] != input[i])
+            {
+                ++changed_bytes;
+            }
+        }
+        CHECK(changed_bytes == 0u);
+    }
+
+    std::vector<U8> original_upload_fixture()
+    {
+        namespace fixture = llkeyframemotion_upload_fixture;
+        std::vector<U8> bytes(fixture::original_part_1,
+            fixture::original_part_1 + sizeof(fixture::original_part_1) - 1);
+        bytes.insert(bytes.end(), fixture::original_part_2,
+            fixture::original_part_2 + sizeof(fixture::original_part_2) - 1);
+        return bytes;
+    }
+
+    TEST_CASE_METHOD(llkeyframemotion_data,
+        "LLKeyframeMotion: native rotation packing preserves encoded quaternion keys",
+        "[LLKeyframeMotion]")
+    {
+        namespace fixture = llkeyframemotion_upload_fixture;
+
+        SECTION("Original 44-joint upload reproducer from issue #726")
+        {
+            std::vector<U8> input = original_upload_fixture();
+            REQUIRE(input.size() == 16952u);
+            // ALTestCharacter need not implement every Bento joint: the
+            // deserialize path keeps unknown joint motions when permitted,
+            // and serialize still writes every rotation track.
+            require_native_rotation_roundtrip(mCharacter, input, 44u, 1992u, true);
+        }
+
+        SECTION("Ease-in retest from issue #726")
+        {
+            // The supplied Retest_081.anim has identical rotations; only
+            // the ease-in header float changes from 0.80f to 0.81f.
+            std::vector<U8> input = original_upload_fixture();
+            REQUIRE(input.size() == 16952u);
+            input[25] = 0x29;
+            input[26] = 0x5c;
+            input[27] = 0x4f;
+            require_native_rotation_roundtrip(mCharacter, input, 44u, 1992u, true);
+        }
+
+        SECTION("Mixed signs, near identity and near 180 degree rotations")
+        {
+            std::vector<U8> input(fixture::edge_rotations,
+                                  fixture::edge_rotations + sizeof(fixture::edge_rotations) - 1);
+            // All keys are on the known mPelvis joint. This also exercises
+            // the stricter joint-validation mode used for a new upload.
+            require_native_rotation_roundtrip(mCharacter, input, 1u, 12u, false);
+        }
+    }
+
+    TEST_CASE_METHOD(llkeyframemotion_data,
+        "LLKeyframeMotion: quaternion packing canonicalizes negative W",
+        "[LLKeyframeMotion]")
+    {
+        LLQuaternion value;
+        value.mQ[VX] = -0.25f;
+        value.mQ[VY] = -0.25f;
+        value.mQ[VZ] = -0.5f;
+        value.mQ[VW] = -sqrtf(0.625f);
+
+        // Match the SIMD-to-scalar boundary in the serialization loop.
+        LLQuaternion restored;
+        LLQuaternion2(value).store(restored);
+        const LLVector3 packed = restored.packToVector3();
+
+        CHECK(F32_to_U16_ROUND(packed.mV[VX], -1.f, 1.f) == 40959u);
+        CHECK(F32_to_U16_ROUND(packed.mV[VY], -1.f, 1.f) == 40959u);
+        CHECK(F32_to_U16_ROUND(packed.mV[VZ], -1.f, 1.f) == 49151u);
     }
 
     TEST_CASE_METHOD(llkeyframemotion_data, "LLKeyframeMotion: only chains shorter than the solver arrays are accepted", "[LLKeyframeMotion]")
