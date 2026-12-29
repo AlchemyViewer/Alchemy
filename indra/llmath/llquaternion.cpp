@@ -917,6 +917,9 @@ void LLQuaternion::getEulerAngles(F32 *roll, F32 *pitch, F32 *yaw) const
 }
 
 // Saves space by using the fact that our quaternions are normalized
+#if defined(_MSC_VER) && !defined(__clang__)
+#pragma float_control(precise, on, push)
+#endif
 LLVector3 LLQuaternion::packToVector3() const
 {
     F32 x = mQ[VX];
@@ -939,6 +942,9 @@ LLVector3 LLQuaternion::packToVector3() const
         return LLVector3( -x, -y, -z );
     }
 }
+#if defined(_MSC_VER) && !defined(__clang__)
+#pragma float_control(pop)
+#endif
 
 // Saves space by using the fact that our quaternions are normalized
 void LLQuaternion::unpackFromVector3( const LLVector3& vec )
