@@ -75,6 +75,8 @@ public:
 public:
     void fetchSharedInventory();
     void fetchWornItems();
+    void reset();
+
 protected:
     void fetchSharedLinks();
 
