@@ -116,6 +116,7 @@ private:
     LLUUID          mClassifiedToSelectOnLoad;
     bool            mClassifiedEditOnLoad;
     bool            mSheduledClassifiedCreation;
+    boost::signals2::scoped_connection mRlvBehaviorConn;
 };
 
 

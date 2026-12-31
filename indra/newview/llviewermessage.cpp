@@ -5176,7 +5176,7 @@ static void process_money_balance_reply_extended(LLMessageSystem* msg)
         is_name_group = is_source_group;
         name_id = source_id;
 
-        if (!reason.empty() && !LLMuteList::getInstance()->isMuted(source_id))
+        if (!reason.empty() && !LLMuteList::getInstance()->isMuted(source_id) && RlvActions::canReceiveIM(source_id))
         {
             message = LLTrans::getString("paid_you_ldollars" + gift_suffix, args);
         }
@@ -7359,13 +7359,16 @@ void process_script_teleport_request(LLMessageSystem* msg, void**)
             << sim_name << " position " << pos
             << LL_ENDL;
 
-        instance->trackURL(sim_name, (S32)pos.mV[VX], (S32)pos.mV[VY], (S32)pos.mV[VZ]);
-        if (flags & BEACON_SHOW_MAP)
+        if (!gRlvHandler.hasBehaviour(RLV_BHVR_SHOWWORLDMAP))
         {
-            bool old_auto_focus = instance->getAutoFocus();
-            instance->setAutoFocus(flags & BEACON_FOCUS_MAP);
-            instance->openFloater("center");
-            instance->setAutoFocus(old_auto_focus);
+            instance->trackURL(sim_name, (S32)pos.mV[VX], (S32)pos.mV[VY], (S32)pos.mV[VZ]);
+            if (flags & BEACON_SHOW_MAP)
+            {
+                bool old_auto_focus = instance->getAutoFocus();
+                instance->setAutoFocus(flags & BEACON_FOCUS_MAP);
+                instance->openFloater("center");
+                instance->setAutoFocus(old_auto_focus);
+            }
         }
     }
 

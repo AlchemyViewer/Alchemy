@@ -43,6 +43,9 @@
 #include "llfloaterworldmap.h"
 #include "lliconctrl.h"
 #include "lllineeditor.h"
+// [RLVa:KB]
+#include "rlvhandler.h"
+// [/RLVa:KB]
 #include "llnotifications.h"
 #include "llnotificationsutil.h"
 #include "llpanelavatar.h"
@@ -282,6 +285,11 @@ void LLPanelProfileClassifieds::selectClassified(const LLUUID& classified_id, bo
 
 void LLPanelProfileClassifieds::createClassified()
 {
+    if (gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC))
+    {
+        return;
+    }
+
     if (getIsLoaded())
     {
         mNoItemsLabel->setVisible(false);
@@ -309,6 +317,15 @@ bool LLPanelProfileClassifieds::postBuild()
 
     mNewButton->setCommitCallback(boost::bind(&LLPanelProfileClassifieds::onClickNewBtn, this));
     mDeleteButton->setCommitCallback(boost::bind(&LLPanelProfileClassifieds::onClickDelete, this));
+
+    // [RLVa:KB]
+    mRlvBehaviorConn = gRlvHandler.setBehaviourToggleCallback(
+        [this](ERlvBehaviour eBhvr, ERlvParamType eParam)
+        {
+            if (eBhvr == RLV_BHVR_SHOWLOC)
+                updateButtons();
+        });
+    // [/RLVa:KB]
 
     return true;
 }
@@ -463,7 +480,9 @@ void LLPanelProfileClassifieds::updateButtons()
 {
     if (getSelfProfile())
     {
-        mNewButton->setEnabled(canAddNewClassified());
+        // [RLVa:KB]
+        mNewButton->setEnabled(canAddNewClassified() && !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWLOC));
+        // [/RLVa:KB]
         mDeleteButton->setEnabled(canDeleteClassified());
     }
 }

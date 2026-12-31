@@ -83,6 +83,7 @@
 // [RLVa:KB] - Checked: 2011-04-11 (RLVa-1.3.0)
 #include "rlvactions.h"
 #include "rlvcommon.h"
+#include "rlvhandler.h"
 // [/RLVa:KB]
 
 #if 0
@@ -558,6 +559,11 @@ void LLAvatarActions::showClassified(const LLUUID& avatar_id, const LLUUID& clas
 // static
 void LLAvatarActions::createClassified()
 {
+    if (RlvActions::hasBehaviour(RLV_BHVR_SHOWLOC))
+    {
+        return;
+    }
+
     if (gSkinSettings.getBOOL("LegacyProfile"))
     {
         const ALFloaterProfileLegacy* profile = LLFloaterReg::showTypedInstance<ALFloaterProfileLegacy>(
@@ -847,6 +853,10 @@ void LLAvatarActions::share(const LLUUID& id)
     if ( (RlvActions::isRlvEnabled()) && (!RlvActions::canGiveInventory(id)) )
     {
         RlvUtil::notifyBlocked(RlvStringKeys::Blocked::Share, LLSD().with("RECIPIENT", id));
+        return;
+    }
+    if (RlvActions::hasBehaviour(RLV_BHVR_SHOWINV))
+    {
         return;
     }
 // [/RLVa:KB]
@@ -1418,6 +1428,18 @@ void LLAvatarActions::toggleMuteVoice(const LLUUID& id)
 // static
 bool LLAvatarActions::canOfferTeleport(const LLUUID& id)
 {
+    // [RLVa:KB]
+    if (RlvActions::hasBehaviour(RLV_BHVR_SHOWLOC))
+    {
+        const LLRelationship* pBuddyInfo = LLAvatarTracker::instance().getBuddyInfo(id);
+        if (!gRlvHandler.isException(RLV_BHVR_TPLURE, id, ERlvExceptionCheck::Permissive) &&
+            !(pBuddyInfo && pBuddyInfo->isOnline() && pBuddyInfo->isRightGrantedTo(LLRelationship::GRANT_MAP_LOCATION)))
+        {
+            return false;
+        }
+    }
+    // [/RLVa:KB]
+
     // First use LLAvatarTracker::isBuddy()
     // If LLAvatarTracker::instance().isBuddyOnline function only is used
     // then for avatars that are online and not a friend it will return false.

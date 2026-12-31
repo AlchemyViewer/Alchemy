@@ -916,7 +916,8 @@ bool LLNetMap::handleToolTip(S32 x, S32 y, MASK mask)
             LLParcel *hover_parcel = LLViewerParcelMgr::getInstance()->getHoverParcel();
             if (hover_parcel)
             {
-                std::string parcel_name = hover_parcel->getName();
+                std::string parcel_name =
+                    RlvActions::canShowLocation() ? hover_parcel->getName() : RlvStrings::getString(RlvStringKeys::Hidden::Parcel);
                 if (!parcel_name.empty())
                 {
                     parcel_name_msg = mParcelNameMsg;
@@ -924,7 +925,12 @@ bool LLNetMap::handleToolTip(S32 x, S32 y, MASK mask)
                 }
 
                 const LLUUID      parcel_owner          = hover_parcel->getOwnerID();
-                std::string       parcel_owner_name_url = LLSLURL("agent", parcel_owner, "inspect").getSLURLString();
+                std::string       parcel_owner_name_url =
+                    LLSLURL("agent", parcel_owner,
+                            (!hover_parcel->getIsGroupOwned() && !RlvActions::canShowName(RlvActions::SNC_DEFAULT, parcel_owner))
+                                ? "rlvanonym"
+                                : "inspect")
+                        .getSLURLString();
                 static LLUrlMatch parcel_owner_name_url_match;
                 LLUrlRegistry::getInstance()->findUrl(parcel_owner_name_url, parcel_owner_name_url_match);
                 if (!parcel_owner_name_url_match.empty())
@@ -1351,6 +1357,9 @@ bool LLNetMap::handleRightMouseDown(S32 x, S32 y, MASK mask)
         menu->buildDrawLabels();
         menu->updateParent(LLMenuGL::sMenuContainer);
         menu->setItemEnabled("Stop Tracking", LLTracker::isTracking(0));
+        // [RLVa:KB]
+        menu->setItemEnabled("World Map", !RlvActions::hasBehaviour(RLV_BHVR_SHOWWORLDMAP));
+        // [/RLVa:KB]
         LLMenuGL::showPopup(this, menu, x, y);
     }
     return true;
