@@ -145,6 +145,12 @@ private:
     /** Camera preset in Third Person Mode */
     ECameraPreset mCameraPreset;
 
+    // [RLVa:KB] - @setcam_eyeoffset, @setcam_focusoffset and @setcam_eyeoffsetscale
+    LLPointer<LLControlVariable> mRlvCameraOffsetInitialControl;
+    LLPointer<LLControlVariable> mRlvCameraOffsetScaleControl;
+    LLPointer<LLControlVariable> mRlvFocusOffsetInitialControl;
+    // [/RLVa:KB]
+
     LLQuaternion mInitSitRot;
 
     //--------------------------------------------------------------------

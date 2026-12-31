@@ -1542,19 +1542,6 @@ bool RlvHandler::setEnabled(bool fEnable)
         // Reset to show assertions if the viewer version changed
         if (gSavedSettings.getString("LastRunVersion") != gLastRunVersion)
             gSavedSettings.set<bool>(RlvSettingNames::ShowAssertionFail, true);
-
-        // Set up camera debug controls
-        static bool controls_init = false;
-        if(!controls_init)
-        {
-            controls_init = true;
-            LLControlVariable* pCameraOffsetRLVaView = gSavedSettings.declareVec3("CameraOffsetRLVaView", LLVector3::zero, "Declared in code", LLControlVariable::PERSIST_NO);
-            pCameraOffsetRLVaView->setHiddenFromSettingsEditor(true);
-            LLControlVariable* pCameraOffsetScaleRLVa = gSavedSettings.declareF32("CameraOffsetScaleRLVa", 0.0f, "Declared in code", LLControlVariable::PERSIST_NO);
-            pCameraOffsetScaleRLVa->setHiddenFromSettingsEditor(true);
-            LLControlVariable* pFocusOffsetRLVaView = gSavedSettings.declareVec3d("FocusOffsetRLVaView", LLVector3d::zero, "Declared in code", LLControlVariable::PERSIST_NO);
-            pFocusOffsetRLVaView->setHiddenFromSettingsEditor(true);
-        }
     }
     else if (!m_fEnabled)
     {
