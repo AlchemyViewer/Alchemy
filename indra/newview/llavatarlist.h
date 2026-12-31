@@ -167,6 +167,7 @@ private:
     commit_signal_t mRefreshCompleteSignal;
     mouse_signal_t mItemDoubleClickSignal;
     mouse_signal_t mItemClickedSignal;
+    boost::signals2::scoped_connection mRlvBehaviorConn;
 };
 
 /** Abstract comparator for avatar items */

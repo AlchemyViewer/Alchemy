@@ -1322,7 +1322,7 @@ void LLPanelPlaces::updateVerbs()
 
     if (is_place_info_visible)
     {
-        mShowOnMapBtn->setEnabled(have_3d_pos);
+        mShowOnMapBtn->setEnabled(have_3d_pos && !gRlvHandler.hasBehaviour(RLV_BHVR_SHOWWORLDMAP));
 
         if (is_agent_place_info_visible)
         {

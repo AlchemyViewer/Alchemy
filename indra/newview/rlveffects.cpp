@@ -349,7 +349,7 @@ void RlvSphereEffect::renderPass(LLGLSLShader* pShader, const LLShaderEffectPara
     S32 nDiffuseChannel = pShader->enableTexture(LLShaderMgr::DEFERRED_DIFFUSE);
     if (nDiffuseChannel > -1)
     {
-        pParams->m_pSrcBuffer->bindTexture(0, nDiffuseChannel, ALSamplers::PointMirror);
+        pParams->m_pSrcBuffer->bindTexture(0, nDiffuseChannel, ALSamplers::BilinearMirror);
     }
 
     S32 nDepthChannel = pShader->enableTexture(LLShaderMgr::DEFERRED_DEPTH);

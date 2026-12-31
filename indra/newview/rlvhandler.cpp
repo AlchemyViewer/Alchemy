@@ -162,7 +162,6 @@ void RlvHandler::cleanup()
     //
     // Clean up any restrictions that are still active
     //
-    RLV_ASSERT(LLApp::isExiting() || gDoDisconnect);    // Several commands toggle debug settings but won't if they know the viewer is quitting
 
     // Assume we have no way to predict how m_Objects will change so make a copy ahead of time
     uuid_vec_t idRlvObjects;
@@ -184,8 +183,15 @@ void RlvHandler::cleanup()
     // Clean up what's left
     //
     gAgent.removeListener(this);
+    m_ExperienceEventConn.disconnect();
+    m_LoginCompletedConn.disconnect();
+    m_TeleportFailedConn.disconnect();
+    m_TeleportFinishedConn.disconnect();
     m_Retained.clear();
     //delete m_pGCTimer;    // <- deletes itself
+
+    if (RlvInventory::instanceExists())
+        RlvInventory::instance().reset();
 
     if (m_PendingGroupChange.first.notNull())
     {
@@ -1167,6 +1173,9 @@ void RlvHandler::onIdleStartup(void* pParam)
 // Checked: 2010-03-09 (RLVa-1.2.0a) | Added: RLVa-1.2.0a
 void RlvHandler::onLoginComplete()
 {
+    if (!m_fEnabled)
+        return;
+
     RlvInventory::instance().fetchWornItems();
     RlvInventory::instance().fetchSharedInventory();
     RlvSettings::updateLoginLastLocation();
@@ -1514,49 +1523,40 @@ bool RlvHandler::setEnabled(bool fEnable)
     if (m_fEnabled == fEnable)
         return fEnable;
 
-    m_fEnabled = fEnable;
-
-    if (m_fEnabled && !m_fInitialized)
+    if (fEnable)
     {
-        m_fInitialized = true;
-        RLV_INFOS << "Enabling Restrained Love API support - " << RlvStrings::getVersionAbout() << RLV_ENDL;
+        m_fEnabled = true;
 
-        gAgent.addListener(RlvHandler::getInstance(), "new group");
-
-        // Initialize static classes
-        RlvSettings::initClass();
-        RlvStrings::initClass();
-
-        RlvHandler::instance().addCommandHandler(std::make_unique<RlvEnvironment>());
-        RlvHandler::instance().addCommandHandler(std::make_unique<RlvExtGetSet>());
-
-        // Make sure we get notified when login is successful
-        if (LLStartUp::getStartupState() < STATE_STARTED)
-            LLAppViewer::instance()->setOnLoginCompletedCallback(boost::bind(&RlvHandler::onLoginComplete, RlvHandler::getInstance()));
-        else
-            RlvHandler::instance().onLoginComplete();
-
-        // Set up RlvUIEnabler
-        RlvUIEnabler::getInstance();
-
-        // Reset to show assertions if the viewer version changed
-        if (gSavedSettings.getString("LastRunVersion") != gLastRunVersion)
-            gSavedSettings.set<bool>(RlvSettingNames::ShowAssertionFail, true);
-
-        // Set up camera debug controls
-        static bool controls_init = false;
-        if(!controls_init)
+        if (!m_fInitialized)
         {
-            controls_init = true;
-            LLControlVariable* pCameraOffsetRLVaView = gSavedSettings.declareVec3("CameraOffsetRLVaView", LLVector3::zero, "Declared in code", LLControlVariable::PERSIST_NO);
-            pCameraOffsetRLVaView->setHiddenFromSettingsEditor(true);
-            LLControlVariable* pCameraOffsetScaleRLVa = gSavedSettings.declareF32("CameraOffsetScaleRLVa", 0.0f, "Declared in code", LLControlVariable::PERSIST_NO);
-            pCameraOffsetScaleRLVa->setHiddenFromSettingsEditor(true);
-            LLControlVariable* pFocusOffsetRLVaView = gSavedSettings.declareVec3d("FocusOffsetRLVaView", LLVector3d::zero, "Declared in code", LLControlVariable::PERSIST_NO);
-            pFocusOffsetRLVaView->setHiddenFromSettingsEditor(true);
+            m_fInitialized = true;
+            RLV_INFOS << "Enabling Restrained Love API support - " << RlvStrings::getVersionAbout() << RLV_ENDL;
+
+            gAgent.addListener(RlvHandler::getInstance(), "new group");
+
+            // Initialize static classes
+            RlvSettings::initClass();
+            RlvStrings::initClass();
+
+            RlvHandler::instance().addCommandHandler(std::make_unique<RlvEnvironment>());
+            RlvHandler::instance().addCommandHandler(std::make_unique<RlvExtGetSet>());
+
+            // Make sure we get notified when login is successful
+            if (LLStartUp::getStartupState() < STATE_STARTED)
+                RlvHandler::instance().m_LoginCompletedConn = LLAppViewer::instance()->setOnLoginCompletedCallback(
+                    boost::bind(&RlvHandler::onLoginComplete, RlvHandler::getInstance()));
+            else
+                RlvHandler::instance().onLoginComplete();
+
+            // Set up RlvUIEnabler
+            RlvUIEnabler::getInstance();
+
+            // Reset to show assertions if the viewer version changed
+            if (gSavedSettings.getString("LastRunVersion") != gLastRunVersion)
+                gSavedSettings.set<bool>(RlvSettingNames::ShowAssertionFail, true);
         }
     }
-    else if (!m_fEnabled)
+    else
     {
         RlvHandler::instance().cleanup();
     }

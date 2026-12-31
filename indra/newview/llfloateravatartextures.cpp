@@ -38,6 +38,10 @@
 #include "llviewerobjectlist.h"
 #include "llvoavatarself.h"
 #include "lllocaltextureobject.h"
+// [RLVa:KB]
+#include "rlvactions.h"
+#include "rlvcommon.h"
+// [/RLVa:KB]
 
 #include <fmt/format.h>
 
@@ -141,7 +145,11 @@ void LLFloaterAvatarTextures::refresh()
             LLAvatarName av_name;
             if (LLAvatarNameCache::get(avatarp->getID(), &av_name))
             {
-                setTitle(mTitle + ": " + av_name.getCompleteName());
+                // [RLVa:KB]
+                setTitle(mTitle + ": " +
+                         (!RlvActions::canShowName(RlvActions::SNC_DEFAULT, avatarp->getID()) ? RlvStrings::getAnonym(av_name)
+                                                                                              : av_name.getCompleteName()));
+                // [/RLVa:KB]
             }
             for (U32 i=0; i < TEX_NUM_INDICES; i++)
             {

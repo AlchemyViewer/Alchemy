@@ -52,6 +52,7 @@
 // [RLVa:KB]
 #include "rlvactions.h"
 #include "rlvcommon.h"
+#include "rlvhandler.h"
 // [/RLVa:KB]
 
 static LLDefaultChildRegistry::Register<LLAvatarList> r("avatar_list");
@@ -170,6 +171,15 @@ LLAvatarList::LLAvatarList(const Params& p)
 
     // Set default sort order.
     setComparator(&NAME_COMPARATOR);
+
+    // [RLVa:KB]
+    mRlvBehaviorConn = gRlvHandler.setBehaviourToggleCallback(
+        [this](ERlvBehaviour eBhvr, ERlvParamType eParam)
+        {
+            if (mRlvCheckShowNames && eBhvr == RLV_BHVR_SHOWNAMES)
+                updateAvatarNames();
+        });
+    // [/RLVa:KB]
 
     if (mShowLastInteractionTime || mShowDistance)
     {
@@ -510,7 +520,7 @@ void LLAvatarList::addNewItem(const LLUUID& id, const std::string& name, bool is
 bool LLAvatarList::handleRightMouseDown(S32 x, S32 y, MASK mask)
 {
     bool handled = LLUICtrl::handleRightMouseDown(x, y, mask);
-    if ( mContextMenu)
+    if (mContextMenu && ((!mRlvCheckShowNames) || (!RlvActions::hasBehaviour(RLV_BHVR_SHOWNAMES))))
     {
         uuid_vec_t selected_uuids;
         getSelectedUUIDs(selected_uuids);

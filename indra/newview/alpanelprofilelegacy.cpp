@@ -1615,6 +1615,11 @@ void ALPanelProfileLegacy::ALPanelProfilePicks::createNewPick()
 
 void ALPanelProfileLegacy::ALPanelProfilePicks::createNewClassified()
 {
+    if (RlvActions::hasBehaviour(RLV_BHVR_SHOWLOC))
+    {
+        return;
+    }
+
     ALPanelClassifiedEdit* panel = nullptr;
     createClassifiedEditPanel(&panel);
 

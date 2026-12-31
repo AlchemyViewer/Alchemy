@@ -4514,7 +4514,12 @@ void LLAgent::teleportRequest(const U64& region_handle, const LLVector3& pos_loc
 // Landmark ID = LLUUID::null means teleport home
 void LLAgent::teleportViaLandmark(const LLUUID& landmark_asset_id)
 {
-// [RLVa:KB] - Checked: 2010-08-22 (RLVa-1.2.1a) | Modified: RLVa-1.2.1a
+    // [RLVa:KB] - Checked: 2010-08-22 (RLVa-1.2.1a) | Modified: RLVa-1.2.1a
+    if (RlvActions::isRlvEnabled() && LLStartUp::getStartupState() < STATE_STARTED)
+    {
+        return;
+    }
+
     // NOTE: we'll allow teleporting home unless both @tplm=n *and* @tploc=n restricted
     if ( (rlv_handler_t::isEnabled()) &&
          ( ( (landmark_asset_id.notNull()) ? gRlvHandler.hasBehaviour(RLV_BHVR_TPLM)
@@ -4650,6 +4655,10 @@ void LLAgent::teleportViaLocation(const LLVector3d& pos_global)
 // [RLVa:KB] - Checked: RLVa-2.0.0
     if ( (RlvActions::isRlvEnabled()) && (!RlvUtil::isForceTp()) )
     {
+        if (LLStartUp::getStartupState() < STATE_STARTED)
+        {
+            return;
+        }
         if ( (RlvActions::isLocalTp(pos_global)) ? !RlvActions::canTeleportToLocal(pos_global) : !RlvActions::canTeleportToLocation() )
         {
             RlvUtil::notifyBlocked(RlvStringKeys::Blocked::Teleport);
@@ -4727,6 +4736,10 @@ void LLAgent::teleportViaLocationLookAt(const LLVector3d& pos_global, const LLVe
 {
     if ( (RlvActions::isRlvEnabled()) && (!RlvUtil::isForceTp()) )
     {
+        if (LLStartUp::getStartupState() < STATE_STARTED)
+        {
+            return;
+        }
         if ( (RlvActions::isLocalTp(pos_global)) ? !RlvActions::canTeleportToLocal(pos_global) : !RlvActions::canTeleportToLocation() )
         {
             RlvUtil::notifyBlocked(RlvStringKeys::Blocked::Teleport);

@@ -2445,6 +2445,10 @@ bool LLFolderBridge::isItemMovable() const
         // If it's a protected type folder, we can't move it
         if (LLFolderType::lookupIsProtectedType(((LLInventoryCategory*)obj)->getPreferredType()))
             return false;
+        // [RLVa:KB]
+        if (obj->getName() == RLV_ROOT_FOLDER && obj->getParentUUID() == gInventory.getRootFolderID())
+            return false;
+        // [/RLVa:KB]
         return true;
     }
     return false;
@@ -6407,6 +6411,12 @@ void LLTextureBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
 
         addOpenRightClickMenuOption(items);
         items.push_back(std::string("Properties"));
+        // [RLVa:KB]
+        if (rlv_handler_t::isEnabled() && gRlvHandler.hasBehaviour(RLV_BHVR_VIEWTEXTURE))
+        {
+            disabled_items.push_back(std::string("Open"));
+        }
+        // [/RLVa:KB]
 
         getClipboardEntries(true, items, disabled_items, flags);
 

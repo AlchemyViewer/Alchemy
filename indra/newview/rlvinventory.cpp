@@ -71,6 +71,15 @@ RlvInventory::~RlvInventory()
         gInventory.removeObserver(this);
 }
 
+void RlvInventory::reset()
+{
+    if (gInventory.containsObserver(this))
+        gInventory.removeObserver(this);
+    m_fFetchStarted  = false;
+    m_fFetchComplete = false;
+    m_idRlvRoot.setNull();
+}
+
 // Checked: 2011-03-28 (RLVa-1.3.0g) | Added: RLVa-1.3.0g
 void RlvInventory::changed(U32 mask)
 {

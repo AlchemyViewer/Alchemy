@@ -261,6 +261,7 @@ protected:
     rlv_command_signal_t   m_OnCommand;
     mutable std::list<std::unique_ptr<RlvExtCommandHandler>> m_CommandHandlers;
     boost::signals2::scoped_connection       m_ExperienceEventConn;
+    boost::signals2::scoped_connection                       m_LoginCompletedConn;
     boost::signals2::scoped_connection       m_TeleportFailedConn;
     boost::signals2::scoped_connection       m_TeleportFinishedConn;
 
